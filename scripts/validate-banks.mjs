@@ -3,7 +3,7 @@
  * 題庫驗證：node scripts/validate-banks.mjs（或 npm run validate-banks）
  *
  * 檢查 src/data/banks/*.json（陣列或 { description?, questionGroups?, questions }）：
- * - 每檔題數與四庫總數（primary / intermediate / ai1 / ai3）
+ * - 每檔題數與六庫總數（primary / intermediate / ai_primary1 / ai_primary2 / ai1 / ai3）
  * - id 全域唯一、questionBank 為四庫之一、type 為 single / multiple
  * - options 恰 4 個且 id 為 opt_a～opt_d（不重複）
  * - correctAnswers 非空且都在 options 內；single 恰 1 個答案
@@ -27,7 +27,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const banksDir = join(root, 'src', 'data', 'banks');
 const imagesDir = join(root, 'public', 'question-images');
 
-const VALID_BANKS = ['primary', 'intermediate', 'ai1', 'ai3'];
+const VALID_BANKS = ['primary', 'intermediate', 'ai_primary1', 'ai_primary2', 'ai1', 'ai3'];
 const VALID_OPTION_IDS = ['opt_a', 'opt_b', 'opt_c', 'opt_d'];
 
 const errors = [];

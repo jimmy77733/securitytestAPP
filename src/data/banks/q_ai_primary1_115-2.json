@@ -1,0 +1,1506 @@
+{
+  "description": "115年度第2梯次初級AI應用規劃師能力鑑定試題 - 科目1:人工智慧基礎概論",
+  "questionGroups": [],
+  "questions": [
+    {
+      "id": "q_ai_primary1_115-2_1",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某地方政府委託資料科學團隊，針對選舉期間的社群媒體貼文進行大規模輿情分析，目標是了解選民對各政策議題的態度傾向。團隊規劃整合多種 AI 技術以提升分析涵蓋率。下列哪一種技術組合最符合上述需求，且不涉及對特定個人的身份辨識？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "情感分析結合關鍵詞提取，分析貼文內容的立場與高頻議題詞彙"
+        },
+        {
+          "id": "opt_b",
+          "text": "文本分類結合人臉辨識，辨識發文者身份後再進行政治立場分類"
+        },
+        {
+          "id": "opt_c",
+          "text": "語音辨識結合影像辨識，將選舉造勢影片轉換為可分析的文字資料，並進行內容整理與主題歸納"
+        },
+        {
+          "id": "opt_d",
+          "text": "推薦系統結合社群圖譜分析，針對個別使用者預測其投票選擇"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "輿情分析要看態度傾向與議題熱度，用情感分析加關鍵詞提取即可，不需辨識發文者身份；人臉辨識與個別投票預測都涉及個人身份，不符合需求。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_2",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某物流公司正在規劃導入 AI 系統以優化多項業務流程，包含異常包裹偵測、路線自動規劃與倉儲揀貨效率提升。技術團隊在評估過程中，針對不同任務的資料特性與學習目標，討論應採用哪種機器學習方式。請問下列對於各學習方式的敘述，何者有誤？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "監督式學習(Supervised Learning)適合用於異常包裹偵測，前提是須備有大量已標註為正常或異常的歷史資料"
+        },
+        {
+          "id": "opt_b",
+          "text": "非監督式學習可(Unsupervised Learning)用於分析倉儲揀貨動線的潛在分群，但無法直接預測特定行為的對錯"
+        },
+        {
+          "id": "opt_c",
+          "text": "強化學習(Reinforcement Learning)適合應用於路線規劃，模型透過反覆嘗試與環境回饋，逐步找出最佳配送策略"
+        },
+        {
+          "id": "opt_d",
+          "text": "非監督式學習(Unsupervised Learning)可用於異常包裹偵測，並能在缺乏標註資料的情況下，準確判斷每筆資料是否屬於特定異常類別"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "非監督式學習沒有標籤，只能找出偏離正常模式的異常，無法準確判斷每筆資料屬於哪個特定異常類別，D 敘述有誤。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_3",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某電子製造公司在產線上導入 AI 系統，自動判斷電路板是否存在焊接瑕疵，並取代人工目視檢查。該系統需處理大量產品外觀影像，並在高產量環境下短時間內完成品質判定。下列何者最不符合此應用所展現的 AI 核心技術能力？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "自然語言處理(Natural Language Processing)"
+        },
+        {
+          "id": "opt_b",
+          "text": "電腦視覺(Computer Vision)"
+        },
+        {
+          "id": "opt_c",
+          "text": "異常偵測(Anomaly Detection)"
+        },
+        {
+          "id": "opt_d",
+          "text": "診斷性分析(Diagnostic Analytics)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "電路板焊接瑕疵判定是影像任務，核心能力是電腦視覺與異常偵測；自然語言處理與此應用無關。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_4",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某金融科技公司的交易系統，在毫秒等級的時間內持續掃描跨市場價格差異、分析大量即時報價，並自動執行交易指令。系統架構師在技術選用評估時，需確認該系統於即時交易決策中最核心依賴的 AI 能力。下列何者最能正確說明其核心AI 能力？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "透過自然語言處理技術分析財經新聞語意，作為輔助性市場情緒指標"
+        },
+        {
+          "id": "opt_b",
+          "text": "快速分析龐大市場數據並在極短時間內識別交易機會，驅動自動化交易決策"
+        },
+        {
+          "id": "opt_c",
+          "text": "運用生成對抗網路模擬極端市場情境，預先產出各類黑天鵝事件的應對策略"
+        },
+        {
+          "id": "opt_d",
+          "text": "透過推薦系統技術，根據投資人歷史交易行為推薦最適合的投資組合標的"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "毫秒級掃描跨市場價差並自動下單，核心能力是快速分析龐大即時數據、識別交易機會並驅動自動化決策。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_5",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某地方政府導入 AI 系統審核低收入補助資格。系統已通過內部測試且準確率高，但民間團體指出不同族群核准率差異顯著。政府表示該系統由專業廠商開發，且未接獲大量申訴。依《人工智慧基本法》精神，下列何者為最適當之優先作法？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "要求廠商提出無歧視聲明，並持續觀察"
+        },
+        {
+          "id": "opt_b",
+          "text": "提升模型整體準確率，以降低錯誤影響"
+        },
+        {
+          "id": "opt_c",
+          "text": "進行偏誤影響評估並建立可解釋與申訴機制"
+        },
+        {
+          "id": "opt_d",
+          "text": "因尚無大量申訴，暫不調整現行制度"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "族群核准率差異顯著時，依人工智慧基本法精神應先做偏誤影響評估，並建立可解釋與申訴機制，不能只靠廠商聲明或提升準確率。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_6",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某AI 新創公司申請 AI 系統認證，並聲稱其產品已通過我國「AI 產品與系統評測中心」之生成式 AI 評測。下列何者不屬於該中心之評測項目？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "資安(Secure)"
+        },
+        {
+          "id": "opt_b",
+          "text": "公平性(Fair)"
+        },
+        {
+          "id": "opt_c",
+          "text": "效率性(Efficiency)"
+        },
+        {
+          "id": "opt_d",
+          "text": "可靠性(Reliability)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "評測中心生成式 AI 評測項目包含資安、公平性、可靠性等，「效率性」不在其列。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_7",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某媒體集團計畫自行訓練一套生成式 AI 系統，用於自動產出新聞摘要與評論內容。在專案啟動會議中，法務與技術團隊共同討論如何從訓練階段就降低模型產出有害或偏頗內容的風險，並兼顧內容的多元性與公平性。請問下列哪一項措施最應該在模型訓練階段優先落實？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "確保訓練資料來源多元，並經過嚴格的內容清洗與偏見過濾，以減少模型學習到有害或偏頗資訊的風險"
+        },
+        {
+          "id": "opt_b",
+          "text": "完全避免使用任何外部文本資料，以降低模型學習到不當內容的可能性"
+        },
+        {
+          "id": "opt_c",
+          "text": "僅使用公司內部的新聞稿與公告進行訓練，確保資料來源可控且符合企業立場"
+        },
+        {
+          "id": "opt_d",
+          "text": "限制模型僅能產出固定格式的內容，從輸出端約束模型避免生成不當資訊"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "訓練階段降風險要從資料下手：來源多元並嚴格清洗與偏見過濾，避免模型學到有害或偏頗內容，同時兼顧多元與公平。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_8",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某保險公司規劃推出一套 AI 核保輔助系統，針對線上投保申請進行初步風險評估並自動回覆審核結果。系統開發完成後，依據金融機構運用人工智慧技術作業規範，系統在正式與消費者互動前，必須確認相關揭露義務已落實。請問下列何者不屬於該規範要求金融機構必要揭露的事項？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "詳細公開本系統所採用的機器學習模型架構與完整訓練資料內容"
+        },
+        {
+          "id": "opt_b",
+          "text": "說明本服務的適用對象與用途範圍，使消費者了解系統的使用限制與服務邊界"
+        },
+        {
+          "id": "opt_c",
+          "text": "說明當消費者對 AI 核保結果有異議時，是否提供人工複核或申訴管道"
+        },
+        {
+          "id": "opt_d",
+          "text": "告知消費者本次核保審查結果係由 AI 系統自動完成，非人工逐案審核"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "規範要求揭露適用對象與用途、申訴或人工複核管道、是否由 AI 自動完成；不要求公開模型架構與完整訓練資料。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_9",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某大型醫院導入 AI 輔助診斷系統，用於分析病患的電子病歷與影像資料並提供疾病風險評分。系統上線後，院方陸續收到三類回饋：①放射科醫師反映無法理解系統判斷某病患為高風險的依據與理由；②數位治理委員會發現系統對特定族裔病患的誤診率顯著偏高；③資訊安全部門指出部分病患個資在未告知當事人的情況下被納入模型再訓練。依據 AI 倫理五大核心原則，上述三類問題分別對應哪一項原則的違反？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "①違反安全性、②違反問責性、③違反透明性"
+        },
+        {
+          "id": "opt_b",
+          "text": "①違反隱私性、②違反安全性、③違反公平性"
+        },
+        {
+          "id": "opt_c",
+          "text": "①違反公平性、②違反透明性、③違反問責性"
+        },
+        {
+          "id": "opt_d",
+          "text": "①違反透明性、②違反公平性、③違反隱私性"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "無法理解判斷依據違反透明性，特定族裔誤診率偏高違反公平性，未告知就把個資拿去再訓練違反隱私性。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_10",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某市政府環保局計畫建立空氣品質監測 AI 系統，需整合全市 5 萬個感測器的即時數據(每秒產生大量資料記錄)，並持續接收氣象、交通與工廠排放等資料，且需即時處理持續產生的資料。就大數據特性分析，下列何者最能說明此專案面臨的主要挑戰組合？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "Volume 與Velocity，因為資料量龐大且持續高速產生"
+        },
+        {
+          "id": "opt_b",
+          "text": "Variety 與Veracity，因為資料來源多元且需確保正確性"
+        },
+        {
+          "id": "opt_c",
+          "text": "Velocity 與Value，因為需即時判斷資料是否具有分析價值"
+        },
+        {
+          "id": "opt_d",
+          "text": "Volume 與Value，因為需從大量資料中篩選出有用資訊"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "5 萬個感測器每秒大量產生資料，挑戰是 Volume（量大）與 Velocity（高速持續產生）的組合。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_11",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某保險公司建立理賠風險預測模型時，資料科學家在特徵選擇階段提出以「性別」作為預測愛滋病毒感染風險的輸入特徵之一。資料治理委員會在審查特徵清單時，對此提出異議。下列哪一項理由最能說明「以性別預測愛滋病毒感染風險」是不適當的原因？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "性別為類別型變數，需進行編碼轉換才能輸入模型，增加前處理複雜度"
+        },
+        {
+          "id": "opt_b",
+          "text": "性別特徵在資料集中可能存在缺失值，影響模型訓練的穩定性"
+        },
+        {
+          "id": "opt_c",
+          "text": "以性別作為感染風險的代理特徵，會強化對特定族群的歧視性標籤，違反公平性原則"
+        },
+        {
+          "id": "opt_d",
+          "text": "性別特徵與感染風險之間的統計相關性有限，可能降低模型預測效能"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "以性別作為感染風險代理特徵會強化對特定族群的歧視性標籤，違反公平性原則，這是治理審查反對的主因。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_12",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某製造業導入 AI 進行生產排程，需整合 ERP(企業資源規劃系統)訂單資料、設備感測器產生的連續數值紀錄，以及維修技師手寫異常描述(掃描為 PDF)。資料治理主管需判斷三類資料的型態。下列何者最能正確對應其資料型態？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "ERP 訂單資料為半結構化、感測器數值為結構化、維修文字描述為非結構化"
+        },
+        {
+          "id": "opt_b",
+          "text": "ERP 訂單資料為結構化、感測器數值為結構化、維修文字描述為非結構化"
+        },
+        {
+          "id": "opt_c",
+          "text": "ERP 訂單資料為結構化、感測器數值為非結構化、維修文字描述為半結構化"
+        },
+        {
+          "id": "opt_d",
+          "text": "三者皆屬結構化資料，因為都可以轉換為數值格式後進行分析"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "ERP 訂單與感測器數值都有固定欄位結構，屬結構化；手寫異常描述掃描成 PDF 是非結構化文字。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_13",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某銀行建立機器學習模型預測客戶的貸款違約風險。資料集中有一個「職業類別」欄位，包含「工程師、教師、業務、自由業」等類別。工程師計劃將此欄位進行編碼處理後直接輸入線性模型。下列哪一種編碼方式最可能導致模型錯誤解讀類別之間的關係？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "One-Hot Encoding"
+        },
+        {
+          "id": "opt_b",
+          "text": "Binary Encoding"
+        },
+        {
+          "id": "opt_c",
+          "text": "Target Encoding"
+        },
+        {
+          "id": "opt_d",
+          "text": "Label Encoding"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "Label Encoding 把職業類別編成 0、1、2、3 的整數，線性模型會誤以為類別間有大小順序關係，最容易錯誤解讀。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_14",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某能源公司以過去三年每小時用電資料建立需求預測模型，並以 5-fold 交叉驗證評估，但上線後誤差偏高。技術主管認為問題出在資料分割方式。下列何者最能說明使用標準 k-fold 交叉驗證的根本問題？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "k-fold 交叉驗證需要的計算資源過大，不適合處理三年以上的長期資料"
+        },
+        {
+          "id": "opt_b",
+          "text": "k-fold 交叉驗證會隨機分割資料，使訓練集中可能包含比測試集更晚的時間點，破壞時間依賴性"
+        },
+        {
+          "id": "opt_c",
+          "text": "k-fold 交叉驗證的折數設定過少，應改為 10-fold 以提升驗證穩定性"
+        },
+        {
+          "id": "opt_d",
+          "text": "k-fold 交叉驗證僅適用於分類問題，不適合電力需求這類連續數值預測任務"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "時間序列資料隨機分割會讓訓練集包含比測試集更晚的時間點，破壞時間依賴性並造成資料洩漏，評估過於樂觀；應以時間切分驗證。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_15",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某醫療院所建置病患再住院風險預測模型，特徵包含「年齡」、「體重」、「血壓數值」及「診斷類別代碼」等，資料科學家考慮是否需對數值特徵進行標準化(Standardization)處理。下列何種模型對特徵尺度最不敏感、最適合在不進行標準化的情況下直接使用上述特徵進行訓練？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "線性迴歸(Linear Regression)"
+        },
+        {
+          "id": "opt_b",
+          "text": "支援向量機(Support Vector Machine)"
+        },
+        {
+          "id": "opt_c",
+          "text": "K 近鄰演算法(K-Nearest Neighbors)"
+        },
+        {
+          "id": "opt_d",
+          "text": "決策樹(Decision Tree)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "決策樹以門檻切分特徵，對數值尺度不敏感，不標準化也能直接訓練；線性迴歸、SVM、KNN 都受尺度影響。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_16",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某企業集團在多個領域導入 AI 技術，應用於不同業務場景。請問下列哪一項最符合異常檢測(Anomaly Detection)的主要應用目標？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "分析客戶的消費行為資料，將客群依偏好進行分群，以制定差異化行銷策略"
+        },
+        {
+          "id": "opt_b",
+          "text": "根據歷史交易與客戶資料，建立模型預測未來可能發生違約的客戶"
+        },
+        {
+          "id": "opt_c",
+          "text": "彙整企業各部門的營運數據，建立儀表板供管理層追蹤關鍵績效指標(KPI)的變化"
+        },
+        {
+          "id": "opt_d",
+          "text": "從設備感測資料中，即時偵測出與正常運作模式顯著偏離的訊號，以預警可能發生的故障"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "異常檢測的目標是即時偵測偏離正常運作模式的訊號並預警故障；分群、違約預測、KPI 儀表板都不是異常檢測。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_17",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某交通局計劃將公車乘客刷卡資料提供給學術機構進行通勤模式研究，該資料包含卡號、上下車時間、路線編號等欄位，且需保留跨時間追蹤同一乘客行為能力。為保護乘客隱私，下列哪種處理方式最符合個人資料保護法的去識別化要求？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "將卡號欄位全部刪除，僅保留上下車時間與路線編號"
+        },
+        {
+          "id": "opt_b",
+          "text": "對卡號進行 MD5 雜湊處理，並保留對照表供查詢"
+        },
+        {
+          "id": "opt_c",
+          "text": "將資料彙總為每日各路線總乘客數統計"
+        },
+        {
+          "id": "opt_d",
+          "text": "將卡號替換為隨機編號，且不保留任何對應關係"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "要保留跨時間追蹤同一乘客又去識別化，把卡號換成隨機編號且不保留對應關係；保留對照表或可逆雜湊仍能還原身份。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_18",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某工業感測器回傳溫度時序資料，約 5%出現遺漏值，確認為短暫失聯所致，非設備異常。資料工程師需在不引入虛假異常的前提下進行補值。考量資料具時間連續性，下列何種填補方式最為合適？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "將遺漏值全數填補為 0"
+        },
+        {
+          "id": "opt_b",
+          "text": "以前後時間點的觀測值進行線性插補"
+        },
+        {
+          "id": "opt_c",
+          "text": "填補整份資料的平均值"
+        },
+        {
+          "id": "opt_d",
+          "text": "直接刪除包含遺漏值的時間點"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "溫度時序短暫失聯的遺漏值，以前後時間點線性插補最符合連續性；填 0 或平均值會製造假異常，刪除會破壞序列。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_19",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某溫室農場開發 AI 系統自動識別作物葉片上的害蟲種類，測試結果顯示：在1000 張測試影像中，系統正確識別出 80 隻害蟲，但誤判了 20 張正常葉片為有害蟲，同時漏檢了 10 隻實際存在的害蟲。對於害蟲檢測這個關鍵任務，下列哪個評估指標最需要優先關注？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "召回率(Recall)"
+        },
+        {
+          "id": "opt_b",
+          "text": "精確率(Precision)"
+        },
+        {
+          "id": "opt_c",
+          "text": "準確率(Accuracy)"
+        },
+        {
+          "id": "opt_d",
+          "text": "F1 分數(F1-Score)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "害蟲檢測漏檢代價高，要優先關注召回率：實際害蟲中被找出的比例，漏檢越少召回率越高。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_20",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某跨國企業需透過網路將各國子公司之敏感資料傳輸至總部進行模型訓練。資訊安全主管要求在傳輸過程中防範中間人攻擊，避免資料遭竊取或竄改。在不影響系統跨國即時傳輸效率之前提下，下列哪一項措施最能有效降低此風險？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "在接收端加強存取權限與身分驗證，限制只有授權人員可讀取資料"
+        },
+        {
+          "id": "opt_b",
+          "text": "在資料傳輸過程中進行加密，並確認雙方身分以確保通訊安全"
+        },
+        {
+          "id": "opt_c",
+          "text": "將資料拆分為多個部分分批傳送，降低單次資料外洩風險"
+        },
+        {
+          "id": "opt_d",
+          "text": "改用離線備援方式進行跨國資料交換，以降低網路攻擊風險"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "防中間人攻擊要在傳輸過程加密並確認雙方身分（TLS 等機制），確保資料不被竊取或竄改；接收端權限控管擋不住傳輸攔截。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_21",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "關於深度學習(Deep Learning)，下列敘述何者最為正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "深度學習模型通常需要人工設計特徵，以提升模型表現"
+        },
+        {
+          "id": "opt_b",
+          "text": "深度學習主要應用於資料壓縮與特徵轉換，較少用於預測任務"
+        },
+        {
+          "id": "opt_c",
+          "text": "深度學習透過多層神經網路，能自動從大量資料中學習抽象特徵"
+        },
+        {
+          "id": "opt_d",
+          "text": "深度學習模型通常不需要大量資料即可達到良好效果，適合資料量有限的情境"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "深度學習以多層神經網路自動從大量資料學習抽象特徵，不需人工設計特徵，但通常需要大量資料。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_22",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某企業於不同業務場景導入 AI 應用。下列關於其應用情境與機器學習類型的敘述，何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "客服對話分析中，同時使用少量標註資料與大量未標註資料進行訓練，屬於監督式學習(Supervised Learning)"
+        },
+        {
+          "id": "opt_b",
+          "text": "商品分類系統依據顧客購買行為自動將商品分群，且未使用任何標註資料，屬於監督式學習(Supervised Learning)"
+        },
+        {
+          "id": "opt_c",
+          "text": "自動駕駛系統根據操作結果的回饋持續調整決策策略，屬於非監督式學習(Unsupervised Learning)"
+        },
+        {
+          "id": "opt_d",
+          "text": "使用者行為分析中，依據瀏覽與點擊模式將使用者分群，且未使用標註資料，屬於非監督式學習(Unsupervised Learning)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "無標註資料依瀏覽點擊模式將使用者分群，是非監督式學習；A 是半監督、B 也是非監督、C 是強化學習，敘述皆錯置。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_23",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某房仲業者委託 AI 團隊開發一套房價預測系統，希望根據物件坪數、屋齡、樓層與地段等條件，自動估算每間房屋的成交價格，供業務人員作為議價參考依據。下列哪一種指標最適合在系統上線前評估模型的預測準確程度？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "均方誤差(MSE)"
+        },
+        {
+          "id": "opt_b",
+          "text": "精確率(Precision)"
+        },
+        {
+          "id": "opt_c",
+          "text": "F1 分數(F1 Score)"
+        },
+        {
+          "id": "opt_d",
+          "text": "召回率(Recall)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "房價是連續數值預測，用均方誤差（MSE）評估預測準確程度；精確率、召回率、F1 是分類指標。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_24",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某電商平台導入強化學習(Reinforcement Learning)技術優化商品推薦策略，AI代理(AI Agent)會根據使用者的點擊與購買行為持續調整推薦內容。技術團隊在討論中發現，系統面臨一個核心挑戰：若 AI Agent 總是推薦過去表現良好的商品，可能會錯失發掘更高潛力商品的機會；但若頻繁嘗試未知商品，又可能影響短期的推薦成效與使用者體驗。請問上述情境敘述的是強化學習中哪一個核心問題？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "探索與利用的權衡(Exploration vs. Exploitation)"
+        },
+        {
+          "id": "opt_b",
+          "text": "偏差與變異的權衡(Bias vs. Variance)"
+        },
+        {
+          "id": "opt_c",
+          "text": "梯度爆炸與消失(Vanishing and Exploding Gradients)"
+        },
+        {
+          "id": "opt_d",
+          "text": "過擬合與欠擬合(Overfitting and Underfitting)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "總推薦過去表現好的商品是利用（exploitation），嘗試未知商品是探索（exploration），兩者取捨是強化學習核心問題。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_25",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某語音辨識系統需分析長時間的語音序列，發現當句子較長時，模型難以保留長時間序列中的前段資訊，導致辨識準確度下降。為改善此問題，下列何種模型最適合？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "長短期記憶網路(LSTM)"
+        },
+        {
+          "id": "opt_b",
+          "text": "循環神經網路(RNN)"
+        },
+        {
+          "id": "opt_c",
+          "text": "卷積神經網路(CNN)"
+        },
+        {
+          "id": "opt_d",
+          "text": "生成式對抗網路(GAN)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "長語音序列前段資訊易遺忘，LSTM 以記憶單元與閘門保留長期資訊，最適合改善此問題。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_26",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某大型連鎖超市建置生鮮商品損耗預測模型，以減少報廢損失。資料庫中共有120 萬筆銷售紀錄，但僅有約 8 萬筆資料標記為「正常銷售」或「損耗發生」，其餘資料均未標註。在標註資源有限的情況下，團隊希望提升模型預測表現。請問下列哪一種機器學習方式最適合此情境？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "監督式學習(Supervised Learning)，以8 萬筆已標註資料訓練分類模型，捨棄其餘 112 萬筆無標註資料"
+        },
+        {
+          "id": "opt_b",
+          "text": "半監督式學習(Semi-supervised Learning)，同時利用少量已標註資料學習分類邊界，並從大量無標註資料中學習資料整體分布特性"
+        },
+        {
+          "id": "opt_c",
+          "text": "非監督式學習(Unsupervised Learning)，對全部 120 萬筆資料進行自動分群，再由專家事後人工確認各群所代表的損耗類型"
+        },
+        {
+          "id": "opt_d",
+          "text": "強化學習(Reinforcement Learning)，讓模型在每次預測後依據實際損耗結果作為回饋訊號，持續調整損耗預警策略"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "少量標註加大量未標註資料，半監督式學習同時用標註資料學分類邊界、從未標註資料學整體分布，最符合標註資源有限的情境。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_27",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某製造業評估在不同場景導入 AI，包含：(甲)依據設備感測器數值判斷是否出現異常；(乙)依據客服對話內容判斷客戶情緒；(丙)依據產品影像輪廓直接進行瑕疵分類。下列哪一種情境最適合以自編碼器(Autoencoder)作為主要模型架構？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "甲"
+        },
+        {
+          "id": "opt_b",
+          "text": "乙"
+        },
+        {
+          "id": "opt_c",
+          "text": "丙"
+        },
+        {
+          "id": "opt_d",
+          "text": "甲與丙"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "自編碼器學習正常資料的重建、偏離者即異常，最適合甲的設備感測異常判斷；情緒判斷與影像瑕疵分類是監督式分類任務。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_28",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某AI 團隊正在訓練一個深度神經網路，用於辨識工廠產線上的瑕疵零件。工程師發現訓練過程中損失函數震盪幅度大，且不同批次資料造成模型學習方向不穩定。為改善此問題，團隊在各隱藏層加入 Batch Normalization 機制。請問此調整在訓練階段最主要的作用為何？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "將輸入影像標準化，使不同類別的特徵分布更加一致"
+        },
+        {
+          "id": "opt_b",
+          "text": "自動調整模型權重初始化方式，以避免訓練初期震盪"
+        },
+        {
+          "id": "opt_c",
+          "text": "增加模型隱藏層的非線性能力，以提升分類精度上限"
+        },
+        {
+          "id": "opt_d",
+          "text": "降低不同批次輸入造成的內部特徵分布變動，使梯度更新更穩定"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "Batch Normalization 正規化每層輸入分布，降低不同批次造成的內部特徵分布變動，讓梯度更新更穩定、訓練更快。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_29",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某AI 研究團隊採用 GRPO(Group Relative Policy Optimization)作為一種基於強化學習的模型優化方法，用於提升大型語言模型的表現。請問 GRPO 最適合用來強化模型在哪一類任務上的表現？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "判斷客服留言的情緒傾向，將每則訊息快速歸類為正面、負面或中性"
+        },
+        {
+          "id": "opt_b",
+          "text": "將客服電話錄音即時轉換為文字，供後續人工審閱使用"
+        },
+        {
+          "id": "opt_c",
+          "text": "針對數學應用題或邏輯謎題，逐步推導出正確解答"
+        },
+        {
+          "id": "opt_d",
+          "text": "分析商品圖片的外觀特徵，自動辨識類別與品項"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "GRPO 以強化學習依群組相對獎勵優化推理，適合數學應用題、邏輯謎題這類需逐步推導且答案可驗證的任務。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_30",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某法律科技公司開發一套合約風險審查系統，可自動分析合約內容並標示潛在的高風險條款。律師在使用過程中，希望了解模型做出風險判斷的依據，因此系統導入顯著性圖(Saliency Map)作為可解釋 AI 的方法。請問在此自然語言處理(Natural Language Processing, NLP)應用情境中，顯著性圖主要用來標示什麼？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "合約中各段落之間的語意相似程度，協助辨識重複或可能矛盾的條款"
+        },
+        {
+          "id": "opt_b",
+          "text": "模型在進行預測時，輸入文字中對結果影響程度較高的文字片段"
+        },
+        {
+          "id": "opt_c",
+          "text": "不同版本合約之間的文字差異，用以標示新增或修改的條款位置"
+        },
+        {
+          "id": "opt_d",
+          "text": "模型在訓練資料中學習到的高頻詞彙，反映常見的風險相關用語"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "顯著性圖在 NLP 中標示輸入文字中對預測結果影響較高的片段，讓律師看到模型判斷高風險條款的依據。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_31",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某製造業 AI 品質預測模型採用部分依賴圖(Partial Dependence Plots, PDP)分析特徵影響效果。資料科學家希望了解「溫度特徵」對良品率的整體影響趨勢，但主管進一步詢問，是否能用 PDP 判斷某一筆瑕疵產品批次資料中，溫度是否為主要原因。下列何者最能說明 PDP 在此情境中的限制？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "PDP 無法顯示模型的預測準確率"
+        },
+        {
+          "id": "opt_b",
+          "text": "PDP 僅能反映模型輸出結果，無法提供任何特徵影響的資訊"
+        },
+        {
+          "id": "opt_c",
+          "text": "PDP 僅能用於單一特徵分析，無法同時考慮多個特徵的影響"
+        },
+        {
+          "id": "opt_d",
+          "text": "PDP 僅呈現整體趨勢，無法判斷單一批次的原因"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "PDP 呈現特徵對預測的整體平均趨勢，無法判斷單一批次資料中溫度是否為主要原因，個案歸因要用 SHAP／LIME 等局部解釋。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_32",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某銀行使用 LIME(Local Interpretable Model-agnostic Explanations)來解釋其信貸審核模型的決策結果。分析師在閱讀解釋報告時，看到系統建立了一個簡化模型來近似原模型在該筆資料附近的行為。下列何者最能說明 LIME 中代理模型(Surrogate model)的意義？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "一個全局解釋所有預測的線性代理模型"
+        },
+        {
+          "id": "opt_b",
+          "text": "用於產生擾動資料的資料生成機制"
+        },
+        {
+          "id": "opt_c",
+          "text": "一種獨立訓練的生成式模型，用於輔助預測"
+        },
+        {
+          "id": "opt_d",
+          "text": "用於擬合原黑箱模型在目標實例附近的預測行為"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "LIME 的代理模型是可解釋的簡化模型，擬合黑箱模型在目標實例附近的預測行為，屬局部解釋，不是全局模型。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_33",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "小明在 2025 年使用AI 模型，將自己的照片轉換為公仔風格影像。該模型在維持生成品質的同時，也能在模型規模較大的情況下兼顧運算效率。下列何者最能敘述此模型可能採用的設計方式？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "基於單一稠密 Transformer 架構，每次運算都使用全部模型參數"
+        },
+        {
+          "id": "opt_b",
+          "text": "採用稀疏專家混合(Sparse Mixture-of-Experts)架構，每次僅使用部分模型來提升效率"
+        },
+        {
+          "id": "opt_c",
+          "text": "採用生成對抗網路(GAN)，透過兩個模型互相比較來提升影像品質"
+        },
+        {
+          "id": "opt_d",
+          "text": "採用卷積神經網路(CNN)，直接進行影像轉換"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "規模大又要兼顧效率，稀疏專家混合（MoE）每次只啟用部分專家參數運算，維持品質同時降低運算量。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_34",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "CLIP 與 DINO 皆屬於自監督學習(Self-supervised Learning)模型，但其訓練資料來源有所不同。下列何者最能正確敘述兩者在訓練資料型態上的差異？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "皆使用有標註圖像資料進行監督式學習"
+        },
+        {
+          "id": "opt_b",
+          "text": "皆使用未標註圖像資料進行自監督學習"
+        },
+        {
+          "id": "opt_c",
+          "text": "CLIP 使用圖像與文字配對資料，DINO 使用未標註圖像資料"
+        },
+        {
+          "id": "opt_d",
+          "text": "CLIP 使用未標註圖像資料，DINO 使用圖像與文字配對資料"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "CLIP 用圖像與文字配對資料做對比學習，DINO 只用未標註圖像做自監督學習，訓練資料型態不同。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_35",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某企業導入大型語言模型(LLM)進行長篇法規文件的問答查詢。使用者反映，當問題需整合文件中較不相關的資訊時，模型回答的連貫性與準確性明顯下降。技術團隊認為此現象與模型架構特性有關。下列何者最能說明傳統Transformer 在此情境下的限制？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "模型在推理時僅能依賴固定長度的上下文窗口，無法同時處理分散於全文的資訊"
+        },
+        {
+          "id": "opt_b",
+          "text": "模型能記住的內容取決於訓練語料，推理時遇到新內容可能無法應對"
+        },
+        {
+          "id": "opt_c",
+          "text": "Transformer 在長序列處理時效率下降，但仍可完整處理所有輸入內容"
+        },
+        {
+          "id": "opt_d",
+          "text": "每次推理後 Transformer 都需重新訓練才能記住新的資訊"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "Transformer 推理受固定上下文窗口限制，資訊分散在全文、超出窗口就無法同時處理，連貫性與準確性下降。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_36",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "小明剛加入一間電商公司擔任 AI 專案的業務窗口，在與技術團隊的交接會議中，工程師說明模型訓練時，會持續比對預測值與實際值之間的差距，並透過一套機制逐步調整模型內部參數，直到預測結果趨於穩定為止。請問工程師敘述的是深度學習中哪個元件的功能？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "優化器(Optimizer)"
+        },
+        {
+          "id": "opt_b",
+          "text": "資料前處理模組"
+        },
+        {
+          "id": "opt_c",
+          "text": "模型架構"
+        },
+        {
+          "id": "opt_d",
+          "text": "激活函數(Activation Function)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "比對預測與實際差距、逐步調整參數使預測趨於穩定，是優化器（Optimizer）依梯度更新權重的功能。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_37",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某醫療 AI 系統使用深度學習模型分析胸腔 X 光影像，判斷患者是否罹患肺炎。醫院評估委員會要求系統必須能夠標示「影像中哪些區域對本次診斷判斷影響最大」，以供放射科醫師進行審核確認。 下列哪一種可解釋 AI 技術最能直接滿足「標示影像中對預測結果影響最大的區域」此一需求？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "LIME(Local Interpretable Model-agnostic Explanations)"
+        },
+        {
+          "id": "opt_b",
+          "text": "SHAP(SHapley Additive exPlanations)"
+        },
+        {
+          "id": "opt_c",
+          "text": "部分依賴圖(Partial Dependence Plot, PDP)"
+        },
+        {
+          "id": "opt_d",
+          "text": "顯著性圖(Saliency Map)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "要標示影像中對診斷影響最大的區域，顯著性圖（Saliency Map）直接以熱區呈現像素影響程度，最符合需求。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_38",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某電商平台希望偵測異常評論行為，例如大量重複貼文或疑似機器人生成的評論。由於此類異常樣本難以事先完整標記，系統主要依據大量正常評論的分布來識別偏離行為。下列哪一種機器學習框架最能滿足此系統的設計需求？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "非監督式學習(Unsupervised Learning)的關聯規則挖掘，從評論中找出常見字詞組合"
+        },
+        {
+          "id": "opt_b",
+          "text": "監督式學習(Supervised Learning)的二元分類，從已標記資料學習分類模型"
+        },
+        {
+          "id": "opt_c",
+          "text": "半監督式學習(Semi-supervised Learning)的異常偵測，辨識偏離正常分布的評論行為"
+        },
+        {
+          "id": "opt_d",
+          "text": "強化學習(Reinforcement Learning)，透過回饋機制優化評論判斷策略"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "異常樣本難以完整標記、依正常評論分布識別偏離行為，屬半監督式異常偵測框架。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_39",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "在命名實體辨識(Named Entity Recognition, NER)任務中，模型需根據整句文字判斷每個詞的標籤，並考慮詞與詞之間的關聯性。若採用 ConditionalRandom Field(CRF)作為模型，下列何者最能描述其模型類型？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "生成式模型(Generative Model)"
+        },
+        {
+          "id": "opt_b",
+          "text": "無監督模型(Unsupervised Model)"
+        },
+        {
+          "id": "opt_c",
+          "text": "鑑別式模型(Discriminative Model)"
+        },
+        {
+          "id": "opt_d",
+          "text": "自迴歸模型(Autoregressive Model)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "CRF 直接學習輸入序列到標籤序列的條件機率並考量標籤間關聯，屬鑑別式模型。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_40",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某音樂串流平台希望開發一套 AI 系統，能根據平台上累積的大量歌曲資料，自動生成具有不同風格變化的全新旋律，供創作者作為靈感參考。平台技術長在評估方案時強調，系統不能只是播放或拼接既有歌曲片段，也不能僅進行資料的重建，而是要真正學習音樂的結構與風格，並創作出從未出現過的新旋律。請問下列哪一種模型技術最符合此需求？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "K-近鄰演算法(K-Nearest Neighbors, KNN)"
+        },
+        {
+          "id": "opt_b",
+          "text": "自編碼器(Autoencoder)"
+        },
+        {
+          "id": "opt_c",
+          "text": "生成對抗網路(GAN)"
+        },
+        {
+          "id": "opt_d",
+          "text": "隨機森林(Random Forest)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "要真正學習音樂結構風格並創作全新旋律，GAN 以生成器與判別器對抗訓練產生新樣本；自編碼器偏重建，KNN 與隨機森林不生成。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_41",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某資安公司正在評估導入機器學習模型來偵測網路流量中的異常連線行為。技術團隊在比較各種演算法時，其中一位工程師建議採用支援向量機(SVM)。請問下列何者最正確敘述支援向量機的特性？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "擅長處理大規模非結構化資料，且模型訓練完成後可自動適應新進資料而無需重新建模"
+        },
+        {
+          "id": "opt_b",
+          "text": "透過多個模型的集體決策來提升預測穩定性，在資料量不足時仍能維持一定的準確率"
+        },
+        {
+          "id": "opt_c",
+          "text": "在高維度且樣本數相對有限的情境下表現良好，但當訓練資料量龐大時運算成本會顯著上升"
+        },
+        {
+          "id": "opt_d",
+          "text": "具備強大的特徵自動萃取能力，特別適合影像與語音等需要逐層抽象化處理的複雜任務"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "SVM 在高維度、樣本數相對有限時表現良好，但訓練資料量龐大時運算成本顯著上升。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_42",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "下列哪一項是可解釋人工智慧(XAI)領域，LIME(Local Interpretable Model-agnostic Explanations)最可能被用於的情境？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "分析即時通訊系統中訊息傳輸效率的瓶頸"
+        },
+        {
+          "id": "opt_b",
+          "text": "建立機制以強化系統中的資料安全與隱私保護"
+        },
+        {
+          "id": "opt_c",
+          "text": "當某筆貸款申請被模型拒絕時，分析該筆資料中各項因素與結果之間的關聯"
+        },
+        {
+          "id": "opt_d",
+          "text": "監控並優化推薦系統的回應速度與系統效能，以提升整體使用體驗"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "LIME 適合解釋單一預測，如分析某筆貸款被拒絕時各因素與結果的關聯；不是效能監控或資安工具。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_43",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某信用評分公司導入 SHAP(SHapley Additive exPlanations)框架分析機器學習模型的輸出行為。分析師希望了解：「對於某位特定申請人被評為高風險的信用評分，各項輸入特徵分別對這個評分結果貢獻了多少」。下列哪一項最能正確說明SHAP Shapley 值在此情境中所提供的資訊？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "各特徵在模型訓練過程中對結果穩定性的影響程度"
+        },
+        {
+          "id": "opt_b",
+          "text": "此申請人的各項特徵，分別讓風險評分上升或下降的影響程度"
+        },
+        {
+          "id": "opt_c",
+          "text": "各特徵在所有客戶資料中對整體預測準確度的影響程度"
+        },
+        {
+          "id": "opt_d",
+          "text": "各特徵在模型中被使用的頻率"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "SHAP 值說明這位申請人的各項特徵分別讓風險評分上升或下降多少，屬單一個案的貢獻分配。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_44",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某金融集團評估將大型語言模型導入客服與風控系統，團隊採用如 120B 參數等級的超大型語言模型以確保回應品質。請問下列何者最能說明企業在正式環境部署超大型語言模型時，最需要優先考量的因素？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "模型參數量龐大，導致每次輸出結果差異極大，難以符合金融業對回應一致性的要求"
+        },
+        {
+          "id": "opt_b",
+          "text": "超大型模型無法支援批次處理，在高併發的客服場景下將造成嚴重的服務瓶頸"
+        },
+        {
+          "id": "opt_c",
+          "text": "推理延遲較高且運算資源消耗龐大，每次請求成本遠高於小型模型，需在模型效能與營運成本之間審慎權衡"
+        },
+        {
+          "id": "opt_d",
+          "text": "模型會依任務複雜度自動調整運算資源配置，因此不需特別考量推理成本"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "超大型模型推理延遲高、運算資源消耗大、每請求成本遠高於小模型，部署前要在效能與營運成本間審慎權衡。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_45",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某智慧交通系統在城市主要路口安裝監視攝影機，需即時識別畫面中的汽車、機車、公車等不同車輛類型，並統計各路口的車輛流量以支援號誌控制優化。下列哪一種神經網路架構最適合處理此類影像中的物件類型識別任務？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "循環神經網路(RNN)，適合處理序列資料"
+        },
+        {
+          "id": "opt_b",
+          "text": "卷積神經網路(CNN)，適合處理影像資料"
+        },
+        {
+          "id": "opt_c",
+          "text": "長短期記憶網路(LSTM)，適合處理長期依賴"
+        },
+        {
+          "id": "opt_d",
+          "text": "多層感知機(MLP)，將輸入資料轉換為數值後進行分類"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "識別監視畫面中的車輛類型是影像物件識別，CNN 最適合處理影像資料；RNN／LSTM 用於序列資料。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_46",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "AutoSkill 框架的主要目標是什麼？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "建立一個降低對大型語言模型(LLM)依賴的自動化系統"
+        },
+        {
+          "id": "opt_b",
+          "text": "透過持續更新模型參數來提升任務表現"
+        },
+        {
+          "id": "opt_c",
+          "text": "將重複的互動經驗轉化為可重複使用的明確技能模組"
+        },
+        {
+          "id": "opt_d",
+          "text": "透過檢索外部知識來改善模型回應品質"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "AutoSkill 框架把重複互動經驗整理轉化為可重複使用的明確技能模組，供代理後續直接調用。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_47",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某大型語言模型(LLM)在訓練過程中，研究人員發現模型在生成文本時，長期集中產生少數幾種相似的回應形式，缺乏多樣性。下列何者最能說明此現象及其可能原因？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "過度擬合(Overfitting)"
+        },
+        {
+          "id": "opt_b",
+          "text": "模式崩潰(Mode Collapse)"
+        },
+        {
+          "id": "opt_c",
+          "text": "梯度消失(Vanishing Gradient)"
+        },
+        {
+          "id": "opt_d",
+          "text": "模型收斂速度(Convergence Rate)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "生成結果長期集中在少數相似形式、缺乏多樣性，是模式崩潰（Mode Collapse），常見於 GAN 等生成模型訓練。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_48",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某電商平台建置機器學習模型，用於預測用戶在瀏覽特定商品後的購買機率。模型上線初期表現穩定，但維運團隊在定期審查中發現兩種不同情形：情形甲：模型上線半年後恰逢消費趨勢轉變，過去高購買意願的用戶行為模式(如長時間停留商品頁)不再是強烈的購買訊號，即便輸入特徵分布與訓練期相近，模型預測準確率仍明顯下降。情形乙：平台新增了行動裝置端的入口，新用戶的年齡分布、裝置類型與使用時段特徵與原訓練資料差異顯著，導致模型對這批用戶的預測偏差增大。下列哪一項最能正確對應兩種情形所屬的模型劣化類型？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "甲為資料漂移(Data Drift)、乙為概念漂移(Concept Drift)"
+        },
+        {
+          "id": "opt_b",
+          "text": "甲為概念漂移(Concept Drift)、乙為資料漂移(Data Drift)"
+        },
+        {
+          "id": "opt_c",
+          "text": "甲為模型過擬合(Overfitting)、乙為資料漂移(Data Drift)"
+        },
+        {
+          "id": "opt_d",
+          "text": "甲與乙均屬概念漂移(Concept Drift)，因為兩者都導致模型預測準確率下降"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "甲是特徵分布相近但行為與購買的關係改變，屬概念漂移；乙是新用戶特徵分布與訓練資料差異顯著，屬資料漂移。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_49",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某資安公司目前以鑑別式 AI 偵測已知網路攻擊。為因應新型變種攻擊，研究人員計劃利用生成式 AI 模擬可能的攻擊流量，並納入防禦模型訓練。下列何者最能說明此做法對鑑別式 AI 防禦模型的主要助益？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "生成式 AI 可取代真實攻擊資料，降低蒐集成本"
+        },
+        {
+          "id": "opt_b",
+          "text": "生成式 AI 可直接負責防禦決策，取代原有模型"
+        },
+        {
+          "id": "opt_c",
+          "text": "模擬攻擊資料可使模型自動轉為生成式架構"
+        },
+        {
+          "id": "opt_d",
+          "text": "將模擬攻擊納入訓練，可提升模型對未知攻擊的辨識能力"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "以生成式 AI 模擬變種攻擊流量納入防禦模型訓練，可擴充攻擊樣本多樣性，提升對未知攻擊的辨識能力。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    },
+    {
+      "id": "q_ai_primary1_115-2_50",
+      "questionBank": "ai_primary1",
+      "type": "single",
+      "question": "某企業已部署一套預訓練大型語言模型作為內部知識問答系統，主要用於查詢人資、財務與法遵相關的內部規範。由於公司內規每月都會滾動更新，管理層要求系統在文件更新後必須能立即反映最新內容，不能等待模型重新訓練。技術團隊正在評估應採用檢索增強生成(RAG)還是微調(Fine-tuning)來因應此需求。請問下列哪一項評估最為正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "採用 Fine-tuning 較為適合，只要定期將更新後的內規文件加入訓練資料，模型便能即時反映最新規範內容"
+        },
+        {
+          "id": "opt_b",
+          "text": "採用 RAG 較為適合，將更新後的文件同步至外部知識庫，模型即可在不重新訓練的情況下立即查詢最新內容"
+        },
+        {
+          "id": "opt_c",
+          "text": "採用 Fine-tuning 較為適合，因為模型經過內規語料訓練後，回應品質會優於透過RAG 生成的答案"
+        },
+        {
+          "id": "opt_d",
+          "text": "兩者皆可達成需求，差異僅在於建置成本高低，與系統能否即時反映更新內容無關"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "內規每月更新又要立即反映，用 RAG 把更新文件同步到外部知識庫即可查詢最新內容，不需重新訓練；微調無法即時更新。",
+      "year": "115-2",
+      "category": "人工智慧基礎概論"
+    }
+  ]
+}

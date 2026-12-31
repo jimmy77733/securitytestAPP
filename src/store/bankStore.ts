@@ -32,8 +32,8 @@ function makeDefaultBanks(): BankOption[] {
 }
 
 /**
- * 把持久化的舊題庫清單與四個內建預設庫合併：
- * - 舊使用者 localStorage 只有 primary / intermediate 時，補上 ai1 / ai3；
+ * 把持久化的舊題庫清單與六個內建預設庫合併：
+ * - 舊使用者 localStorage 缺少新預設庫時（如 ai_primary1 / ai_primary2），自動補上；
  * - 使用者改過名的預設庫保留原名稱，不覆蓋；
  * - 自訂庫原樣保留在預設庫之後；
  * - 依 id 與 value 去重，不重複加入。
@@ -98,8 +98,8 @@ export const useBankStore = create<BankState>()(
     }),
     {
       name: 'bank-storage',
-      version: 2,
-      // v1（只有 primary / intermediate）→ v2（四庫）：合併補齊，不覆蓋使用者資料
+      version: 3,
+      // v1（只有 primary / intermediate）→ v2（四庫）→ v3（六庫）：合併補齊，不覆蓋使用者資料
       migrate: (persistedState) => {
         const state = (persistedState ?? {}) as Partial<BankState>;
         return { ...state, banks: mergeDefaultBanks(state.banks) } as BankState;

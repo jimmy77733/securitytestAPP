@@ -47,6 +47,26 @@ export const BANK_META: Record<QuestionBank, BankMeta> = {
     ],
     sourceNote: 'iPAS 官方公告試題，108-1～115-2',
   },
+  ai_primary1: {
+    id: 'ai_primary1',
+    name: 'AI 應用規劃師初級科目 1 人工智慧基礎概論',
+    shortName: 'AI 初級科目 1',
+    description: '人工智慧基礎概論',
+    examQuestions: 50,
+    examMinutes: 75,
+    subjects: null,
+    sourceNote: 'iPAS 官方公告試題，114-4～115-4',
+  },
+  ai_primary2: {
+    id: 'ai_primary2',
+    name: 'AI 應用規劃師初級科目 2 生成式AI應用與規劃',
+    shortName: 'AI 初級科目 2',
+    description: '生成式AI應用與規劃',
+    examQuestions: 50,
+    examMinutes: 75,
+    subjects: null,
+    sourceNote: 'iPAS 官方公告試題，114-4～115-4',
+  },
   ai1: {
     id: 'ai1',
     name: 'AI 應用規劃師中級科目 1 人工智慧技術應用與規劃',
@@ -69,11 +89,25 @@ export const BANK_META: Record<QuestionBank, BankMeta> = {
   },
 };
 
-/** 四個內建題庫，顯示順序固定 */
-export const QUESTION_BANKS: QuestionBank[] = ['primary', 'intermediate', 'ai1', 'ai3'];
+/** 六個內建題庫，顯示順序固定 */
+export const QUESTION_BANKS: QuestionBank[] = [
+  'primary',
+  'intermediate',
+  'ai_primary1',
+  'ai_primary2',
+  'ai1',
+  'ai3',
+];
 
 export function isQuestionBank(value: unknown): value is QuestionBank {
-  return value === 'primary' || value === 'intermediate' || value === 'ai1' || value === 'ai3';
+  return (
+    value === 'primary' ||
+    value === 'intermediate' ||
+    value === 'ai_primary1' ||
+    value === 'ai_primary2' ||
+    value === 'ai1' ||
+    value === 'ai3'
+  );
 }
 
 /** 題庫顯示名稱；自訂題庫或舊資料未知值直接回傳原值，確保舊紀錄照常顯示 */

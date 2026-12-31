@@ -1,0 +1,1506 @@
+{
+  "description": "114年度第4梯次初級AI應用規劃師能力鑑定試題 - 科目2:生成式AI應用與規劃",
+  "questionGroups": [],
+  "questions": [
+    {
+      "id": "q_ai_primary2_114-4_1",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在Low Code 平台的開發應用設計中，關於「模型(Model)」，下列敘述何者最符合實際情況？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "模型僅扮演設計視覺化的輔助工具，對應用邏輯的影響有限"
+        },
+        {
+          "id": "opt_b",
+          "text": "模型是用來抽象描述資料結構、業務流程與介面邏輯的核心元素，影響應用的設計與維護"
+        },
+        {
+          "id": "opt_c",
+          "text": "模型僅依循 UML(Unified Modeling Language)等傳統建模方式，缺乏針對Low Code 環境的延展性"
+        },
+        {
+          "id": "opt_d",
+          "text": "模型在 Low Code 平台中已被自動程式碼生成全面取代，實際價值有限"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "Low Code 的「模型」是資料結構、業務流程與介面邏輯的抽象藍圖，平台依模型產生應用，改模型就連動影響設計與維護，不是 AI 模型也不是視覺輔助。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_2",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "企業在導入生成式 AI平台時，往往需要利用分散於不同部門或機構中的大量敏感文本資料。若希望在確保隱私的前提下，仍能讓模型持續優化並降低資料外洩風險，下列哪一種方法最適合？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "同態加密(Homomorphic Encryption)"
+        },
+        {
+          "id": "opt_b",
+          "text": "安全多方計算(Secure Multi-party Computation)"
+        },
+        {
+          "id": "opt_c",
+          "text": "零知識證明(Zero-knowledge Proofs)"
+        },
+        {
+          "id": "opt_d",
+          "text": "聯邦學習(Federated Learning)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "敏感資料分散各處又要持續優化模型，聯邦學習讓資料留在本地訓練、只交換模型更新，兼顧隱私與降低外洩風險。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_3",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某企業利用 No Code/Low Code 平台開發內部營運系統。為確保系統在跨部門流程與外部服務整合下仍具良好的可測試性(Testability)，下列哪一項作法最為合適？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "依賴No Code/Low Code 平台提供的即時預覽與基本單元測試功能，快速驗證常見流程"
+        },
+        {
+          "id": "opt_b",
+          "text": "導入可重複執行的自動化測試流程，並透過 API 或服務虛擬化進行模組化驗證"
+        },
+        {
+          "id": "opt_c",
+          "text": "將測試聚焦於使用者介面互動與操作流程驗證，檢查系統表面功能"
+        },
+        {
+          "id": "opt_d",
+          "text": "依靠使用者回饋與正式上線後的監控資料，作為修正依據"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "跨部門與外部服務整合的系統要可測試，靠可重複執行的自動化測試加上 API／服務虛擬化做模組化驗證，只看預覽或上線後回饋都不夠。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_4",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某社交平台嘗試結合自動提示工程(Automatic Prompt Engineer,APE)與圖提示(Graph Prompting)，讓 AI協助分析使用者之間的互動關係。在這個過程中，下列何者為最可能遇到的挑戰？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "圖結構轉換為文字提示時，可能導致部分關聯資訊遺失"
+        },
+        {
+          "id": "opt_b",
+          "text": "APE在圖資料上無法產生任何提示內容"
+        },
+        {
+          "id": "opt_c",
+          "text": "圖轉文字後能完整保留所有上下文，對推理不造成影響"
+        },
+        {
+          "id": "opt_d",
+          "text": "Graph Prompting 僅能處理線性路徑，限制多分支探索"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "圖結構的節點與邊關係轉成文字提示時，複雜的關聯容易在序列化過程中遺失，是圖提示最常見的挑戰。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_5",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在超長上下文任務中使用自動提示工程(Automatic Prompt Engineer,APE)時，可能面臨的最大限制是什麼？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "迭代優化難以因應上下文的不斷變動，導致調整失效"
+        },
+        {
+          "id": "opt_b",
+          "text": "模型的記憶容量有限，無法完整保留所有長篇資訊"
+        },
+        {
+          "id": "opt_c",
+          "text": "提示內容難以有效分解，無法支援複雜任務拆解"
+        },
+        {
+          "id": "opt_d",
+          "text": "回饋機制通常僅針對局部片段，難以全面評估最終輸出品質"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "超長上下文下，APE 的回饋多半只評估局部片段，難以全面判斷整體輸出品質，迭代優化容易失準。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_6",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某設計團隊計畫在短時間內完成一款行動應用程式，必須同時達到高度個人化體驗、快速生成介面與行銷內容自動產出等需求。若結合 NoCode/Low Code 平台與生成式 AI 技術，以下哪一種整合策略最能符合目標？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "使用生成式 AI 自動產生 API 呼叫與元件配置，並由開發者手動整合至No Code 平台流程"
+        },
+        {
+          "id": "opt_b",
+          "text": "透過生成式 AI 在 No Code 平台中自動建立介面模板，並結合使用者數據即時生成個人化功能與行銷推播內容"
+        },
+        {
+          "id": "opt_c",
+          "text": "在No Code 平台中導入生成式 AI，快速建立跨專案可重用的通用模組，專注於提升開發速度"
+        },
+        {
+          "id": "opt_d",
+          "text": "在 No Code 平台中完全依賴生成式 AI 自動產生所有應用功能與流程，不經人工設計或驗證"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "要同時快、個人化又自動產內容，用生成式 AI 在 No Code 平台自動建介面模板並依使用者數據即時生成個人化功能與推播，最符合目標。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_7",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某團隊希望讓 AI 自動查詢 GitHub 上的程式碼庫，並生成摘要給使用者參考。開發者決定透過 Model Context Protocol(MCP)來實現，AI需先發出請求，再經由 MCP 架構逐步完成查詢與回傳。在此情境下，MCP運作流程的正確順序為何？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "MCP Server→AI Host→MCP Client→資料查詢→結果回傳 AIHost"
+        },
+        {
+          "id": "opt_b",
+          "text": "MCP Client→AI Host→MCP Server→資料查詢→結果回傳 AIHost"
+        },
+        {
+          "id": "opt_c",
+          "text": "AI Host→MCP Client→ MCP Server→資料查詢→結果回傳 AIHost"
+        },
+        {
+          "id": "opt_d",
+          "text": "AI Host→MCP Server→MCP Client→資料查詢→結果回傳 AI Host"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "MCP 流程由 AI Host 發起，經 MCP Client 向 MCP Server 請求，Server 查詢資料後把結果回傳 AI Host。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_8",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在Agent-to-Agent(A2A)架構中，不同代理人之間會分工合作。一般而言，下列敘述何者最符合 Client Agent 與Remote Agent 的互動流程？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "Remote Agent 主動分派任務給Client Agent"
+        },
+        {
+          "id": "opt_b",
+          "text": "由人工事先設定 Client Agent與 Remote Agent 處理任務的先後順序"
+        },
+        {
+          "id": "opt_c",
+          "text": "Client Agent 發起任務，Remote Agent 執行並回傳結果"
+        },
+        {
+          "id": "opt_d",
+          "text": "Client Agent與Remote Agent同時處理任務並同步處理結果"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "A2A 中 Client Agent 是發起任務的一方，Remote Agent 接收任務、執行並回傳結果，屬主從式協作。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_9",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在導入生成式 AI的應用規劃中，上下文工程(Context Engineering)的核心目的為何？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "縮短模型訓練時間"
+        },
+        {
+          "id": "opt_b",
+          "text": "優化提示與上下文"
+        },
+        {
+          "id": "opt_c",
+          "text": "增加模型參數數量"
+        },
+        {
+          "id": "opt_d",
+          "text": "優化Fine-tuning正確率"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "上下文工程的核心是設計與優化餵給模型的提示與上下文內容，讓模型在正確資訊下生成，不是改模型參數或訓練。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_10",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某公司在導入生成式 AI協助撰寫內部報告時，測試人員刻意在輸入的上下文中放入互相矛盾的資訊(例如：同一位員工在不同段落被描述為「入職三年」與「入職五年」)。在這種情況下，最常見的模型行為會是什麼？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "永遠選擇第一段資訊作為答案依據"
+        },
+        {
+          "id": "opt_b",
+          "text": "可能生成幻覺或隨機採信其中一方的內容"
+        },
+        {
+          "id": "opt_c",
+          "text": "拒絕回答，並要求提供更一致的輸入"
+        },
+        {
+          "id": "opt_d",
+          "text": "自動判斷並只選擇正確的資訊"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "上下文出現矛盾資訊時，模型通常不會主動查證，而是隨機採信其中一方或拼湊出幻覺內容。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_11",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "Agentic AI 在解決方案圖譜(Solution Graph)上尋找最佳解決路徑時，通常會使用什麼樣的搜尋策略？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "使用廣度優先、深度優先或最佳優先等演算法進行探索"
+        },
+        {
+          "id": "opt_b",
+          "text": "每一步都隨機選擇動作，反覆嘗試直到找到一條可行路徑"
+        },
+        {
+          "id": "opt_c",
+          "text": "只執行事先假定的一條路徑，失敗就停止"
+        },
+        {
+          "id": "opt_d",
+          "text": "完全依靠 LLM一次性推斷最優完整路徑"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "Agentic AI 在解決方案圖譜上以廣度優先、深度優先或最佳優先等搜尋演算法探索路徑，不是隨機試或只靠 LLM 一次推斷。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_12",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某企業考慮將開源大型語言模型(GPT-OSS)自行部署在本地伺服器，以取代雲端服務。下列何者最能代表本地部署對企業的實際好處？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "可以達到無運算成本，因為本地部署模型不會產生額外的資源消耗"
+        },
+        {
+          "id": "opt_b",
+          "text": "模型的預測能力會比在雲端運行時更精度，因為本地環境更加可靠"
+        },
+        {
+          "id": "opt_c",
+          "text": "可確保輸入模型的敏感資料不會傳輸給第三方，提升資料隱私和自主控制"
+        },
+        {
+          "id": "opt_d",
+          "text": "以上皆是"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "本地部署開源模型的最大好處是敏感資料不離開企業、不傳給第三方，隱私與自主控制較好；運算成本與硬體仍要自己負擔。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_13",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "關於GitHub Copilot，下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "GitHub Copilot基於程式碼片段查詢工具，透過後端搜尋大型程式碼資料庫提供建議"
+        },
+        {
+          "id": "opt_b",
+          "text": "GitHub Copilot 僅適用於 GitHub 上的開源專案，無法在私有程式碼庫或本地環境中提供程式碼補全建議"
+        },
+        {
+          "id": "opt_c",
+          "text": "GitHub Copilot 利用靜態分析技術分析程式碼，根據邏輯流程推導下一步應寫的程式碼"
+        },
+        {
+          "id": "opt_d",
+          "text": "GitHub Copilot 由OpenAI 的Codex 模型提供技術支援，可即時在開發者編輯程式碼時給出整行或整個函式建議"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "GitHub Copilot 由 OpenAI Codex 模型支援，在編輯器中即時給出整行或整個函式的補全建議，私有庫與本地環境也能用。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_14",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某電商公司導入 Agentic AI來處理客服工作。測試發現 Agent 在回答產品 FAQ 時經常出錯，且無法幫客戶修改訂單。這種情況最可能是因為缺少下列哪兩項工具或技術？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "API調用(API Calling)＋ 任務規劃器(Task Planner)"
+        },
+        {
+          "id": "opt_b",
+          "text": "向量資料庫檢索(Vector Retrieval)＋API 調用(API Calling)"
+        },
+        {
+          "id": "opt_c",
+          "text": "向量資料庫檢索(Vector Retrieval)＋任務規劃器(TaskPlanner)"
+        },
+        {
+          "id": "opt_d",
+          "text": "任務規劃器(Task Planner)＋溫度參數(Temperature)設定"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "FAQ 答錯是缺知識檢索（向量資料庫檢索），無法修改訂單是缺執行能力（API 調用），兩項正是 Agent 的知識與工具短板。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_15",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某客服自動回應系統希望根據不同客戶群體調整回覆風格。在兼顧即時性與效果的前提下，下列哪一種方案最適合？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "直接微調預訓練模型針對每個客戶群體分別訓練不同風格模型"
+        },
+        {
+          "id": "opt_b",
+          "text": "利用控制變量(Control Tokens)或風格標籤在同一模型內動態調整風格"
+        },
+        {
+          "id": "opt_c",
+          "text": "利用生成對抗網路(GAN)生成不同風格文本，並透過人工篩選最終答案"
+        },
+        {
+          "id": "opt_d",
+          "text": "採用規則式替換方法，替換回覆詞彙以符合不同風格要求。"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "用控制變量或風格標籤在同一模型內動態切換風格，兼顧即時性與效果；為每個客群各微調一個模型成本高又慢。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_16",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在建置多代理大型語言模型(Multi-agent LLMs)系統時，如果沒有清楚定義每個代理的任務啟動條件和角色分工，最可能出現什麼問題？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "回覆內容前後不連貫，系統邏輯斷裂"
+        },
+        {
+          "id": "opt_b",
+          "text": "不同代理的答案互相衝突，無法判斷最終決策"
+        },
+        {
+          "id": "opt_c",
+          "text": "系統陷入無限對話循環，導致資源耗盡"
+        },
+        {
+          "id": "opt_d",
+          "text": "多個代理重複做同樣的任務，造成效率低落"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "多代理系統沒定義啟動條件與角色分工，最常見的是多個代理重複做同一件任務，效率低落。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_17",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某公司部署結合 Fine-tuning與檢索增強生成(RAG)的語言模型系統作為內部文件助理。系統需同時確保回覆語氣一致、能即時查詢每日新增文件、維持效能穩定，並避免頻繁重新訓練。在長期維護與效能平衡下，下列哪一種策略最合適？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "每週重新 Fine-tune模型，將新文件整合進模型知識，逐步取代 RAG模組"
+        },
+        {
+          "id": "opt_b",
+          "text": "完全依靠基礎模型與 RAG，不進行 Fine-tune，僅透過提示設計控制語氣"
+        },
+        {
+          "id": "opt_c",
+          "text": "每日進行增量 Fine-tune，讓模型即時學習新文件內容，避免依賴檢索"
+        },
+        {
+          "id": "opt_d",
+          "text": "保留語氣相關 Fine-tuning，僅透過檢索系統更新文件內容，不頻繁改動模型"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "語氣靠 Fine-tuning 固定、新文件靠 RAG 檢索更新，分工明確就不必頻繁重訓，長期維護與效能最平衡。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_18",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某客服系統在回覆「訂單取消政策」時，即使生成溫度固定為 0.6，回覆品質仍常出現差異。調查顯示，檢索到的政策內容有時是最新版本，有時則是過時文件，此外 Prompt約束不足，微調語料也有模糊描述。若要優先改善品質波動，應先解決下列哪一項問題？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "調整溫度參數，降低生成隨機性"
+        },
+        {
+          "id": "opt_b",
+          "text": "加強Prompt 設計，限制模型表達方式"
+        },
+        {
+          "id": "opt_c",
+          "text": "優化微調語料，減少含糊描述"
+        },
+        {
+          "id": "opt_d",
+          "text": "提升檢索系統品質，確保取得的政策內容正確且最新"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "檢索到的政策版本忽新忽舊是品質波動的源頭，先確保檢索內容正確且最新，再談溫度或 Prompt 微調。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_19",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某醫院導入了一套智慧系統，由三個模組構成：語音辨識(ASR) → 語言模型生成(LLM) → 查詢醫療資料庫 API。近期發現部分查詢結果錯誤，例如醫師詢問「術後復健流程」時，系統卻誤判為要查詢「術前注意事項」，因此查詢到錯誤的文件。經檢查已排除語音辨識的錯誤，下列何者最可能是造成查詢錯誤的來源？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "醫療資料庫 API對應規則設計不清，造成意圖映射模糊"
+        },
+        {
+          "id": "opt_b",
+          "text": "LLM的Prompt 缺乏明確指示，導致語意分類判斷錯誤"
+        },
+        {
+          "id": "opt_c",
+          "text": "查詢API 回傳速度過慢，影響系統處理正確性"
+        },
+        {
+          "id": "opt_d",
+          "text": "LLM 未經醫療領域微調，難以正確理解專業性詞彙"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "ASR 已排除錯誤，問術後卻查到術前，多半是 LLM 的 Prompt 缺乏明確指示，意圖語意分類判斷錯誤。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_20",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某醫院正在規劃一個 AI專案，目的是協助醫師從胸腔 X光影像中判斷是否存在肺炎徵兆，團隊卻誤將生成式 AI模型運用於影像診斷。下列哪一項最可能成為主要風險？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "模型在生成報告時語句流暢，但僅在文字表達上有差異，對診斷結果沒有重大影響"
+        },
+        {
+          "id": "opt_b",
+          "text": "模型若資料不足，僅會降低生成報告的完整性，而非影響判斷病灶的正確性"
+        },
+        {
+          "id": "opt_c",
+          "text": "模型偏向生成內容而非分類，但此差異僅影響效率，不會造成誤診風險"
+        },
+        {
+          "id": "opt_d",
+          "text": "模型可能生成與實際影像不符的診斷結論，導致誤判並引發醫療與法律風險"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "生成式模型偏向產生看似合理的內容而非判別病灶，用於影像診斷可能生成與影像不符的結論，造成誤判與醫療法律風險。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_21",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某公司開發的智慧車載語音助理，可透過語音辨識(ASR)辨識駕駛語音，再由LLM 生成回答並查詢車載 API。測試中發現：ASR 對汽車專業術語辨識錯誤率高；LLM的回覆常不精確；系統回覆延遲雖存在但仍可接受。若目標是「優先提升準確性與回答品質」，下列改進步驟的最合理執行順序為何？ 1. 擴充並標註汽車領域語音資料，微調 ASR 模型 2. 微調 LLM 並加入檢索增強(RAG) 3. 優化系統架構，引入批次推論降低延遲 4. 動態調整生成溫度，平衡準確度與多樣性",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "1 → 2 → 4 → 3"
+        },
+        {
+          "id": "opt_b",
+          "text": "2 → 1→ 3 → 4"
+        },
+        {
+          "id": "opt_c",
+          "text": "1 → 3 → 2 → 4"
+        },
+        {
+          "id": "opt_d",
+          "text": "3 → 1 → 2 → 4"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "先修 ASR 術語辨識（輸入正確）、再微調 LLM 加 RAG（回答品質）、再調溫度，最後才優化延遲，順序為 1→2→4→3。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_22",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "一家顧問公司使用生成式 AI協助撰寫數據分析報告。雖然模型在測試中表現優異，但其生成的報告多半僅遵循固定段落結構，替換數值或關鍵詞即可完成，卻未能展現針對不同專案的多樣化推理與分析。下列何者為造成這種現象的最合理解釋？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "模型在生成過程中缺乏對字體與排版的優化能力，因此無法展現分析邏輯"
+        },
+        {
+          "id": "opt_b",
+          "text": "測試資料涵蓋過多統計圖表，導致模型無法專注於文字內容的多樣化表達"
+        },
+        {
+          "id": "opt_c",
+          "text": "模型過度依賴訓練語料中的常見報告範式，導致生成結果以樣板化結構取代真正的推理"
+        },
+        {
+          "id": "opt_d",
+          "text": "模型因無法正確辨識報告中的頁碼與標題層級，才出現樣板化的結果"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "模型過度依賴訓練語料中常見的報告範式，生成時套用固定結構換數值，缺乏真正的多樣化推理。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_23",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在應用零樣本提示(Zero-Shot Prompting)時，下列哪一種情境最可能因缺乏示範而失敗，出現語意錯誤或結構錯誤的輸出？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "要求模型判斷一段影評文字的情感傾向"
+        },
+        {
+          "id": "opt_b",
+          "text": "要求模型將一段新聞摘要濃縮為一句話"
+        },
+        {
+          "id": "opt_c",
+          "text": "要求模型將一段繁體中文翻譯成英文"
+        },
+        {
+          "id": "opt_d",
+          "text": "要求模型從表格中擷取所有城市的最高氣溫"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "從表格擷取所有城市最高氣溫需要精確的結構對應，零樣本缺乏示範時最容易出現語意或結構錯誤；情感、摘要、翻譯是模型熟悉的通用任務。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_24",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某保險公司計畫導入生成式 AI的內部合約查詢系統，協助業務員與法務部門快速解讀保單條款與理賠規範。高層特別強調客戶資料隱私與合規風險控管，即使需要投入較多資源，也必須確保資料不會外洩。在此情況下，下列哪一種策略最符合公司的資料安全與合規優先考量？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "導入開源模型並由 IT團隊自建，後續再逐步補強隱私與合規控管"
+        },
+        {
+          "id": "opt_b",
+          "text": "在需求確認階段即納入法遵與稽核單位，設定準確率 KPI，並透過MVP 驗證成效"
+        },
+        {
+          "id": "opt_c",
+          "text": "優先使用雲端大型 API模型快速部署，並根據使用數據持續調整"
+        },
+        {
+          "id": "opt_d",
+          "text": "投入資源自訓並私有化部署 LLM，並同步建立自動化風控機制"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "隱私與合規優先且不惜投入資源時，自訓並私有化部署 LLM 並同步建立自動化風控，最符合資料不外洩的要求。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_25",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某新創公司開發一套圖像描述生成系統，能根據輸入的照片自動產生說明文字。為了讓產生的描述文字能與圖片資訊精準對應，下列哪一種設計思路最關鍵？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "強化語言模型的句法與流暢性，確保生成文字更自然易讀"
+        },
+        {
+          "id": "opt_b",
+          "text": "在生成過程中結合圖片特徵與語言建模，讓模型同時利用影像內容與文字資訊"
+        },
+        {
+          "id": "opt_c",
+          "text": "調整生成策略(如 Beam Search 或溫度參數)，以提升輸出文字的合理性"
+        },
+        {
+          "id": "opt_d",
+          "text": "專注於文字序列上下文的建模，只提升文字間的連貫性"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "圖像描述要與圖片精準對應，關鍵在生成時同時結合影像特徵與語言建模（多模態融合），只強化文字流暢度不夠。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_26",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某電商平台希望生成的商品描述在風格與用詞上保持一致性，但不需要新增專業知識。下列哪種方法最適合？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "擴充語料庫並微調模型，使風格統一"
+        },
+        {
+          "id": "opt_b",
+          "text": "增加提示詞複雜度，引導模型風格一致"
+        },
+        {
+          "id": "opt_c",
+          "text": "降低生成溫度，以減少隨機性並提升風格一致性"
+        },
+        {
+          "id": "opt_d",
+          "text": "使用全連接神經網路對生成結果後期篩選"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "只需風格用詞一致、不需新增知識，降低生成溫度減少隨機性即可，成本最低且立即見效。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_27",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某企業已建置 AI 語音記錄系統，並希望整合生成式 AI 進行「會議即時摘要」功能，下列哪一種策略最能提升摘要的語意品質與使用價值？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "使用語音轉文字模型即時輸出逐字稿並轉入 GPT摘要"
+        },
+        {
+          "id": "opt_b",
+          "text": "將語音逐段切分並建立關鍵字索引，以利摘要模型從中擷取核心內容生成會議重點"
+        },
+        {
+          "id": "opt_c",
+          "text": "將語音轉文字後標註發言角色與主題邊界，結合語意分群進行動態摘要"
+        },
+        {
+          "id": "opt_d",
+          "text": "將所有語音內容儲存為完整紀錄，提供事後人工摘要比對用"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "標註發言角色與主題邊界再結合語意分群做動態摘要，能保留誰說了什麼、談到哪個主題，摘要語意品質最佳。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_28",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某公司正在開發一個智慧客服系統，負責回覆顧客關於退換貨、優惠活動與商品建議等問題。研發團隊嘗試使用不同的提示設計方式來提升模型效能。下列哪一個提示最符合「少樣本提示(Few-Shot Prompting)」的設計原則？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "「請回答顧客詢問：如何申請退貨？」"
+        },
+        {
+          "id": "opt_b",
+          "text": "「以下是兩組客服對話範例，請依照相同風格回覆新的顧客問題」"
+        },
+        {
+          "id": "opt_c",
+          "text": "「請逐步分析顧客投訴的原因，並依照推理過程生成合適回覆」"
+        },
+        {
+          "id": "opt_d",
+          "text": "「請以正式的語氣回覆顧客的提問」"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "少樣本提示是先給幾組範例對話，讓模型照相同風格與格式回覆新問題；逐步推理是思維鏈，不是少樣本。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_29",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某投資公司導入生成式 AI，用於即時分析股市波動並提供市場背景資訊。若希望 AI能兼顧「即時性」與「可靠性」。下列哪一項設計最能有效提升AI在即時股市分析上的表現？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "將 AI 系統連結至公司內部歷史交易資料庫，以便快速調用既有的案例參考"
+        },
+        {
+          "id": "opt_b",
+          "text": "調整模型的回應邏輯，讓 AI 優先輸出最新市場行情，而不是完整的背景分析"
+        },
+        {
+          "id": "opt_c",
+          "text": "建立與外部即時行情來源同步的查詢模組，確保 AI 能即時擷取最新金融數據"
+        },
+        {
+          "id": "opt_d",
+          "text": "增加訓練資料中模擬的金融危機與市場異常案例，以提升 AI 在特殊情境下的表現能力"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "即時性與可靠性要兼顧，關鍵是接上與外部即時行情同步的查詢模組，讓 AI 引用最新數據而非訓練時的舊知識。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_30",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某大型物流公司計畫導入 AI系統，以改善客服與配送作業的效率。專案團隊規劃了以下四個步驟，請問正確的執行順序為何？ 1. 建立符合公司服務流程的 AI 對話邏輯與應答範本，確保顧客體驗一致 2. 明確定義導入 AI的目標並設定關鍵績效指標(KPI) 3. 蒐集與清理過往客服紀錄與配送相關資料，作為模型訓練素材 4. 評估並選擇合適的 AI 技術供應商或開源方案，確立技術方向與架構",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "2 → 3 → 4 → 1"
+        },
+        {
+          "id": "opt_b",
+          "text": "3 → 2 → 1 → 4"
+        },
+        {
+          "id": "opt_c",
+          "text": "2 → 1 → 3 → 4"
+        },
+        {
+          "id": "opt_d",
+          "text": "1 → 4 → 3 → 2"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "導入順序先定義目標與 KPI，再蒐集清理資料、評估選擇供應商，最後才設計對話邏輯與範本：2→3→4→1。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_31",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某跨國電商企業導入生成式 AI，協助處理顧客服務請求，並根據顧客歷史訂單提供個人化建議。資安與法遵部門擔心 AI在回覆時可能洩漏顧客個資，若要在導入初期優先避免觸法風險，下列哪一項措施最符合要求？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "在加密環境下導入完整的顧客訂單與行為資料，並透過嚴格存取控管降低洩漏風險"
+        },
+        {
+          "id": "opt_b",
+          "text": "實施資料最小化與去識別化，確保 AI 在訓練與生成過程中不直接處理或暴露敏感個資"
+        },
+        {
+          "id": "opt_c",
+          "text": "強化模型的回覆審查流程，透過自動過濾與人工抽查結合，降低個資外洩的機率"
+        },
+        {
+          "id": "opt_d",
+          "text": "設定 AI 的角色與回覆範圍，讓其專注於客服相關內容，避免回答其他敏感議題"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "導入初期避免觸法，優先做資料最小化與去識別化，讓 AI 不直接處理或暴露敏感個資；事後審查只是補救。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_32",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某國際銀行導入生成式 AI，用於彙整不同國家金融監管機構的合規規範，建立跨國合規知識庫。由於各國條文表述方式不同，且監管要求具有高度專業性與隱含邏輯，若要確保知識庫在後續查詢與生成報告時能維持正確性與一致性，下列哪一項 AI能力最為關鍵？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "具備跨語言專業術語對齊與條文語意抽取能力，能正確辨識不同國家規範間的對應與差異"
+        },
+        {
+          "id": "opt_b",
+          "text": "能自動最佳化文件檢索效率，縮短跨國法規查詢的延遲時間，提升合規部門使用體驗"
+        },
+        {
+          "id": "opt_c",
+          "text": "能將合規文件轉換為多種輸出形式(如簡報、摘要或法規清單)，以符合不同決策層級需求"
+        },
+        {
+          "id": "opt_d",
+          "text": "具備根據歷史案例生成合規解釋的能力，協助新進員工快速理解法規在實務上的應用"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "跨國合規知識庫的關鍵是跨語言專業術語對齊與條文語意抽取，正確辨識各國規範的對應與差異，查詢速度與輸出形式是其次。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_33",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在企業導入 MLOps(Machine Learning Operations)的過程中，除了模型部署與維運挑戰外，仍可能面臨其他推動上的困難。下列何者為No Code平台最能有效解決的挑戰？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "自動化大量資料的標註與前處理，以降低數據準備成本"
+        },
+        {
+          "id": "opt_b",
+          "text": "提升運算基礎設施的可擴展性，以因應大規模服務需求"
+        },
+        {
+          "id": "opt_c",
+          "text": "透過可視化建模介面，降低技術門檻並促進跨部門協作"
+        },
+        {
+          "id": "opt_d",
+          "text": "提供進階特徵工程能力，優化高維度數據的處理效率"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "No Code 平台最能解決的是以可視化建模降低技術門檻、促進跨部門協作；資料標註、基礎設施擴展、進階特徵工程不是它的強項。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_34",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某醫療機構計畫導入生成式 AI協助撰寫病歷摘要。在技術測試階段，為確保系統能安全應用於臨床，最應優先關注下列哪一項指標？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "資料儲存與存取架構的完整性，確保長期運作過程中的數據可追溯性"
+        },
+        {
+          "id": "opt_b",
+          "text": "生成內容的醫療準確性與臨床一致性，避免出現錯誤或誤導性資訊"
+        },
+        {
+          "id": "opt_c",
+          "text": "模型在不同病例語境下的泛化能力，確保不因個別樣本而偏差"
+        },
+        {
+          "id": "opt_d",
+          "text": "系統回應時間的穩定性，以支援醫療場域中可能的即時需求"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "病歷摘要直接影響臨床安全，測試階段最優先的是生成內容的醫療準確性與臨床一致性，避免錯誤或誤導資訊。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_35",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在即時客服系統的效能測試中，若針對延遲測試(Latency Testing)進行評估，下列哪一項指標最能反映系統是否符合用戶即時互動需求？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "AI模型在同一分鐘內可完成的回覆訊息數量"
+        },
+        {
+          "id": "opt_b",
+          "text": "客戶從輸入問題到收到第一個完整回應所需的時間"
+        },
+        {
+          "id": "opt_c",
+          "text": "客服系統能連續提供服務的運行時長"
+        },
+        {
+          "id": "opt_d",
+          "text": "AI產生回答時用詞的多樣性與表達創意程度"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "延遲測試看的是使用者從輸入到收到第一個完整回應的時間，直接反映即時互動體驗；吞吐量與運行時間是其他指標。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_36",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某航空公司導入生成式 AI聲控客服，提供航班與票務查詢。有人員透過惡意提示，試圖讓系統洩漏內部安檢流程。在此情境中，下列何者為降低提示攻擊(Prompt Injection)風險的最佳策略？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "導入輸入檢測與回應審核流程，防止敏感指令被執行"
+        },
+        {
+          "id": "opt_b",
+          "text": "限制 AI 可回應的主題範圍，使系統僅回答非敏感的航班與票務查詢，避免處理內部或敏感流程資訊"
+        },
+        {
+          "id": "opt_c",
+          "text": "隨機變化回覆內容，讓攻擊者難以預測回應行為以增加攻擊難度"
+        },
+        {
+          "id": "opt_d",
+          "text": "擴充與更新航班與票務資料來源，以提升模型的知識正確性與覆蓋率"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "防提示攻擊要靠輸入檢測與回應審核流程攔截惡意指令、防止敏感內容被執行或洩漏，只限制主題範圍擋不住繞過手法。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_37",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在機器學習模型的實務應用中，常會出現數據漂移(Data Drift)的情況。此現象主要是指下列哪一種情況？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "訓練時使用的資料分佈，與部署後實際輸入資料的統計特徵隨時間逐漸出現差異，導致模型表現衰退"
+        },
+        {
+          "id": "opt_b",
+          "text": "在資料前處理過程中，因特徵刪減或缺失補值不當，造成樣本資訊量下降"
+        },
+        {
+          "id": "opt_c",
+          "text": "模型對訓練數據擬合過度，在未知數據上泛化能力不足"
+        },
+        {
+          "id": "opt_d",
+          "text": "後端資料庫因欄位定義或結構調整，導致特徵提取流程與原始設計不一致"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "數據漂移是部署後實際輸入資料的統計分布隨時間偏離訓練資料，導致模型表現逐漸衰退。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_38",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某銀行導入生成式 AI放貸審核系統，用於分析申貸人條件並生成初步審核意見。測試過程中發現，模型對不同族群的核准率存在顯著差異，可能引發演算法偏見問題。為降低此風險，下列哪一項措施最合適？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "提升模型運算速度與效能，以確保在大量申請中快速回應"
+        },
+        {
+          "id": "opt_b",
+          "text": "全面移除與申貸人身份相關的敏感屬性，避免模型因變數影響而產生偏差"
+        },
+        {
+          "id": "opt_c",
+          "text": "導入資料與結果的公平性檢測流程，並依合規規範調整模型或決策邏輯"
+        },
+        {
+          "id": "opt_d",
+          "text": "減少訓練樣本數量，降低偏見被放大的可能性"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "族群核准率差異顯著時，要導入公平性檢測流程並依合規規範調整模型或決策邏輯；單純移除敏感屬性仍可能被代理變數還原。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_39",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在提示工程(Prompt Engineering)的應用中，Chain-of-Thought(CoT)與Tree of Thoughts(ToT)各適用於不同的推理情境，請問以下兩個情境，分別最適合採用哪一種方法？情境一：電商公司開發客服助理，用來協助客戶查詢退款流程與相關規範情境二：活動策劃團隊使用 AI協助規劃多場跨部門行銷活動，需要同時考量預算、場地、時程與人力資源，並比較不同方案的可行性。",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "情境一採用 CoT，情境二採用ToT"
+        },
+        {
+          "id": "opt_b",
+          "text": "情境一採用 ToT，情境二採用CoT"
+        },
+        {
+          "id": "opt_c",
+          "text": "情境一與情境二都適合 CoT"
+        },
+        {
+          "id": "opt_d",
+          "text": "情境一與情境二都適合 ToT"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "退款流程查詢是線性步驟推理，適合 CoT；多場活動要同時考量預算、場地、時程並比較多方案，適合 ToT 分支探索。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_40",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在生成式AI 的提示工程中，Graph Prompting 在處理複雜關係資料時，為何通常比 Chain-of-Thought(CoT)更有效？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "Graph Prompting 幾乎不需要推理，只依靠圖結構即可得出結論"
+        },
+        {
+          "id": "opt_b",
+          "text": "Graph Prompting 僅需單次提示，即可避免多輪推理的誤差累積"
+        },
+        {
+          "id": "opt_c",
+          "text": "Graph Prompting 的生成速度通常更快，因此效率更高"
+        },
+        {
+          "id": "opt_d",
+          "text": "Graph Prompting 能捕捉非線性結構與上下文關聯，適合處理網絡化資訊"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "Graph Prompting 能表達節點間的非線性關係與上下文關聯，處理網絡化資訊比線性思維鏈更有效。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_41",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在少樣本提示(Few-shot Prompting)僅能提供 1–2 個範例的情況下，若遇到領域偏移(Domain Shift)，下列何者為模型最可能面臨的核心挑戰？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "範例數量過少，無法涵蓋新領域的多樣性，導致模型泛化不足"
+        },
+        {
+          "id": "opt_b",
+          "text": "範例表徵有限，模型容易依賴單一樣本特性而降低適應力"
+        },
+        {
+          "id": "opt_c",
+          "text": "範例覆蓋不足，使模型難以抽取跨領域的穩定模式"
+        },
+        {
+          "id": "opt_d",
+          "text": "範例資訊過於稀缺，模型缺乏應對不同輸入情境的能力"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "只有 1–2 個範例又遇領域偏移，範例涵蓋不了新領域的多樣性，模型泛化不足是核心挑戰。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_42",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某金融機構導入檢索增強生成(Retrieval-Augmented Generation,RAG)模型，用於客服文件查詢與自動回覆。由於大型模型運算成本過高，若考慮引入知識蒸餾(Knowledge Distillation, KD)技術，下列何者為帶來的主要效益？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "讓小型模型學習大型模型的知識，在降低運算成本的同時維持檢索與生成品質"
+        },
+        {
+          "id": "opt_b",
+          "text": "只能應用於語音或影像辨識，無法提升文字檢索生成效能"
+        },
+        {
+          "id": "opt_c",
+          "text": "因為RAG 已有檢索機制，因此無需額外蒸餾知識"
+        },
+        {
+          "id": "opt_d",
+          "text": "僅能依賴特定 API 供應商才能使用，無法在自建模型中實現"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "知識蒸餾讓小模型學習大模型的知識輸出，以較低運算成本維持接近的檢索與生成品質。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_43",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在評估大型語言模型，例如 7B、13B、175B參數規模時，模型規模對基準測試(Benchmark)結果的影響，下列哪一種說法最為恰當？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "小模型在正確調整下能超越大模型，因此模型大小並不重要"
+        },
+        {
+          "id": "opt_b",
+          "text": "大模型在多數情境下表現較好，但在特定任務上略遜於小模型"
+        },
+        {
+          "id": "opt_c",
+          "text": "模型規模與基準測試結果完全無關，影響主要來自測試設計"
+        },
+        {
+          "id": "opt_d",
+          "text": "模型越大，Benchmark 結果可能提升，但幅度取決於訓練數據品質與資源配置"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "模型變大通常能提升 Benchmark 表現，但幅度取決於訓練資料品質與資源配置，不是越大必然等比變好。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_44",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在AI應用設計中，Model Context Protocol(MCP)與檢索增強生成(RAG)都能擴展模型的能力，但兩者的核心差異主要為下列何者？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "MCP擴展模型工具，但主要用於補足訓練資料不足"
+        },
+        {
+          "id": "opt_b",
+          "text": "MCP能標準化連接資源，但仍需依賴向量資料庫"
+        },
+        {
+          "id": "opt_c",
+          "text": "RAG 常用於擴展知識庫內容，而 MCP 更著重於動態工具與 API 呼叫的整合"
+        },
+        {
+          "id": "opt_d",
+          "text": "RAG透過統一協議，提升回答相關性"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "RAG 是檢索外部知識擴充內容，MCP 是以標準協定連接動態工具與 API；一個補知識、一個接工具，核心差異在此。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_45",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "下列哪一個資料集專門設計用於測試大型語言模型在多領域、多任務語言理解中，涵蓋人文、科學與社會科學等領域，而非專門用於數學推理或中文專業知識？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "MMLU"
+        },
+        {
+          "id": "opt_b",
+          "text": "GSM8K"
+        },
+        {
+          "id": "opt_c",
+          "text": "MATH"
+        },
+        {
+          "id": "opt_d",
+          "text": "C-Eval"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "MMLU 涵蓋人文、科學、社會科學等多領域多任務語言理解；GSM8K 與 MATH 是數學推理，C-Eval 是中文專業知識。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_46",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某智慧工廠導入生成式 AI，協助產線工程師即時產生維修指引與操作建議。下列哪一項並非團隊在系統設計中加入 Guardrails(防護機制)的主要目的？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "檢查工程師輸入內容，避免觸發錯誤或危險需求"
+        },
+        {
+          "id": "opt_b",
+          "text": "過濾與驗證 AI輸出的維修指引，確保符合安全標準"
+        },
+        {
+          "id": "opt_c",
+          "text": "確保生成的操作建議符合法規與產業安全規範"
+        },
+        {
+          "id": "opt_d",
+          "text": "完整重建並追蹤 AI 模型的全部推理過程"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "Guardrails 的目的是檢查輸入、過濾輸出並確保符合安全與法規，不是完整重建模型的推理過程。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_47",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某顧問公司導入生成式 AI，協助團隊快速檢索並摘要長篇的法規文件。為了改善檢索結果常出現不相關或過於分散內容的問題，下列何者為團隊決定對文件進行文本切分(Chunking)的主要目的？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "讓模型在回答時能加快推理速度"
+        },
+        {
+          "id": "opt_b",
+          "text": "提高檢索相關性與降低長上下文噪音"
+        },
+        {
+          "id": "opt_c",
+          "text": "降低系統記憶體和硬體資源的負擔"
+        },
+        {
+          "id": "opt_d",
+          "text": "使模型在生成回覆時更具創造性與多樣化"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "文本切分把長文件切成適當片段，讓檢索命中更相關的段落、降低長上下文噪音，提升摘要與問答品質。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_48",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "某開發團隊在建置企業內部知識檢索系統時，選擇採用多向量檢索器(Multi-vector Retriever)，下列何者為協助提升系統查詢的完整性與精準度的主要方式？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "支援同時處理多種資訊表示，提升跨文本型態的檢索效果"
+        },
+        {
+          "id": "opt_b",
+          "text": "透過多向量壓縮與共享權重方式，降低檢索過程的運算與儲存成本"
+        },
+        {
+          "id": "opt_c",
+          "text": "以切分並過濾文件片段，減少上下文長度帶來的 Token負擔"
+        },
+        {
+          "id": "opt_d",
+          "text": "透過調整生成階段的溫度參數，使模型在回覆時更穩定一致"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "多向量檢索器同時以多種表示（如原文、摘要、假設問題）索引與檢索，提升跨文本型態查詢的完整性與精準度。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_49",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "在Agentic AI的架構中，解決方案圖譜(Solution Graph)常被用來輔助代理的任務執行，其主要作用為何？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "透過圖形結構完全取代大型語言模型的推理，讓代理只依靠圖演算法完成任務"
+        },
+        {
+          "id": "opt_b",
+          "text": "僅用於保存代理的輸出結果，方便後續檢視與審計，而不影響實際推理流程"
+        },
+        {
+          "id": "opt_c",
+          "text": "將代理限制在既定流程內，避免其產生偏離設計腳本的行為"
+        },
+        {
+          "id": "opt_d",
+          "text": "作為代理在執行過程中的參考框架，用於組織決策步驟並支援任務推理"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "解決方案圖譜是代理組織決策步驟、支援任務推理的參考框架，不取代 LLM 推理，也不是只存結果。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    },
+    {
+      "id": "q_ai_primary2_114-4_50",
+      "questionBank": "ai_primary2",
+      "type": "single",
+      "question": "小明想開發一個部落格寫作工具，讓用戶輸入文章開頭後，系統自動幫忙寫出後續內容，例如輸入「今天去了台北木柵動物園...」，系統就能續寫。若要實現這樣的功能，最適合選擇下列哪一類任務？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "序列到序列建模(Sequence-to-Sequence Modeling)，透過輸入序列產生新的輸出序列"
+        },
+        {
+          "id": "opt_b",
+          "text": "遮罩語言建模(Masked Language Modeling)，補齊文字中缺失的詞語或片段"
+        },
+        {
+          "id": "opt_c",
+          "text": "生成式語言建模(Text Generation)，依據上下文持續產生新的內容"
+        },
+        {
+          "id": "opt_d",
+          "text": "文本分類(Text Classification)，針對輸入文本判斷情感、主題或標籤《以下空白》"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "給開頭自動續寫是依據上下文持續生成新內容，屬生成式語言建模；補缺詞是遮罩語言建模，翻譯摘要才是序列到序列。",
+      "year": "114-4",
+      "category": "生成式AI應用與規劃"
+    }
+  ]
+}
