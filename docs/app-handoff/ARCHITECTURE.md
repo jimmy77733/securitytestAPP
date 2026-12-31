@@ -1,28 +1,28 @@
 # ARCHITECTURE — 題庫 App 化整體架構（接手包）
 
-> 依據：`~/workspace/your_files/iPAS題庫App化規格-20261231.md` v1.1（Jimmy 2026-12-31 決定）。
+> 依據：《iPAS 題庫 App 化規格》v1.1（2026-12-31 定案）。
 > 本文件描述目標架構；「現況」段落為 2026-12-31 實查本 repo 的結果，與目標不同處會明講。
 > 資料格式細節見 [DATA-SCHEMA.md](./DATA-SCHEMA.md)，畫面組件見 [UI-COMPONENTS.md](./UI-COMPONENTS.md)，里程碑見 [APP-PLAN.md](./APP-PLAN.md)。
 
-## 0. 決策摘要（Jimmy 2026-12-31 定案，不再重議）
+## 0. 決策摘要（2026-12-31 定案，不再重議）
 
 | 項目 | 決定 |
 |---|---|
-| App 名稱 | **塗卡練習室**（不含 iPAS，Jimmy 2026-12-31 定版；副標「歷屆試題模考練習」方向） |
+| App 名稱 | **塗卡練習室**（不含 iPAS，2026-12-31 定版；副標「歷屆試題模考練習」方向） |
 | 風格 | 記事本（活頁紙／裝訂孔／橫線／索引標籤／紙膠帶）＋2B 鉛筆（塗卡／筆屑／橡皮擦／紅筆批改），牛皮紙「塗卡與批改」基礎上（UI-COMPONENTS） |
-| 公開題庫庫 | **沿用本 repo `jimmy77733/securitytestAPP`**，不新建 repo；接受外部 PR |
-| iOS App | **私人 repo**（比照其他 KSH 專案），SwiftUI、離線優先 |
+| 公開題庫庫 | **沿用本公開題庫 repo**，不新建 repo；接受外部 PR |
+| iOS App | **私人 repo**（比照維護者其他私人專案），SwiftUI、離線優先 |
 | 產發署函詢 | **不函詢**，附非官方聲明先行（聲明文見 DATA-SCHEMA §9） |
 | 擴充 | AI 初級本輪新增，之後淨零碳／營運智慧等持續補充（優先序見 DATA-SCHEMA §8） |
 | 獲利 | 核心全免費＋消耗型贊助 IAP NT$30／150，不鎖功能 |
 | 營運成本 | 零伺服器：題包走 GitHub Releases，清單分享走系統分享傳檔 |
-| 帳號與雲端進度 | 可選 **Sign in with Apple**＋進度同步至使用者 **iCloud 私人資料庫（CloudKit Private Database）**，只同步輕量進度、題包不同步（Jimmy 2026-12-31 17:15 定案，§7）；未登入完整本機模式 |
+| 帳號與雲端進度 | 可選 **Sign in with Apple**＋進度同步至使用者 **iCloud 私人資料庫（CloudKit Private Database）**，只同步輕量進度、題包不同步（2026-12-31 17:15 定案，§7）；未登入完整本機模式 |
 
 ## 1. 三邊共用一份資料層
 
 ```
-┌────────────────────────────── jimmy77733/securitytestAPP（公開） ──────────────────────────────┐
-│  src/data/banks/q_<bank>_<梯次>.json   ← 題庫源頭（現況：31 檔、2,560 題、129 題組）          │
+┌────────────────────────────── 公開題庫 repo（securitytestAPP） ──────────────────────────────┐
+│  src/data/banks/q_<bank>_<梯次>.json   ← 題庫源頭（現況：41 檔、3,060 題、129 題組）          │
 │  public/question-images/*.png          ← 附圖（現況：53 張入 manifest，6.9MB）                 │
 │  public/question-images/manifest.json  ← 圖片索引 {version, generatedAt, imageIds[]}            │
 │  scripts/validate-banks.mjs            ← 合併前驗證（npm run validate-banks）                  │
@@ -44,7 +44,7 @@
 
 ## 2. 公開庫 → 題包發布（目標流程）
 
-現況：題庫只存在 repo 原始碼裡，網頁版 build 時打包；**尚無題包 manifest、尚無 Releases 發布**。App 化 M0 要補上這一層（任務拆解見 APP-PLAN M0）。
+現況（2026-12-31 M0 完成）：題包已正式發布至 GitHub Releases `packs-v1.0.0`，assets 為 `manifest.json`＋`question-packs.zip`（41 包正規化 JSON）＋`images.zip`（53 張 PNG）；manifest 每包/每圖含 archiveEntry、sizeBytes、SHA-256，App 下載 archives 後驗證解壓。入口：`releases/latest/download/manifest.json`。
 
 ### 2.1 發布產物
 
@@ -58,7 +58,7 @@
 
 - manifest 固定 URL 指向最新 release 的 asset（`releases/latest/download/manifest.json`），App 只需記這一個入口。
 - 每個檔案在 manifest 內附 SHA-256 與 byte 大小；App 下載後驗證，不符自動重抓一次，再失敗顯示錯誤、不覆蓋既有可用版本。
-- 不用 Cloudflare R2 等付費載點（無 spending limit 風險，Jimmy 已定）；GitHub Releases 免費且無刷費問題。
+- 不用 Cloudflare R2 等付費載點（無 spending limit 風險，已定案）；GitHub Releases 免費且無刷費問題。
 
 ### 2.2 版本策略
 
@@ -126,7 +126,7 @@ App（SwiftUI, iOS 17+）
 - 紀錄、收藏、清單、作答答案存本機（SwiftData）；登入後輕量進度另同步至 iCloud 私人資料庫（§7）。刪除 App 只刪本機；雲端資料以 App 內「刪除帳號」清除（APP-PLAN §5.10.6）。
 - 匯入清單檔案只在本機解析，不上傳。
 
-## 7. Sign in with Apple＋雲端進度同步（Jimmy 2026-12-31 17:15 定案，排 M3）
+## 7. Sign in with Apple＋雲端進度同步（2026-12-31 17:15 定案，排 M3）
 
 需求：「可以登入 APPLE，然後會用儲存考試進度，但不會太佔容量」。詳細設計（載體評估、容量估算、衝突規則、刪除帳號、隱私申報）見 APP-PLAN §5.10，本節記架構層決策：
 
@@ -145,7 +145,7 @@ AccountSync ── 輕量進度 DTO ──► CloudKit Private Database（使用
 - **離線優先**：作答先寫本機、同步背景搬運；紀錄 append-only 聯集合併、計數取大、其餘 last-write-wins、刪除走 tombstone（APP-PLAN §5.10.5）。
 - **身分注意**：Sign in with Apple 身分與 iCloud 帳號分工不同，同步前檢查 iCloud 帳號狀態、帳號切換時停同步防串帳（APP-PLAN §5.10.1）。
 - **刪除**：App 內刪除帳號清雲端 zone＋本機憑證，世代號防舊裝置回傳復活（APP-PLAN §5.10.6，審查準則 5.1.1(v)）。
-- 前置設定（Jimmy 本人，M3 時）：App ID 啟用 Sign in with Apple＋iCloud（CloudKit）capability、CloudKit container 與 schema 部署至 Production。
+- 前置設定（維護者本人，M3 時）：App ID 啟用 Sign in with Apple＋iCloud（CloudKit）capability、CloudKit container 與 schema 部署至 Production。
 
 ## 8. 貢獻與合併流程（公開庫）
 

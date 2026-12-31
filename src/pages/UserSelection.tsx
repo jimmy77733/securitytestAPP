@@ -45,7 +45,7 @@ export const UserSelection: React.FC = () => {
           <h1 className="page-title user-title">題庫練習</h1>
           <p className="page-subtitle">資安中級・AI 科目 1・AI 科目 3 — 塗卡、批改、蓋章，一卷一卷來。</p>
           <div className="user-countdown">
-            <CountdownCalendar examDate={EXAM_SESSIONS[0].dateTime} caption="天後・2027-04-24 三場連考" />
+            <CountdownCalendar examDate={EXAM_SESSIONS[0].dateTime} caption="天後・目標考試日" />
           </div>
 
           <Perforation label="考生名單" />

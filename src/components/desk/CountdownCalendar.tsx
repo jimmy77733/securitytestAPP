@@ -5,7 +5,7 @@ import './desk.css';
 
 interface CountdownCalendarProps {
   examDate: Date;
-  /** 例：「天後・2027-04-24 三場連考」 */
+  /** 例：「天後・目標考試日」 */
   caption: string;
 }
 
@@ -18,7 +18,7 @@ export const CountdownCalendar: React.FC<CountdownCalendarProps> = ({ examDate, 
   const totalTicks = 120;
   const solidTicks = Math.max(0, Math.min(totalTicks, days));
   const headline = days > 0 ? String(days) : days === 0 ? '0' : String(Math.abs(days));
-  const unit = days > 0 ? caption : days === 0 ? '就是今天・三場連考' : '天前已考完';
+  const unit = days > 0 ? caption : days === 0 ? '就是今天・目標考試日' : '天前已考完';
 
   return (
     <div className="dk-countdown" aria-label={days > 0 ? `距離考試還有 ${days} 天` : unit}>

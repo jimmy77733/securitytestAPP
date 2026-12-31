@@ -115,7 +115,7 @@ export const Home: React.FC = () => {
         </div>
 
         <PaperSheet className="home-cover" ariaLabel="考試倒數與今日建議">
-          <CountdownCalendar examDate={EXAM_SESSIONS[0].dateTime} caption="天後・2027-04-24 三場連考" />
+          <CountdownCalendar examDate={EXAM_SESSIONS[0].dateTime} caption="天後・目標考試日" />
           <Perforation label="今日建議" />
           <div className="home-suggestion">
             <p>

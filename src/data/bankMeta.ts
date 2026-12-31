@@ -127,9 +127,11 @@ export function examSpecLabel(bank: string): string | null {
 }
 
 /**
- * 目標考試場次（首頁倒數卡片）。
- * 資安中級只考規劃實務一科（2027-04-24 上午場），
- * 因此卡片對應 intermediate 題庫並預選規劃實務科目。
+ * 範例目標考試場次（首頁倒數卡片）。
+ * 以下為範例目標場次（日期為官方考試日範例），使用者可依自己的目標考試
+ * 科目與日期調整；倒數即以第一場的日期為目標考試日。
+ * 範例中資安中級只列規劃實務一科，因此該卡片對應 intermediate 題庫
+ * 並預選規劃實務科目。
  */
 export interface ExamSession {
   id: string;
