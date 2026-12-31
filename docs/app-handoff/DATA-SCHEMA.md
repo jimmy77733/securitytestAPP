@@ -1,13 +1,13 @@
 # DATA-SCHEMA — 題庫資料格式（接手包）
 
 > 「塗卡練習室」App 與網頁版／空間版共用同一份題庫 schema。
-> §1–§4、§7.1 為 2026-12-31 實查本 repo 現況（`src/types/index.ts`、`src/data/banks/`、`scripts/validate-banks.mjs`、`public/question-images/manifest.json`）；§5 題包 manifest、§6 清單格式為 App 化新設計（尚未實作）；§8 擴充路線圖、§9 紅線。
+> §1–§4、§7.1 為 2026-12-31 實查本 repo 現況（`src/types/index.ts`、`src/data/banks/`、`scripts/validate-banks.mjs`、`public/question-images/manifest.json`）；§5 題包 manifest 已於 M0 實作發布（packs-v1.0.0）、§6 清單格式為新設計（M3 實作）；§8 擴充路線圖、§9 紅線。
 
 ## 1. 現行題庫 schema（實查）
 
 ### 1.1 頂層：兩種形態並存（重要）
 
-`src/data/banks/` 共 31 檔、2,560 題、129 題組。頂層有兩種：
+`src/data/banks/` 共 41 檔、3,060 題、129 題組（六庫，含 AI 初級兩科）。頂層有兩種：
 
 | 形態 | 檔案 | 說明 |
 |---|---|---|
@@ -114,7 +114,7 @@ AI 應用規劃師初級兩科，沿用 `ai<科目號>` 慣例但加 `primary` �
 - 產生方式：`npm run generate-image-manifest`（`scripts/generate-question-image-manifest.js`）掃目錄重產；新增圖片後必須重跑，validate 會警告「有檔案不在 manifest」並錯誤「manifest 列了但檔案不存在」。
 - App 端：題包 manifest 每包列 `images[]`（imageId＋SHA-256＋大小），下載落地後以 imageId 查本機檔；缺圖顯示佔位、不擋作答（舊梯次 legacy 缺圖見 §7.1）。
 
-## 5. 題包 manifest 格式設計（新設計，M0 實作）
+## 5. 題包 manifest 格式（M0 已實作，packs-v1.0.0）
 
 發布在 GitHub Releases，App 入口固定抓 `releases/latest/download/manifest.json`。
 
@@ -156,7 +156,7 @@ AI 應用規劃師初級兩科，沿用 `ai<科目號>` 慣例但加 `primary` �
 規則：
 - `packId = <questionBank>-<year>`，一梯次一包；primary／intermediate 一包含兩科（category 在題目層區分），`category` 欄位此時填兩科名稱陣列或省略，App 以題目 category 篩選。
 - 版本策略見 ARCHITECTURE §2.2：新梯次＝新 pack；答案更正＝patch+1＋changelog；schema 破壞變更＝major+1＋提高 `minAppVersion`。
-- `sha256`／`sizeBytes` 由發布腳本計算（M0 新增 `scripts/build-packs.mjs`：讀 banks＋圖片、輸出正規化題包與 manifest、跑 validate 後才產出）。
+- `sha256`／`sizeBytes` 由發布流程計算；v1.0.0 實際發布形式為兩個 archives（`question-packs.zip`、`images.zip`）＋manifest 內逐包/逐圖 `archiveEntry`，與上方範例的逐檔 `url` 形式不同，App 以 archives 形式為準。後續版本應補 `scripts/build-packs.mjs` 自動化產出。
 - App 驗證順序：大小 → SHA-256 → JSON 解析 → 題數與 `questionCount` 一致 → 落地。失敗不覆蓋舊版。
 
 ## 6. 清單匯入／匯出格式（新設計，M3 實作）
@@ -170,7 +170,7 @@ AI 應用規劃師初級兩科，沿用 `ai<科目號>` 慣例但加 `primary` �
   "list": {
     "id": "list-20270105-abc123",
     "title": "我的弱點題清單",
-    "author": "Jimmy",
+    "author": "維護者",
     "description": "115-2 錯題整理",
     "version": "1.0.0",
     "createdAt": "2027-01-05T10:00:00+08:00",
@@ -258,7 +258,7 @@ Legacy 例外（警告不擋、清單寫死在腳本，修好要移除）：7 �
 
 | 順序 | 項目 | questionBank | 理由／備註 |
 |---|---|---|---|
-| 1（本輪） | AI 應用規劃師初級科目 1／2 | `ai_primary1`／`ai_primary2` | Jimmy 2026-12-31 定；受眾與現有 AI 中級重疊、梯次新 |
+| 1（本輪） | AI 應用規劃師初級科目 1／2 | `ai_primary1`／`ai_primary2` | 2026-12-31 定；受眾與現有 AI 中級重疊、梯次新 |
 | 2 | 資安初級新梯次補齊（115-1／115-2…） | `primary`（既有） | 現況只到 114-2，與其他庫梯次不一致，先補齊 |
 | 3 | 淨零碳規劃管理師 | 待登記（例 `netzero1`／`netzero2`） | 政策熱門、題量待查官方公告梯次 |
 | 4 | 營運智慧分析師 | 待登記 | 同上，依需求與公告試題可得性排序 |
@@ -273,5 +273,5 @@ Legacy 例外（警告不擋、清單寫死在腳本，修好要移除）：7 �
 - **標出處**：每題以 year＋category 標梯次科目；題包 manifest `sourceNote` 與 README 寫明來源為 iPAS 官方公告試題。
 - **非官方聲明**（App 內關於頁、商店頁、公開庫 README 常駐）：
   > 本 App 與經濟部產業發展署、財團法人工業技術研究院無合作或授權關係，試題來源為 iPAS 官方公告試題，考試規定以官網簡章為準。
-- Jimmy 2026-12-31 決定不函詢產發署、附聲明先行；解析全為自寫資產，官方答案屬通用符號不受保護，試題附圖屬試題一部分。
+- 2026-12-31 決定不函詢產發署、附聲明先行；解析全為自寫資產，官方答案屬通用符號不受保護，試題附圖屬試題一部分。
 - 使用者匯入清單內容權責由使用者自負，App 條款明載。

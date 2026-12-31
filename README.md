@@ -2,6 +2,24 @@
 
 專為高效學習設計的題庫練習平台，平衡「模擬考試的壓力感」與「練習模式的學習效率」。
 
+> **非官方聲明**：本專案為非官方的練習工具，與經濟部產業發展署、財團法人工業技術研究院無合作或授權關係。試題來源為 iPAS 官方公告試題；考試規定、場次與簡章內容以 iPAS 官網公告為準。
+
+## 題包下載（供 App／第三方工具取用）
+
+題包以 GitHub Release `packs-v1.0.0` 發布，包含：
+
+- `manifest.json`：題包清單與版本資訊（入口，固定網址如下）
+- `question-packs.zip`：各梯次題包 JSON
+- `images.zip`：題目／題組附圖
+
+題包入口（永遠指向最新版 manifest）：
+
+```
+https://github.com/jimmy77733/securitytestAPP/releases/latest/download/manifest.json
+```
+
+取用流程：先下載 `manifest.json` 確認版本與檔案清單，再依清單下載 `question-packs.zip` 與 `images.zip`。
+
 ## 題庫（共 3,060 題）
 
 題目來自 **iPAS 官方公告試題**（官方學習資源：[AI 應用規劃師](https://ipd.nat.gov.tw/ipas/certification/AIAP/learning-resources)、[資訊安全工程師](https://ipd.nat.gov.tw/ipas/certification/ISE/learning-resources)），及格門檻為 **70 分**。
@@ -19,7 +37,7 @@
 | `ai1` | AI 應用規劃師中級科目 1 人工智慧技術應用與規劃 | 150 | 114-2～115-2 | 50 題／90 分鐘 |
 | `ai3` | AI 應用規劃師中級科目 3 機器學習技術與應用 | 150 | 114-2～115-2 | 50 題／90 分鐘 |
 
-首頁有 2027-04-24 三場目標考試的倒數卡片（資安中級規劃實務 09:00、AI 科目 1 13:30、AI 科目 3 15:30），並顯示各題庫題數與最近一次成績。
+首頁有目標考試倒數卡片（倒數至使用者自訂的目標考試日期，範例場次見 `src/data/bankMeta.ts` 的 `EXAM_SESSIONS`），並顯示各題庫題數與最近一次成績。
 
 ## 功能特色
 
