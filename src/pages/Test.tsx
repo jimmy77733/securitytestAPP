@@ -1,29 +1,24 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  Heart,
-  HeartOff,
-  Image as ImageIcon,
-  Send,
-  X,
-} from 'lucide-react';
+import { Flag, Heart } from 'lucide-react';
 import { useUserStore } from '@/store/userStore';
 import { useTestStore } from '@/store/testStore';
 import { useFavoriteStore } from '@/store/favoriteStore';
+import { useImportedImagesStore } from '@/store/importedImagesStore';
 import { Button } from '@/components/Button';
-import { Card } from '@/components/Card';
-import { OptionButton } from '@/components/OptionButton';
 import { QuestionImageModal } from '@/components/QuestionImageModal';
-import { QuestionGroupContentModal } from '@/components/QuestionGroupContentModal';
-import { QuestionNavigator } from '@/components/QuestionNavigator';
+import { PaperSheet } from '@/components/desk/PaperSheet';
+import { SUBJECT_COLOR } from '@/components/desk/subjectColor';
+import { BubbleOption, type BubbleState } from '@/components/desk/BubbleOption';
+import { AnswerSheetDots, type DotState } from '@/components/desk/AnswerSheetDots';
+import { ExamTopBar } from '@/components/desk/ExamTopBar';
+import { ExamActionBar } from '@/components/desk/FloatingDock';
+import { BottomSheet } from '@/components/desk/BottomSheet';
+import { AttachmentPaper, MarginNote } from '@/components/desk/AttachmentPaper';
 import { RichText } from '@/components/RichText';
 import { bankLabel } from '@/data/bankMeta';
-import { checkAnswer, formatDuration } from '@/utils/questionUtils';
+import { checkAnswer } from '@/utils/questionUtils';
 import { getQuestionIdsWithImagesSync } from '@/utils/questionImages';
 import { getQuestionGroupKey, isQuestionGroupQuestion } from '@/utils/questionGroupUtils';
 import type { OrderMode, Question, QuestionBank, TestMode } from '@/types';
@@ -36,6 +31,23 @@ interface TestLocationState {
   year?: string;
   orderMode?: OrderMode;
 }
+
+const QuestionInlineImage: React.FC<{ questionId: string; onEnlarge: () => void }> = ({
+  questionId,
+  onEnlarge,
+}) => {
+  const url = useImportedImagesStore((s) => s.getUrl(questionId));
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return (
+    <figure className="test-question-figure">
+      <button type="button" className="test-question-image-btn" onClick={onEnlarge} aria-label="放大題目圖片">
+        <img src={url} alt="題目圖片" onError={() => setFailed(true)} />
+      </button>
+      <figcaption className="mono">題目圖片・點按放大</figcaption>
+    </figure>
+  );
+};
 
 export const Test: React.FC = () => {
   const navigate = useNavigate();
@@ -55,8 +67,10 @@ export const Test: React.FC = () => {
   const [isCorrect, setIsCorrect] = useState(false);
   const [hasAnswered, setHasAnswered] = useState(false);
   const [showImageModal, setShowImageModal] = useState(false);
-  const [showGroupContentModal, setShowGroupContentModal] = useState(false);
   const [now, setNow] = useState(() => Date.now());
+  const [flagged, setFlagged] = useState<Set<number>>(new Set());
+  const [direction, setDirection] = useState(1);
+  const [sheet, setSheet] = useState<'none' | 'submit' | 'leave' | 'dots'>('none');
   const finishedRef = useRef(false);
   const initializedKeyRef = useRef<string>('');
 
@@ -162,261 +176,350 @@ export const Test: React.FC = () => {
     }
   }, [remainingSec, currentTest, doFinish]);
 
-  if (!currentUser || !currentTest || !currentQuestion || questions.length === 0) {
-    return null;
-  }
+  const answeredIndexes = useMemo(() => {
+    const set = new Set<number>();
+    currentTest?.answers.forEach((a) => {
+      if (a.selectedOptions.length === 0) return;
+      const idx = questions.findIndex((q) => q.id === a.questionId);
+      if (idx >= 0) set.add(idx);
+    });
+    return set;
+  }, [currentTest, questions]);
 
-  const answeredIndexes = new Set<number>();
-  currentTest.answers.forEach((a) => {
-    if (a.selectedOptions.length === 0) return;
-    const idx = questions.findIndex((q) => q.id === a.questionId);
-    if (idx >= 0) answeredIndexes.add(idx);
-  });
-  // 目前這題尚未存檔的選取也算已作答（模擬考試模式）
-  if (isExamMode && selectedOptions.length > 0) answeredIndexes.add(currentIndex);
-  const answeredCount = answeredIndexes.size;
-  const unansweredCount = questions.length - answeredCount;
-  const progress = (answeredCount / questions.length) * 100;
-  const timerUrgent = remainingSec !== null && remainingSec <= 300;
+  const handleOptionClick = useCallback(
+    (optionId: string) => {
+      if (!currentQuestion) return;
+      if (isTrainingMode && hasAnswered) return; // 即時檢誤確認後鎖定
+      setSelectedOptions((prev) =>
+        currentQuestion.type === 'single'
+          ? [optionId]
+          : prev.includes(optionId)
+            ? prev.filter((id) => id !== optionId)
+            : [...prev, optionId]
+      );
+    },
+    [currentQuestion, isTrainingMode, hasAnswered]
+  );
 
-  const handleOptionClick = (optionId: string) => {
-    if (isTrainingMode && hasAnswered) return; // 即時檢誤確認後鎖定
-    setSelectedOptions((prev) =>
-      currentQuestion.type === 'single'
-        ? [optionId]
-        : prev.includes(optionId)
-          ? prev.filter((id) => id !== optionId)
-          : [...prev, optionId]
-    );
-  };
+  const jumpTo = useCallback(
+    (index: number) => {
+      if (index < 0 || index >= questions.length || index === currentIndex) return;
+      setDirection(index > currentIndex ? 1 : -1);
+      if (isExamMode) saveCurrentAnswer();
+      goToQuestion(index);
+      window.scrollTo({ top: 0 });
+    },
+    [questions.length, currentIndex, isExamMode, saveCurrentAnswer, goToQuestion]
+  );
 
-  const jumpTo = (index: number) => {
-    if (index === currentIndex) return;
-    if (isExamMode) saveCurrentAnswer();
-    goToQuestion(index);
-  };
-
-  const handleConfirmAnswer = () => {
-    if (selectedOptions.length === 0) return;
+  const handleConfirmAnswer = useCallback(() => {
+    if (!currentQuestion || selectedOptions.length === 0) return;
     const correct = checkAnswer(currentQuestion, selectedOptions);
     setIsCorrect(correct);
     submitAnswer(currentQuestion.id, selectedOptions, correct);
     setShowFeedback(true);
     setHasAnswered(true);
-  };
+  }, [currentQuestion, selectedOptions, submitAnswer]);
 
-  const handleFinish = () => {
-    if (unansweredCount > 0) {
-      const ok = window.confirm(
-        `還有 ${unansweredCount} 題未作答，未作答將計為錯誤。確定要交卷嗎？`
-      );
-      if (!ok) return;
-    }
-    doFinish(false);
-  };
+  const toggleFlag = useCallback(() => {
+    setFlagged((prev) => {
+      const next = new Set(prev);
+      if (next.has(currentIndex)) next.delete(currentIndex);
+      else next.add(currentIndex);
+      return next;
+    });
+  }, [currentIndex]);
 
+  const isLast = currentIndex >= questions.length - 1;
+  const primaryAction = useCallback(() => {
+    if (isTrainingMode && !hasAnswered) handleConfirmAnswer();
+    else if (!isLast) jumpTo(currentIndex + 1);
+    else setSheet('submit');
+  }, [isTrainingMode, hasAnswered, handleConfirmAnswer, isLast, jumpTo, currentIndex]);
+
+  // 鍵盤操作（規格 §10.2）：A–D／1–4 選選項、←/→ 換題、F 標記、Enter 主行動
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (sheet !== 'none' || showImageModal) return;
+      const target = e.target as HTMLElement;
+      if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT') return;
+      if (!currentQuestion) return;
+      const key = e.key.toLowerCase();
+      if (key === 'arrowleft') { e.preventDefault(); jumpTo(currentIndex - 1); }
+      else if (key === 'arrowright') { e.preventDefault(); jumpTo(currentIndex + 1); }
+      else if (key === 'f') toggleFlag();
+      else if (key === 'enter' && target.tagName !== 'BUTTON') { e.preventDefault(); primaryAction(); }
+      else {
+        const letterIndex = ['a', 'b', 'c', 'd', 'e'].indexOf(key);
+        const numberIndex = ['1', '2', '3', '4', '5'].indexOf(key);
+        const optionIndex = letterIndex >= 0 ? letterIndex : numberIndex;
+        if (optionIndex >= 0 && currentQuestion.options[optionIndex]) {
+          handleOptionClick(currentQuestion.options[optionIndex].id);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [sheet, showImageModal, currentQuestion, currentIndex, jumpTo, toggleFlag, primaryAction, handleOptionClick]);
+
+  if (!currentUser || !currentTest || !currentQuestion || questions.length === 0) {
+    return null;
+  }
+
+  const effectiveAnswered = new Set(answeredIndexes);
+  if (isExamMode && selectedOptions.length > 0) effectiveAnswered.add(currentIndex);
+  const answeredCount = effectiveAnswered.size;
+  const unansweredCount = questions.length - answeredCount;
+  const dotStates: DotState[] = questions.map((_, i) => (effectiveAnswered.has(i) ? 'filled' : 'empty'));
+  const groupIndexes = new Set(
+    questions.map((q, i) => (isQuestionGroupQuestion(q) ? i : -1)).filter((i) => i >= 0)
+  );
+  const subjectColor = SUBJECT_COLOR[bank ?? ''] ?? 'var(--subj-security)';
   const favorited = isFavorite(currentUser.id, currentQuestion.id);
+  const inGroup = isQuestionGroupQuestion(currentQuestion);
+
+  // 題組範圍標籤：同 groupKey 的連續題號
+  let groupRangeLabel = '';
+  if (inGroup) {
+    const key = getQuestionGroupKey(currentQuestion);
+    const indexes = questions
+      .map((q, i) => (getQuestionGroupKey(q) === key ? i : -1))
+      .filter((i) => i >= 0);
+    groupRangeLabel =
+      indexes.length > 1
+        ? `題組 ${indexes[0] + 1}–${indexes[indexes.length - 1] + 1}・共 ${indexes.length} 題`
+        : `題組第 ${currentIndex + 1} 題`;
+  }
+
+  const bubbleState = (optionId: string): BubbleState => {
+    const isSelected = selectedOptions.includes(optionId);
+    const isCorrectOption = currentQuestion.correctAnswers.includes(optionId);
+    if (showFeedback && isCorrectOption) return isSelected ? 'correct' : 'revealed-correct';
+    if (showFeedback && isSelected && !isCorrectOption) return 'wrong';
+    return isSelected ? 'selected' : 'idle';
+  };
+
+  const primaryLabel =
+    isTrainingMode && !hasAnswered ? '確認答案' : !isLast ? '下一題' : '完成並交卷';
 
   return (
     <div className="test-page">
-      <header className="test-header">
-        <div className="test-info">
-          <span className="test-mode-badge">
-            {bank ? bankLabel(bank) : ''}・{isTrainingMode ? '即時檢誤' : '模擬考試'}
-          </span>
-          <span className="question-counter">
-            第 {currentIndex + 1} / {questions.length} 題・已作答 {answeredCount}
-            {unansweredCount > 0 ? `・未答 ${unansweredCount}` : ''}
-          </span>
-        </div>
-        <div className="test-header-actions">
-          <span
-            className={`test-timer ${timerUrgent ? 'urgent' : ''}`}
-            role="timer"
-            aria-label={
-              remainingSec !== null
-                ? `剩餘時間 ${formatDuration(Math.max(0, remainingSec))}`
-                : `已用時間 ${formatDuration(elapsedSec)}`
-            }
-          >
-            <Clock size={18} aria-hidden="true" />
-            {remainingSec !== null
-              ? `剩餘 ${formatDuration(Math.max(0, remainingSec))}`
-              : `已用 ${formatDuration(elapsedSec)}`}
-          </span>
-          <Button variant="primary" size="sm" onClick={handleFinish}>
-            <Send size={16} aria-hidden="true" />
-            交卷
-          </Button>
-        </div>
-        <div
-          className="progress-bar-container"
-          role="progressbar"
-          aria-valuenow={answeredCount}
-          aria-valuemin={0}
-          aria-valuemax={questions.length}
-          aria-label="作答進度"
-        >
-          <div className="progress-bar" style={{ width: `${progress}%` }} />
-        </div>
-      </header>
+      <ExamTopBar
+        subjectLabel={bank ? bankLabel(bank) : ''}
+        subjectColor={subjectColor}
+        modeLabel={isTrainingMode ? '即時檢誤' : state.orderMode === 'random' ? '隨機練習' : '整卷模考'}
+        dotStates={dotStates}
+        currentIndex={currentIndex}
+        flagged={flagged}
+        groupIndexes={groupIndexes}
+        onJump={jumpTo}
+        onExpandDots={() => setSheet('dots')}
+        remainingSec={remainingSec}
+        elapsedSec={elapsedSec}
+        timeLimitSec={timeLimitSec}
+        onSubmit={() => setSheet('submit')}
+        onLeave={() => setSheet('leave')}
+      />
 
-      <div className="test-content">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentIndex}
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -40 }}
-            transition={{ duration: 0.2 }}
-          >
-            <Card
-              className={`question-card ${showFeedback && !isCorrect ? 'shake' : ''} ${showFeedback && isCorrect ? 'flash-green' : ''}`}
-            >
-              <div className="question-meta-row">
-                <span className="question-meta-chip">
+      <div className="test-layout">
+        <main className="test-main">
+          <PaperSheet className="test-sheet" ariaLabel={`第 ${currentIndex + 1} 題`}>
+            {/* 邊欄：題號／標記／收藏 */}
+            <div className="test-margin" aria-hidden="false">
+              <span className="test-margin-number mono">{currentIndex + 1}</span>
+              <span className="test-margin-total mono">/ {questions.length}</span>
+              {inGroup && <span className="test-margin-group" style={{ background: subjectColor }} />}
+              <button
+                type="button"
+                className={`test-margin-btn ${flagged.has(currentIndex) ? 'flagged' : ''}`}
+                onClick={toggleFlag}
+                aria-pressed={flagged.has(currentIndex)}
+                aria-label={flagged.has(currentIndex) ? '取消標記此題' : '標記此題'}
+              >
+                <Flag size={18} fill={flagged.has(currentIndex) ? 'currentColor' : 'none'} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className={`test-margin-btn ${favorited ? 'favorited' : ''}`}
+                onClick={() =>
+                  favorited
+                    ? removeFavorite(currentUser.id, currentQuestion.id)
+                    : addFavorite(currentUser.id, currentQuestion)
+                }
+                aria-pressed={favorited}
+                aria-label={favorited ? '取消收藏此題' : '收藏此題'}
+              >
+                <Heart size={18} fill={favorited ? 'currentColor' : 'none'} aria-hidden="true" />
+              </button>
+            </div>
+
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={currentIndex}
+                initial={{ opacity: 0, x: 24 * direction }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 * direction }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <p className="test-meta label-tag">
                   {currentQuestion.type === 'multiple' ? '複選題' : '單選題'}
-                </span>
-                {currentQuestion.year && (
-                  <span className="question-meta-chip">{currentQuestion.year} 梯次</span>
-                )}
-                {currentQuestion.category && (
-                  <span className="question-meta-chip">{currentQuestion.category}</span>
-                )}
-                <button
-                  type="button"
-                  className="favorite-toggle"
-                  onClick={() =>
-                    favorited
-                      ? removeFavorite(currentUser.id, currentQuestion.id)
-                      : addFavorite(currentUser.id, currentQuestion)
-                  }
-                  aria-pressed={favorited}
-                  aria-label={favorited ? '取消收藏此題' : '收藏此題'}
-                >
-                  {favorited ? (
-                    <Heart size={20} fill="currentColor" aria-hidden="true" />
-                  ) : (
-                    <HeartOff size={20} aria-hidden="true" />
-                  )}
-                </button>
-              </div>
+                  {currentQuestion.year ? `・${currentQuestion.year} 梯次` : ''}
+                  {currentQuestion.category ? `・${currentQuestion.category}` : ''}
+                </p>
 
-              <h2 className="question-text">
-                <RichText text={currentQuestion.question} />
-              </h2>
+                {inGroup && (
+                  <AttachmentPaper
+                    groupKey={getQuestionGroupKey(currentQuestion)}
+                    rangeLabel={groupRangeLabel}
+                    subjectColor={subjectColor}
+                  />
+                )}
 
-              <div className="question-tools">
+                <h2 className="test-question-text">
+                  <RichText text={currentQuestion.question} />
+                </h2>
+
                 {questionIdsWithImages.has(currentQuestion.id) && (
-                  <Button variant="ghost" size="sm" onClick={() => setShowImageModal(true)}>
-                    <ImageIcon size={18} aria-hidden="true" />
-                    顯示圖片
-                  </Button>
+                  <QuestionInlineImage
+                    questionId={currentQuestion.id}
+                    onEnlarge={() => setShowImageModal(true)}
+                  />
                 )}
-                {isQuestionGroupQuestion(currentQuestion) && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setShowGroupContentModal(true)}
-                  >
-                    <ImageIcon size={18} aria-hidden="true" />
-                    顯示題組題目
-                  </Button>
-                )}
-              </div>
 
-              <div className="options-container">
-                {currentQuestion.options.map((option) => {
-                  const isSelected = selectedOptions.includes(option.id);
-                  const isCorrectOption = currentQuestion.correctAnswers.includes(option.id);
-                  const isWrongSelected = isSelected && !isCorrectOption && showFeedback;
-                  return (
-                    <OptionButton
+                <div className="test-options" role="group" aria-label="選項">
+                  {currentQuestion.options.map((option) => (
+                    <BubbleOption
                       key={option.id}
                       optionId={option.id}
                       text={option.text}
-                      isSelected={isSelected}
-                      isCorrect={showFeedback && isCorrectOption}
-                      isWrong={isWrongSelected}
-                      showAnswer={showFeedback}
+                      state={bubbleState(option.id)}
                       type={currentQuestion.type}
                       disabled={isTrainingMode && hasAnswered}
                       onClick={() => handleOptionClick(option.id)}
                     />
-                  );
-                })}
-              </div>
-
-              {showFeedback && (
-                <motion.div
-                  className={isCorrect ? 'feedback-correct' : 'feedback-wrong'}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  role="status"
-                >
-                  {isCorrect ? <Check size={24} aria-hidden="true" /> : <X size={24} aria-hidden="true" />}
-                  <span>{isCorrect ? '答對了' : '答錯了，正確答案已標示'}</span>
-                </motion.div>
-              )}
-
-              {currentQuestion.explanation && showFeedback && (
-                <div className="explanation">
-                  <h4>解析</h4>
-                  <RichText text={currentQuestion.explanation} />
+                  ))}
                 </div>
-              )}
-            </Card>
-          </motion.div>
-        </AnimatePresence>
 
-        <div className="test-navigation">
-          <Button
-            variant="secondary"
-            onClick={() => jumpTo(currentIndex - 1)}
-            disabled={currentIndex === 0}
-          >
-            <ChevronLeft size={20} aria-hidden="true" />
-            上一題
-          </Button>
+                {showFeedback && (
+                  <MarginNote title={isCorrect ? '批改・答對了' : '批改・答錯了'} tone={isCorrect ? 'pass' : 'redpen'}>
+                    {isCorrect ? '這一題塗對了，繼續下一題。' : '正確答案已用紅筆圈出，看完解析再往下。'}
+                  </MarginNote>
+                )}
+                {currentQuestion.explanation && showFeedback && (
+                  <MarginNote title="解析" tone="ink">
+                    <RichText text={currentQuestion.explanation} />
+                  </MarginNote>
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </PaperSheet>
+          <p className="test-keyboard-hint mono">鍵盤：A–D 選答・←/→ 換題・F 標記・Enter 下一題</p>
+        </main>
 
-          {isTrainingMode && !hasAnswered ? (
-            <Button
-              variant="primary"
-              onClick={handleConfirmAnswer}
-              disabled={selectedOptions.length === 0}
-            >
-              確認答案
-            </Button>
-          ) : currentIndex < questions.length - 1 ? (
-            <Button variant="primary" onClick={() => jumpTo(currentIndex + 1)}>
-              下一題
-              <ChevronRight size={20} aria-hidden="true" />
-            </Button>
-          ) : (
-            <Button variant="success" onClick={handleFinish}>
-              完成並交卷
-              <Send size={18} aria-hidden="true" />
-            </Button>
-          )}
-        </div>
-
-        <QuestionNavigator
-          total={questions.length}
-          currentIndex={currentIndex}
-          answeredIndexes={answeredIndexes}
-          onJump={jumpTo}
-        />
+        <aside className="test-board" aria-label="塗卡板">
+          <PaperSheet className="test-board-sheet">
+            <AnswerSheetDots
+              states={dotStates}
+              currentIndex={currentIndex}
+              flagged={flagged}
+              groupIndexes={groupIndexes}
+              groupColor={subjectColor}
+              onJump={jumpTo}
+              variant="board"
+              showFilter
+            />
+            <p className="test-board-count mono">
+              已塗 {answeredCount}／{questions.length}・未答 {unansweredCount}
+            </p>
+          </PaperSheet>
+        </aside>
       </div>
+
+      <ExamActionBar
+        onPrev={() => jumpTo(currentIndex - 1)}
+        prevDisabled={currentIndex === 0}
+        flagged={flagged.has(currentIndex)}
+        onToggleFlag={toggleFlag}
+        primaryLabel={primaryLabel}
+        onPrimary={primaryAction}
+        primaryDisabled={isTrainingMode && !hasAnswered && selectedOptions.length === 0}
+        primaryIsFinish={isLast && !(isTrainingMode && !hasAnswered)}
+      />
+
+      <BottomSheet open={sheet === 'dots'} title="塗卡板・跳題" onClose={() => setSheet('none')}>
+        <AnswerSheetDots
+          states={dotStates}
+          currentIndex={currentIndex}
+          flagged={flagged}
+          groupIndexes={groupIndexes}
+          groupColor={subjectColor}
+          onJump={(i) => {
+            setSheet('none');
+            jumpTo(i);
+          }}
+          variant="board"
+          showFilter
+        />
+      </BottomSheet>
+
+      <BottomSheet open={sheet === 'submit'} title="交卷確認" onClose={() => setSheet('none')}>
+        {unansweredCount > 0 ? (
+          <>
+            <p className="test-sheet-alert">
+              未答 <strong>{unansweredCount}</strong> 題，未作答將計為錯誤。
+            </p>
+            <AnswerSheetDots
+              states={dotStates}
+              currentIndex={currentIndex}
+              flagged={flagged}
+              groupIndexes={groupIndexes}
+              groupColor={subjectColor}
+              onJump={(i) => {
+                setSheet('none');
+                jumpTo(i);
+              }}
+              variant="board"
+            />
+            <p className="test-sheet-hint">點空心點可跳回該題補答。</p>
+          </>
+        ) : (
+          <p className="test-sheet-ok">全部 {questions.length} 題都塗完了，可以交卷批改。</p>
+        )}
+        <div className="test-sheet-actions">
+          <Button variant="secondary" size="lg" onClick={() => setSheet('none')}>
+            返回作答
+          </Button>
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={() => {
+              setSheet('none');
+              doFinish(false);
+            }}
+          >
+            確認交卷
+          </Button>
+        </div>
+      </BottomSheet>
+
+      <BottomSheet open={sheet === 'leave'} title="離開作答？" onClose={() => setSheet('none')}>
+        <p className="test-sheet-hint">
+          已塗 {answeredCount}／{questions.length} 題。離開後回到首頁，本卷不會結算成紀錄。
+        </p>
+        <div className="test-sheet-actions">
+          <Button variant="secondary" size="lg" onClick={() => setSheet('none')}>
+            繼續作答
+          </Button>
+          <Button variant="error" size="lg" onClick={() => navigate('/home')}>
+            離開本卷
+          </Button>
+        </div>
+      </BottomSheet>
 
       <QuestionImageModal
         questionId={currentQuestion.id}
         isOpen={showImageModal}
         onClose={() => setShowImageModal(false)}
-      />
-      <QuestionGroupContentModal
-        groupKey={getQuestionGroupKey(currentQuestion)}
-        isOpen={showGroupContentModal}
-        onClose={() => setShowGroupContentModal(false)}
       />
     </div>
   );

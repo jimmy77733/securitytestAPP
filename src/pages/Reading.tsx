@@ -1,14 +1,17 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Heart, HeartOff, BookOpen, Home, ArrowLeft, Image, RefreshCw, X, Loader2 } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Heart, ArrowLeft, ArrowRight, ChevronRight, RefreshCw } from 'lucide-react';
 import { useUserStore } from '@/store/userStore';
 import { useQuestionStore } from '@/store/questionStore';
 import { useFavoriteStore } from '@/store/favoriteStore';
+import { useImportedImagesStore } from '@/store/importedImagesStore';
 import { Button } from '@/components/Button';
-import { Card } from '@/components/Card';
 import { QuestionImageModal } from '@/components/QuestionImageModal';
-import { QuestionGroupContentModal } from '@/components/QuestionGroupContentModal';
+import { PaperSheet, SectionHead, IndexTabButton } from '@/components/desk/PaperSheet';
+import { SUBJECT_COLOR } from '@/components/desk/subjectColor';
+import { BubbleOption } from '@/components/desk/BubbleOption';
+import { BottomSheet } from '@/components/desk/BottomSheet';
+import { AttachmentPaper, MarginNote } from '@/components/desk/AttachmentPaper';
 import { getQuestionIdsWithImagesSync } from '@/utils/questionImages';
 import { getQuestionGroupKey, isQuestionGroupQuestion } from '@/utils/questionGroupUtils';
 import {
@@ -20,29 +23,56 @@ import {
 } from '@/utils/questionFrequency';
 import { BANK_META, QUESTION_BANKS, bankLabel } from '@/data/bankMeta';
 import { RichText } from '@/components/RichText';
-import { optionLabel } from '@/utils/questionUtils';
 import type { QuestionBank, Question } from '@/types';
 import './Reading.css';
 
+const InlineImage: React.FC<{ questionId: string; onEnlarge: () => void }> = ({ questionId, onEnlarge }) => {
+  const url = useImportedImagesStore((s) => s.getUrl(questionId));
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return (
+    <figure className="reading-figure">
+      <button type="button" className="reading-image-btn" onClick={onEnlarge} aria-label="放大題目圖片">
+        <img src={url} alt="題目圖片" onError={() => setFailed(true)} />
+      </button>
+      <figcaption className="mono">題目圖片・點按放大</figcaption>
+    </figure>
+  );
+};
+
 export const Reading: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { currentUser } = useUserStore();
   const { getQuestions, getAvailableYears, getAvailableCategories } = useQuestionStore();
   const { isFavorite, addFavorite, removeFavorite, getFavorites } = useFavoriteStore();
 
-  const [selectedBank, setSelectedBank] = useState<QuestionBank | 'favorites'>('primary');
+  const wantFavorites = (location.state as { bank?: string } | null)?.bank === 'favorites';
+  const [selectedBank, setSelectedBank] = useState<QuestionBank | 'favorites'>(
+    wantFavorites ? 'favorites' : 'intermediate'
+  );
   const [selectedYear, setSelectedYear] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('');
-  const [hasStartedReading, setHasStartedReading] = useState(false);
+  const [hasStartedReading, setHasStartedReading] = useState(wantFavorites);
   const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null);
   const [questionIdsWithImages, setQuestionIdsWithImages] = useState<Set<string>>(new Set());
   const [showImageModal, setShowImageModal] = useState(false);
-  const [showGroupContentModal, setShowGroupContentModal] = useState(false);
   const [useFrequencyFilter, setUseFrequencyFilter] = useState(false);
   const [showFrequencySyncModal, setShowFrequencySyncModal] = useState(false);
   const [frequencySyncing, setFrequencySyncing] = useState(false);
   const [frequencySyncResult, setFrequencySyncResult] = useState<'success' | { error: string } | null>(null);
   const [frequencyLastSyncedAt, setFrequencyLastSyncedAt] = useState<string | null>(null);
+  const [picker, setPicker] = useState<'none' | 'year' | 'category'>('none');
+
+  // 底欄「收藏」帶 state 進來時切換
+  useEffect(() => {
+    if (wantFavorites) {
+      setSelectedBank('favorites');
+      setHasStartedReading(true);
+      setCurrentQuestion(null);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.key]);
 
   const availableYears = selectedBank !== 'favorites' ? getAvailableYears(selectedBank) : [];
   const availableCategories = selectedBank !== 'favorites' ? getAvailableCategories(selectedBank) : [];
@@ -63,8 +93,7 @@ export const Reading: React.FC = () => {
       list = getQuestions(selectedBank);
       if (!useFrequencyFilter && selectedYear) list = list.filter((q) => q.year === selectedYear);
       if (selectedCategory) list = list.filter((q) => q.category === selectedCategory);
-      const bankForFreq = selectedBank;
-      const storedFreq = bankForFreq ? getStoredFrequency(bankForFreq) : null;
+      const storedFreq = getStoredFrequency(selectedBank);
       if (useFrequencyFilter && storedFreq?.byCategory) {
         const idSet = new Set<string>();
         if (selectedCategory && storedFreq.byCategory[selectedCategory]) {
@@ -75,7 +104,6 @@ export const Reading: React.FC = () => {
           });
         }
         list = list.filter((q) => idSet.has(q.id));
-        // 出題率篩選：先依出現次數由多到少，相同次數再依年份由早到晚
         list = [...list].sort((a, b) => {
           const fa = getFrequencyInfoForQuestion(storedFreq, a.id);
           const fb = getFrequencyInfoForQuestion(storedFreq, b.id);
@@ -99,11 +127,9 @@ export const Reading: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedBank, selectedYear, selectedCategory, currentUser, getFavorites, getQuestions, bankQuestionCount, favoritesCount, useFrequencyFilter, frequencyLastSyncedAt]);
 
-  // 當題目列表變更時，預先計算哪些題目有圖片
   useEffect(() => {
     if (questions.length > 0) {
-      const idsWithImages = getQuestionIdsWithImagesSync(questions);
-      setQuestionIdsWithImages(idsWithImages);
+      setQuestionIdsWithImages(getQuestionIdsWithImagesSync(questions));
     } else {
       setQuestionIdsWithImages(new Set());
     }
@@ -115,18 +141,14 @@ export const Reading: React.FC = () => {
   }
 
   const handleToggleFavorite = (question: Question) => {
-    if (isFavorite(currentUser.id, question.id)) {
-      removeFavorite(currentUser.id, question.id);
-    } else {
-      addFavorite(currentUser.id, question);
-    }
+    if (isFavorite(currentUser.id, question.id)) removeFavorite(currentUser.id, question.id);
+    else addFavorite(currentUser.id, question);
   };
 
   const handleFrequencySync = async () => {
     if (selectedBank === 'favorites') return;
     setFrequencySyncing(true);
     setFrequencySyncResult(null);
-    // 先讓 React 提交狀態並讓瀏覽器繪製載入畫面，再執行耗時的同步計算
     await new Promise<void>((r) => {
       requestAnimationFrame(() => requestAnimationFrame(() => r()));
     });
@@ -134,9 +156,7 @@ export const Reading: React.FC = () => {
     const start = Date.now();
     try {
       const list = getQuestions(selectedBank);
-      if (!Array.isArray(list)) {
-        throw new Error('無法取得題庫資料');
-      }
+      if (!Array.isArray(list)) throw new Error('無法取得題庫資料');
       const byCategory = computeFrequencyByCategory(list);
       setStoredFrequency(selectedBank, byCategory);
       setFrequencyLastSyncedAt(new Date().toISOString());
@@ -157,50 +177,57 @@ export const Reading: React.FC = () => {
     setCurrentQuestion(null);
   };
 
+  const subjectColor =
+    selectedBank === 'favorites' ? 'var(--redpen)' : SUBJECT_COLOR[selectedBank];
+  const currentIndex = currentQuestion ? questions.findIndex((q) => q.id === currentQuestion.id) : -1;
+
+  const pickerOptions =
+    picker === 'year'
+      ? [{ value: '', label: '不限制' }, ...availableYears.map((y) => ({ value: y, label: `${y} 梯次` }))]
+      : [{ value: '', label: '不限制' }, ...availableCategories.map((c) => ({ value: c, label: c }))];
+
   return (
     <div className="reading-page">
-      <div className="reading-header">
-        <h1 className="page-title">閱讀模式</h1>
-        <div className="reading-header-actions">
+      <main className="reading-container">
+        <div className="reading-topline">
+          <div>
+            <p className="label-tag">Reading・螢光劃記正解</p>
+            <h1 className="page-title">閱讀模式</h1>
+          </div>
           {hasStartedReading ? (
             <Button variant="ghost" size="sm" onClick={() => setHasStartedReading(false)}>
-              <ArrowLeft size={20} />
+              <ArrowLeft size={18} aria-hidden="true" />
               更換篩選
             </Button>
           ) : (
             <Button variant="ghost" size="sm" onClick={() => navigate('/home')}>
-              <Home size={20} />
               返回首頁
             </Button>
           )}
         </div>
-      </div>
 
-      {!hasStartedReading ? (
-        <div className="reading-setup">
-          <Card className="bank-selector">
-            <h3 className="sidebar-title">選擇題庫</h3>
-            <div className="bank-buttons">
+        {!hasStartedReading ? (
+          <PaperSheet ariaLabel="選擇題庫與篩選">
+            <SectionHead title="選擇題庫" color={subjectColor} />
+            <div className="reading-tabs" role="group" aria-label="題庫">
               {QUESTION_BANKS.map((bank) => (
-                <Button
+                <IndexTabButton
                   key={bank}
-                  variant={selectedBank === bank ? 'primary' : 'secondary'}
-                  size="sm"
-                  fullWidth
+                  label={`${BANK_META[bank].shortName} ${getQuestions(bank).length}`}
+                  color={SUBJECT_COLOR[bank]}
+                  active={selectedBank === bank}
                   onClick={() => {
                     setSelectedBank(bank);
                     setSelectedYear('');
                     setSelectedCategory('');
                     setCurrentQuestion(null);
                   }}
-                >
-                  {BANK_META[bank].shortName}（{getQuestions(bank).length}）
-                </Button>
+                />
               ))}
-              <Button
-                variant={selectedBank === 'favorites' ? 'primary' : 'secondary'}
-                size="sm"
-                fullWidth
+              <IndexTabButton
+                label={`收藏 ${favoritesCount}`}
+                color="var(--redpen)"
+                active={selectedBank === 'favorites'}
                 onClick={() => {
                   setSelectedBank('favorites');
                   setSelectedYear('');
@@ -208,307 +235,320 @@ export const Reading: React.FC = () => {
                   setHasStartedReading(true);
                   setCurrentQuestion(null);
                 }}
-              >
-                已收藏 ({getFavorites(currentUser.id).length})
-              </Button>
+              />
             </div>
-          </Card>
 
-          {selectedBank !== 'favorites' && (
-            <Card className="reading-filters">
-              <h3 className="sidebar-title">篩選</h3>
-              <div className="reading-filter-row">
-                {availableYears.length > 0 && (
-                  <div className="reading-filter-group">
-                    <label htmlFor="reading-year-select" className="reading-filter-label">年份</label>
-                    <select
-                      id="reading-year-select"
-                      className="reading-filter-select"
-                      value={selectedYear}
-                      onChange={(e) => {
-                        setSelectedYear(e.target.value);
-                        setCurrentQuestion(null);
-                      }}
+            {selectedBank !== 'favorites' && (
+              <>
+                <div className="reading-pickers">
+                  {availableYears.length > 0 && (
+                    <button
+                      type="button"
+                      className="reading-picker-row"
+                      onClick={() => !useFrequencyFilter && setPicker('year')}
                       disabled={useFrequencyFilter}
                     >
-                      <option value="">不限制</option>
-                      {availableYears.map((y) => (
-                        <option key={y} value={y}>{y}</option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-                {availableCategories.length > 0 && (
-                  <div className="reading-filter-group">
-                    <label htmlFor="reading-category-select" className="reading-filter-label">類別</label>
-                    <select
-                      id="reading-category-select"
-                      className="reading-filter-select"
-                      value={selectedCategory}
-                      onChange={(e) => {
-                        setSelectedCategory(e.target.value);
-                        setCurrentQuestion(null);
+                      <span className="reading-picker-label">梯次</span>
+                      <span className="reading-picker-value mono">
+                        {useFrequencyFilter ? '不限制（出題率模式）' : selectedYear ? `${selectedYear} 梯次` : '不限制'}
+                      </span>
+                      <ChevronRight size={18} aria-hidden="true" />
+                    </button>
+                  )}
+                  {availableCategories.length > 0 && (
+                    <button type="button" className="reading-picker-row" onClick={() => setPicker('category')}>
+                      <span className="reading-picker-label">類別</span>
+                      <span className="reading-picker-value">{selectedCategory || '不限制'}</span>
+                      <ChevronRight size={18} aria-hidden="true" />
+                    </button>
+                  )}
+                  <div className="reading-picker-row">
+                    <span className="reading-picker-label">出題率</span>
+                    <label className="reading-checkbox">
+                      <input
+                        type="checkbox"
+                        checked={useFrequencyFilter}
+                        onChange={(e) => handleFrequencyFilterChange(e.target.checked)}
+                      />
+                      僅顯示最少出現 2 次（含）
+                    </label>
+                    <button
+                      type="button"
+                      className="reading-sync-btn"
+                      onClick={() => {
+                        setShowFrequencySyncModal(true);
+                        setFrequencySyncResult(null);
                       }}
                     >
-                      <option value="">不限制</option>
-                      {availableCategories.map((c) => (
-                        <option key={c} value={c}>{c}</option>
-                      ))}
-                    </select>
+                      <RefreshCw size={15} aria-hidden="true" />
+                      同步
+                    </button>
                   </div>
+                </div>
+                {useFrequencyFilter && (
+                  <p className="reading-hint">選擇出題率時，梯次固定為不限制。</p>
+                )}
+                <p className="reading-count mono" aria-live="polite">
+                  符合條件 {questions.length} 題
+                </p>
+                <Button variant="primary" size="lg" fullWidth onClick={() => setHasStartedReading(true)}>
+                  開始閱讀
+                  <ArrowRight size={19} aria-hidden="true" />
+                </Button>
+              </>
+            )}
+          </PaperSheet>
+        ) : (
+          <div className="reading-layout">
+            <PaperSheet className="reading-list-sheet" ariaLabel="題目列表">
+              <SectionHead
+                title={`${selectedBank === 'favorites' ? '已收藏' : BANK_META[selectedBank].shortName}・${questions.length} 題`}
+                color={subjectColor}
+              />
+              <div className="reading-list">
+                {questions.length === 0 ? (
+                  <p className="reading-empty">
+                    {selectedBank === 'favorites'
+                      ? '尚無收藏題目 — 作答或閱讀時點邊欄愛心即可收藏。'
+                      : '沒有符合篩選條件的題目，換個梯次或類別試試。'}
+                  </p>
+                ) : (
+                  questions.map((question, index) => {
+                    const freqInfo =
+                      useFrequencyFilter && frequencyData
+                        ? getFrequencyInfoForQuestion(frequencyData, question.id)
+                        : null;
+                    return (
+                      <button
+                        key={question.id}
+                        type="button"
+                        className={`reading-list-item ${currentQuestion?.id === question.id ? 'active' : ''}`}
+                        onClick={() => setCurrentQuestion(question)}
+                        aria-current={currentQuestion?.id === question.id ? 'true' : undefined}
+                      >
+                        <span className="reading-list-num mono">{index + 1}</span>
+                        <span className="reading-list-main">
+                          <span className="reading-list-text">
+                            {question.question.replace(/```[\w+-]*/g, '').replace(/\s+/g, ' ').substring(0, 64)}
+                            {question.question.length > 64 ? '…' : ''}
+                          </span>
+                          <span className="reading-list-meta mono">
+                            {question.year ? `${question.year} 梯次` : ''}
+                            {question.type === 'multiple' ? '・複選' : ''}
+                            {freqInfo ? `・出現 ${freqInfo.count} 次（${freqInfo.years.join('、')}）` : ''}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })
                 )}
               </div>
-              <div className="reading-filter-row reading-frequency-row">
-                <div className="reading-filter-group reading-frequency-option">
-                  <label className="reading-filter-label">出題率</label>
-                  <label className="reading-checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={useFrequencyFilter}
-                      onChange={(e) => handleFrequencyFilterChange(e.target.checked)}
+            </PaperSheet>
+
+            <div className="reading-detail">
+              {currentQuestion ? (
+                <PaperSheet
+                  key={currentQuestion.id}
+                  className="reading-detail-sheet"
+                  tab={{
+                    label: bankLabel(currentQuestion.questionBank),
+                    color: SUBJECT_COLOR[currentQuestion.questionBank] ?? 'var(--subj-basic)',
+                  }}
+                  ariaLabel="題目內容"
+                >
+                  <span className="reading-margin-num mono">{currentIndex + 1}</span>
+                  <button
+                    type="button"
+                    className={`reading-margin-fav ${isFavorite(currentUser.id, currentQuestion.id) ? 'favorited' : ''}`}
+                    onClick={() => handleToggleFavorite(currentQuestion)}
+                    aria-pressed={isFavorite(currentUser.id, currentQuestion.id)}
+                    aria-label={isFavorite(currentUser.id, currentQuestion.id) ? '取消收藏此題' : '收藏此題'}
+                  >
+                    <Heart
+                      size={18}
+                      fill={isFavorite(currentUser.id, currentQuestion.id) ? 'currentColor' : 'none'}
+                      aria-hidden="true"
                     />
-                    僅顯示最少出現 2 次（含）
-                  </label>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => { setShowFrequencySyncModal(true); setFrequencySyncResult(null); }}
-                  className="reading-frequency-sync-btn"
-                >
-                  <RefreshCw size={16} />
-                  同步
-                </Button>
-              </div>
-              {useFrequencyFilter && (
-                <p className="reading-frequency-hint">選擇出題率時，年份固定為不限制</p>
-              )}
-              <div className="reading-start-btn-wrap">
-                <Button
-                  variant="primary"
-                  size="md"
-                  fullWidth
-                  onClick={() => setHasStartedReading(true)}
-                >
-                  開始閱讀
-                </Button>
-              </div>
-            </Card>
-          )}
-
-          {showFrequencySyncModal && selectedBank !== 'favorites' && (
-            <div className="reading-modal-overlay" onClick={() => { if (!frequencySyncing) { setShowFrequencySyncModal(false); setFrequencySyncResult(null); } }}>
-              <div className="reading-modal" onClick={(e) => e.stopPropagation()}>
-                <div className="reading-modal-header">
-                  <h4>出題率同步</h4>
-                  <button type="button" className="reading-modal-close" onClick={() => { if (!frequencySyncing) { setShowFrequencySyncModal(false); setFrequencySyncResult(null); } }} aria-label="關閉">
-                    <X size={20} />
                   </button>
-                </div>
-                <div className="reading-modal-body">
-                  {frequencySyncing ? (
-                    <div className="reading-frequency-sync-loading">
-                      <div className="reading-frequency-sync-spinner-wrap">
-                        <span className="reading-frequency-sync-track" aria-hidden />
-                        <Loader2 size={32} className="reading-frequency-sync-spinner" strokeWidth={2.5} />
-                      </div>
-                      <p className="reading-frequency-sync-loading-text">正在同步出題率資料…</p>
-                    </div>
-                  ) : frequencySyncResult === 'success' ? (
-                    <p className="reading-frequency-sync-success">同步成功，出題率資料已更新。</p>
-                  ) : frequencySyncResult && typeof frequencySyncResult === 'object' && 'error' in frequencySyncResult ? (
-                    <p className="reading-frequency-sync-error">同步失敗：{frequencySyncResult.error}</p>
-                  ) : (
-                    <>
-                      <p>上次同步時間：{frequencyDisplayTime}</p>
-                      <p>是否執行同步？將依題目內容相似度（80%）來分析目前題庫總年度內，重複題目與出現次數。</p>
-                    </>
-                  )}
-                </div>
-                <div className="reading-modal-actions">
-                  {frequencySyncing ? null : frequencySyncResult === 'success' || (frequencySyncResult && typeof frequencySyncResult === 'object') ? (
-                    <Button variant="primary" onClick={() => { setShowFrequencySyncModal(false); setFrequencySyncResult(null); }}>關閉</Button>
-                  ) : (
-                    <>
-                      <Button variant="ghost" onClick={() => { setShowFrequencySyncModal(false); setFrequencySyncResult(null); }}>取消</Button>
-                      <Button variant="primary" onClick={() => void handleFrequencySync()}>確認同步</Button>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      ) : (
-        <div className="reading-container">
-          <div className="reading-sidebar">
-            <Card className="questions-list">
-              <h3 className="sidebar-title">題目列表 ({questions.length})</h3>
-              <div className="questions-scroll">
-                {questions.length === 0 ? (
-                  <p className="reading-empty-list">
-                    {selectedBank === 'favorites'
-                      ? '尚無收藏題目'
-                      : '沒有符合篩選條件的題目'}
+
+                  <p className="test-meta label-tag">
+                    {currentQuestion.type === 'multiple' ? '複選題' : '單選題'}
+                    {currentQuestion.year ? `・${currentQuestion.year} 梯次` : ''}
+                    {currentQuestion.category ? `・${currentQuestion.category}` : ''}
                   </p>
-                ) : questions.map((question, index) => {
-                  const freqInfo = useFrequencyFilter && frequencyData ? getFrequencyInfoForQuestion(frequencyData, question.id) : null;
-                  return (
-                    <button
-                      key={question.id}
-                      className={`question-item ${currentQuestion?.id === question.id ? 'active' : ''}`}
-                      onClick={() => setCurrentQuestion(question)}
-                    >
-                      <span className="question-item-number">{index + 1}</span>
-                      <span className="question-item-text">
-                        {question.question.replace(/```[\w+-]*/g, '').replace(/\s+/g, ' ').substring(0, 60)}
-                        {question.question.length > 60 ? '…' : ''}
-                      </span>
-                      {freqInfo && (
-                        <span className="question-item-frequency">
-                          出現 {freqInfo.count} 次 · {freqInfo.years.join('、')}
-                        </span>
-                      )}
-                      {question.type === 'multiple' && (
-                        <span className="question-type-badge">[複選]</span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </Card>
-          </div>
 
-          <div className="reading-content">
-            {currentQuestion ? (
-              <motion.div
-                key={currentQuestion.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                <Card className="question-detail">
-                  <div className="question-detail-header">
-                    <div className="question-detail-title">
-                      {currentQuestion.type === 'multiple' && (
-                        <span className="question-type-badge">[複選]</span>
-                      )}
-                      <h2 className="question-detail-text">
-                        <RichText text={currentQuestion.question} />
-                      </h2>
-                      <p className="question-detail-bank">
-                        {bankLabel(currentQuestion.questionBank)}
-                        {currentQuestion.category ? `・${currentQuestion.category}` : ''}
-                        {currentQuestion.year ? `・${currentQuestion.year} 梯次` : ''}
+                  {useFrequencyFilter && frequencyData && (() => {
+                    const freqInfo = getFrequencyInfoForQuestion(frequencyData, currentQuestion.id);
+                    if (!freqInfo) return null;
+                    const categoryQuestions =
+                      selectedBank !== 'favorites'
+                        ? getQuestions(selectedBank).filter((q) => q.category === currentQuestion.category)
+                        : [];
+                    const totalYearsInCategory = new Set(
+                      categoryQuestions.map((q) => q.year).filter(Boolean)
+                    ).size;
+                    const percentage =
+                      totalYearsInCategory > 0
+                        ? Math.round((freqInfo.years.length / totalYearsInCategory) * 100)
+                        : null;
+                    return (
+                      <p className="reading-frequency mono">
+                        出現 <strong>{freqInfo.count}</strong> 次
+                        {percentage != null && `・${percentage}% 梯次出現`}
+                        {'・年份：'}
+                        {freqInfo.years.join('、')}
                       </p>
-                      {useFrequencyFilter && frequencyData && (() => {
-                        const freqInfo = getFrequencyInfoForQuestion(frequencyData, currentQuestion.id);
-                        if (!freqInfo) return null;
-                        const categoryQuestions = selectedBank !== 'favorites'
-                          ? getQuestions(selectedBank).filter((q) => q.category === currentQuestion.category)
-                          : [];
-                        const totalYearsInCategory = new Set(categoryQuestions.map((q) => q.year).filter(Boolean)).size;
-                        const percentage = totalYearsInCategory > 0
-                          ? Math.round((freqInfo.years.length / totalYearsInCategory) * 100)
-                          : null;
-                        return (
-                          <p className="question-detail-frequency">
-                            出現 <strong>{freqInfo.count}</strong> 次
-                            {percentage != null && ` · ${percentage}% 機率`}
-                            {' · 年份：'}
-                            {freqInfo.years.join('、')}
-                          </p>
-                        );
-                      })()}
-                    </div>
-                    <div className="question-detail-header-actions">
-                      {questionIdsWithImages.has(currentQuestion.id) && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setShowImageModal(true)}
-                        >
-                          <Image size={18} />
-                          顯示圖片
-                        </Button>
-                      )}
-                      {isQuestionGroupQuestion(currentQuestion) && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setShowGroupContentModal(true)}
-                        >
-                          <Image size={18} />
-                          顯示題組題目
-                        </Button>
-                      )}
-                      <button
-                        className="favorite-btn"
-                        onClick={() => handleToggleFavorite(currentQuestion)}
-                      >
-                        {isFavorite(currentUser.id, currentQuestion.id) ? (
-                          <Heart size={24} fill="currentColor" />
-                        ) : (
-                          <HeartOff size={24} />
-                        )}
-                      </button>
-                    </div>
-                  </div>
+                    );
+                  })()}
 
-                  <div className="question-detail-options">
+                  {isQuestionGroupQuestion(currentQuestion) && (
+                    <AttachmentPaper
+                      groupKey={getQuestionGroupKey(currentQuestion)}
+                      rangeLabel="題組附件"
+                      subjectColor={SUBJECT_COLOR[currentQuestion.questionBank] ?? 'var(--subj-basic)'}
+                    />
+                  )}
+
+                  <h2 className="reading-question-text">
+                    <RichText text={currentQuestion.question} />
+                  </h2>
+
+                  {questionIdsWithImages.has(currentQuestion.id) && (
+                    <InlineImage questionId={currentQuestion.id} onEnlarge={() => setShowImageModal(true)} />
+                  )}
+
+                  <div>
                     {currentQuestion.options.map((option) => {
                       const isCorrect = currentQuestion.correctAnswers.includes(option.id);
                       return (
-                        <div
+                        <BubbleOption
                           key={option.id}
-                          className={`question-detail-option ${isCorrect ? 'correct' : ''}`}
-                        >
-                          <span className="option-letter">{optionLabel(option.id)}</span>
-                          <span className="option-text">
-                            <RichText text={option.text} />
-                          </span>
-                          {isCorrect && (
-                            <span className="correct-badge">正確答案</span>
-                          )}
-                        </div>
+                          optionId={option.id}
+                          text={option.text}
+                          state={isCorrect ? 'revealed-correct' : 'idle'}
+                          type={currentQuestion.type}
+                          readOnly
+                        />
                       );
                     })}
                   </div>
 
                   {currentQuestion.explanation && (
-                    <div className="question-detail-explanation">
-                      <h4>解析</h4>
+                    <MarginNote title="解析" tone="ink">
                       <RichText text={currentQuestion.explanation} />
-                    </div>
+                    </MarginNote>
                   )}
-
-                </Card>
-              </motion.div>
-            ) : (
-              <Card className="question-placeholder">
-                <BookOpen size={64} />
-                <p>請從左側選擇題目</p>
-              </Card>
-            )}
+                </PaperSheet>
+              ) : (
+                <PaperSheet className="reading-placeholder">
+                  <p>從題目列表選一題，正解會以螢光劃記與紅筆圈標出。</p>
+                </PaperSheet>
+              )}
+            </div>
           </div>
+        )}
+      </main>
+
+      <BottomSheet
+        open={picker !== 'none'}
+        title={picker === 'year' ? '選擇梯次' : '選擇類別'}
+        onClose={() => setPicker('none')}
+      >
+        <div role="listbox" aria-label={picker === 'year' ? '梯次' : '類別'}>
+          {pickerOptions.map((option) => {
+            const current = picker === 'year' ? selectedYear : selectedCategory;
+            const checked = option.value === current;
+            return (
+              <button
+                key={option.value || '__none'}
+                type="button"
+                role="option"
+                aria-selected={checked}
+                className={`setup-radio-row ${checked ? 'checked' : ''}`}
+                onClick={() => {
+                  if (picker === 'year') setSelectedYear(option.value);
+                  else setSelectedCategory(option.value);
+                  setCurrentQuestion(null);
+                  setPicker('none');
+                }}
+              >
+                <span className="setup-radio-bubble" aria-hidden="true">
+                  <span className="setup-radio-fill" />
+                </span>
+                <span className="setup-radio-main">
+                  <span className="setup-radio-title">
+                    <span className="dk-highlight-sweep">{option.label}</span>
+                  </span>
+                </span>
+              </button>
+            );
+          })}
         </div>
-      )}
+      </BottomSheet>
+
+      <BottomSheet
+        open={showFrequencySyncModal && selectedBank !== 'favorites'}
+        title="出題率同步"
+        onClose={() => {
+          if (!frequencySyncing) {
+            setShowFrequencySyncModal(false);
+            setFrequencySyncResult(null);
+          }
+        }}
+      >
+        {frequencySyncing ? (
+          <p className="reading-sync-status">正在同步出題率資料…</p>
+        ) : frequencySyncResult === 'success' ? (
+          <p className="reading-sync-status success">同步成功，出題率資料已更新。</p>
+        ) : frequencySyncResult && typeof frequencySyncResult === 'object' ? (
+          <p className="reading-sync-status error">同步失敗：{frequencySyncResult.error}</p>
+        ) : (
+          <>
+            <p className="reading-sync-status">上次同步時間：{frequencyDisplayTime}</p>
+            <p className="reading-hint">
+              是否執行同步？將依題目內容相似度（80%）分析目前題庫總年度內，重複題目與出現次數。
+            </p>
+          </>
+        )}
+        <div className="reading-sync-actions">
+          {frequencySyncing ? null : frequencySyncResult ? (
+            <Button
+              variant="primary"
+              size="lg"
+              onClick={() => {
+                setShowFrequencySyncModal(false);
+                setFrequencySyncResult(null);
+              }}
+            >
+              關閉
+            </Button>
+          ) : (
+            <>
+              <Button
+                variant="secondary"
+                size="lg"
+                onClick={() => {
+                  setShowFrequencySyncModal(false);
+                  setFrequencySyncResult(null);
+                }}
+              >
+                取消
+              </Button>
+              <Button variant="primary" size="lg" onClick={() => void handleFrequencySync()}>
+                確認同步
+              </Button>
+            </>
+          )}
+        </div>
+      </BottomSheet>
 
       {currentQuestion && (
-        <>
-          <QuestionImageModal
-            questionId={currentQuestion.id}
-            isOpen={showImageModal}
-            onClose={() => setShowImageModal(false)}
-          />
-          <QuestionGroupContentModal
-            groupKey={getQuestionGroupKey(currentQuestion)}
-            isOpen={showGroupContentModal}
-            onClose={() => setShowGroupContentModal(false)}
-          />
-        </>
+        <QuestionImageModal
+          questionId={currentQuestion.id}
+          isOpen={showImageModal}
+          onClose={() => setShowImageModal(false)}
+        />
       )}
     </div>
   );
 };
-

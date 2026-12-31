@@ -4,8 +4,8 @@ import './RichText.css';
 
 /**
  * 題目／選項／解析文字渲染：
- * - ```lang ... ``` 圍欄 → 等寬程式區塊（保留縮排、可橫向捲動）
- * - 以 | 分隔的連續文字行（表格）→ 等寬區塊，欄位不擠壓變形
+ * - ```lang ... ``` 圍欄 → 深墨程式區塊（行號、可橫向捲動、右緣漸層提示，規格 §8.4）
+ * - 以 | 分隔的連續文字行（表格）→ 等寬區塊，同樣可橫捲＋漸層提示
  * - 其餘一般文字保留換行（pre-wrap）
  * 不解析 HTML，文字一律以純文字輸出，避免題庫內容注入標記。
  */
@@ -15,6 +15,30 @@ interface RichTextProps {
   className?: string;
 }
 
+const CodeBlock: React.FC<{ lang: string; text: string }> = ({ lang, text }) => {
+  const lines = text.split('\n');
+  return (
+    <span className="rich-text-code-wrap">
+      <span className="rich-text-code-head">
+        <span className="rich-text-code-lang">{lang || 'code'}</span>
+        <span className="rich-text-scroll-hint" aria-hidden="true">可左右捲動 →</span>
+      </span>
+      <span className="rich-text-code-scroll">
+        <pre className="rich-text-code" tabIndex={0} aria-label="程式碼，可左右捲動">
+          <code>
+            {lines.map((line, i) => (
+              <span key={i} className="rich-text-code-line">
+                <span className="rich-text-line-no" aria-hidden="true">{i + 1}</span>
+                <span className="rich-text-line-text">{line === '' ? ' ' : line}</span>
+              </span>
+            ))}
+          </code>
+        </pre>
+      </span>
+    </span>
+  );
+};
+
 export const RichText: React.FC<RichTextProps> = ({ text, className = '' }) => {
   const blocks = parseRichText(text ?? '');
   if (blocks.length === 0) return null;
@@ -22,20 +46,15 @@ export const RichText: React.FC<RichTextProps> = ({ text, className = '' }) => {
     <span className={`rich-text ${className}`.trim()}>
       {blocks.map((block, index) => {
         if (block.kind === 'code') {
-          return (
-            <span key={index} className="rich-text-code-wrap">
-              {block.lang && <span className="rich-text-code-lang">{block.lang}</span>}
-              <pre className="rich-text-code">
-                <code>{block.text}</code>
-              </pre>
-            </span>
-          );
+          return <CodeBlock key={index} lang={block.lang} text={block.text} />;
         }
         if (block.kind === 'table') {
           return (
-            <pre key={index} className="rich-text-table">
-              {block.text}
-            </pre>
+            <span key={index} className="rich-text-table-wrap">
+              <pre className="rich-text-table" tabIndex={0} aria-label="表格，可左右捲動">
+                {block.text}
+              </pre>
+            </span>
           );
         }
         return (

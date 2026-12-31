@@ -12,6 +12,7 @@ import { useThemeStore } from '@/store/themeStore';
 import { preloadImageManifest } from '@/utils/questionImages';
 import { useImportedImagesStore } from '@/store/importedImagesStore';
 import { QUESTION_BANKS } from '@/data/bankMeta';
+import { FloatingDock } from '@/components/desk/FloatingDock';
 import '@/styles/globals.css';
 
 function App() {
@@ -53,6 +54,7 @@ function App() {
         <Route path="/records" element={<Records />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <FloatingDock />
     </BrowserRouter>
   );
 }

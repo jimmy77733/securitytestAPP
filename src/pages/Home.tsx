@@ -1,28 +1,18 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import {
-  AlertTriangle,
-  BookOpen,
-  Clock,
-  GraduationCap,
-  Monitor,
-  Moon,
-  ShieldCheck,
-  Sun,
-  User,
-} from 'lucide-react';
+import { AlertTriangle, ArrowRight, User } from 'lucide-react';
 import { useUserStore } from '@/store/userStore';
 import { useBankStore } from '@/store/bankStore';
 import { useQuestionStore } from '@/store/questionStore';
 import { useTestStore } from '@/store/testStore';
-import { useThemeStore } from '@/store/themeStore';
 import { Button } from '@/components/Button';
-import { Card } from '@/components/Card';
-import { ExamCard } from '@/components/ExamCard';
 import { BuildSyncButton } from '@/components/BuildSyncButton';
 import { QuestionBankSelector } from '@/components/QuestionBankSelector';
 import { ImportExportPanel } from '@/components/ImportExportPanel';
+import { PaperSheet, Perforation, SectionHead } from '@/components/desk/PaperSheet';
+import { SUBJECT_COLOR } from '@/components/desk/subjectColor';
+import { CountdownCalendar } from '@/components/desk/CountdownCalendar';
+import { ExamSheet } from '@/components/desk/ExamSheet';
 import { BANK_META, EXAM_SESSIONS, PASS_SCORE, type ExamSession } from '@/data/bankMeta';
 import type { QuestionBank, TestRecord } from '@/types';
 import { formatDate } from '@/utils/questionUtils';
@@ -36,19 +26,21 @@ export const Home: React.FC = () => {
   const testRecords = useTestStore((s) => s.testRecords);
   const [selectedBankId, setSelectedBankId] = useState<string>('intermediate');
   const [noQuestionsMessage, setNoQuestionsMessage] = useState('');
-  const { mode: themeMode, cycleTheme } = useThemeStore();
 
-  const latestByBank = useMemo(() => {
-    const map = new Map<string, TestRecord>();
-    if (!currentUser) return map;
-    for (const record of testRecords) {
-      if (record.userId !== currentUser.id) continue;
-      const prev = map.get(record.questionBank);
-      if (!prev || new Date(record.completedAt) > new Date(prev.completedAt)) {
-        map.set(record.questionBank, record);
-      }
+  const { latestByBank, historyByBank } = useMemo(() => {
+    const latest = new Map<string, TestRecord>();
+    const history = new Map<string, number[]>();
+    if (!currentUser) return { latestByBank: latest, historyByBank: history };
+    const mine = testRecords
+      .filter((r) => r.userId === currentUser.id)
+      .sort((a, b) => new Date(a.completedAt).getTime() - new Date(b.completedAt).getTime());
+    for (const record of mine) {
+      latest.set(record.questionBank, record);
+      const list = history.get(record.questionBank) ?? [];
+      list.push(record.score);
+      history.set(record.questionBank, list);
     }
-    return map;
+    return { latestByBank: latest, historyByBank: history };
   }, [testRecords, currentUser]);
 
   if (!currentUser) {
@@ -77,18 +69,26 @@ export const Home: React.FC = () => {
   const primaryMeta = BANK_META.primary;
   const primaryLatest = latestByBank.get('primary') ?? null;
 
-  const renderExamCard = (session: ExamSession) => {
+  // 今日建議：優先尚未測驗的場次，否則最近分數最低者（主結論＋一個主行動）
+  const suggested: ExamSession =
+    EXAM_SESSIONS.find((s) => !latestByBank.has(s.bank)) ??
+    [...EXAM_SESSIONS].sort(
+      (a, b) => (latestByBank.get(a.bank)?.score ?? 0) - (latestByBank.get(b.bank)?.score ?? 0)
+    )[0];
+
+  const renderExamSheet = (session: ExamSession) => {
     const questions = questionBanks[session.bank] ?? [];
     const subjectCount = session.category
       ? questions.filter((q) => q.category === session.category).length
       : undefined;
     return (
-      <ExamCard
+      <ExamSheet
         key={session.id}
         session={session}
         questionCount={questions.length}
         subjectCount={subjectCount}
         latestRecord={latestByBank.get(session.bank) ?? null}
+        historyScores={historyByBank.get(session.bank) ?? []}
         onStart={() => startBank(session.bank, session.category)}
       />
     );
@@ -96,108 +96,104 @@ export const Home: React.FC = () => {
 
   return (
     <div className="home">
-      <div className="home-header">
-        <div className="user-info">
-          <User size={24} aria-hidden="true" />
-          <span>{currentUser.name}</span>
-        </div>
-        <div className="home-header-actions">
-          <BuildSyncButton />
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={() => cycleTheme()}
-            title={themeMode === 'system' ? '跟隨系統' : themeMode === 'light' ? '明亮' : '黑暗'}
-            aria-label="切換背景風格"
-          >
-            {themeMode === 'system' && <Monitor size={20} />}
-            {themeMode === 'light' && <Sun size={20} />}
-            {themeMode === 'dark' && <Moon size={20} />}
-          </button>
-          <Button variant="ghost" size="sm" onClick={() => navigate('/')}>
-            切換使用者
-          </Button>
-        </div>
-      </div>
-
-      <motion.main
-        className="home-container"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-      >
-        <h1 className="page-title">iPAS 題庫練習</h1>
-        <p className="page-subtitle">
-          2027-04-24 三場考試：資安中級規劃實務、AI 科目 1、AI 科目 3。及格門檻 {PASS_SCORE} 分。
-        </p>
-
-        {noQuestionsMessage && (
-          <div className="home-inline-alert" role="alert">
-            <AlertTriangle size={20} aria-hidden="true" />
-            <span>{noQuestionsMessage}</span>
+      <main className="home-container">
+        <div className="home-topline">
+          <div>
+            <p className="label-tag">IPAS Mock Exam・答題卡工作桌</p>
+            <h1 className="page-title">題庫練習</h1>
           </div>
-        )}
-
-        <section aria-label="目標考試">
-          <div className="exam-card-grid">{EXAM_SESSIONS.map(renderExamCard)}</div>
-        </section>
-
-        <section className="home-primary-entry" aria-label="資安初級">
-          <Card className="primary-entry-card">
-            <div className="primary-entry-icon">
-              <ShieldCheck size={28} aria-hidden="true" />
-            </div>
-            <div className="primary-entry-text">
-              <h2>{primaryMeta.name}</h2>
-              <p>
-                {primaryMeta.description}・題庫共 {(questionBanks.primary ?? []).length} 題・模考{' '}
-                {primaryMeta.examQuestions} 題／{primaryMeta.examMinutes} 分鐘
-              </p>
-              <p className="primary-entry-latest">
-                {primaryLatest
-                  ? `最近一次 ${primaryLatest.score} 分（${primaryLatest.passed ? '及格' : '不及格'}）・${formatDate(primaryLatest.completedAt)}`
-                  : '尚未測驗'}
-              </p>
-            </div>
-            <Button variant="primary" size="lg" onClick={() => startBank('primary')}>
-              <GraduationCap size={20} aria-hidden="true" />
-              開始練習
+          <div className="home-user-actions">
+            <span className="home-user-chip">
+              <User size={16} aria-hidden="true" />
+              {currentUser.name}
+            </span>
+            <BuildSyncButton />
+            <Button variant="ghost" size="sm" onClick={() => navigate('/')}>
+              切換使用者
             </Button>
-          </Card>
-        </section>
-
-        <div className="quick-actions">
-          <Card className="action-card" onClick={() => navigate('/reading')}>
-            <BookOpen size={32} aria-hidden="true" />
-            <h3>閱讀模式</h3>
-            <p>瀏覽四個題庫的題目、解析與收藏</p>
-          </Card>
-          <Card className="action-card" onClick={() => navigate('/records')}>
-            <Clock size={32} aria-hidden="true" />
-            <h3>測試紀錄</h3>
-            <p>查看歷史成績與錯題（{PASS_SCORE} 分及格）</p>
-          </Card>
+          </div>
         </div>
 
-        <section className="mode-selection" aria-label="題庫管理">
-          <Card className="mode-card">
-            <h2 className="mode-title">題庫管理</h2>
-            <p className="mode-hint">
-              選擇題庫開始測驗，或在下方匯入／匯出題目。自訂題庫也可在此新增。
+        <PaperSheet className="home-cover" ariaLabel="考試倒數與今日建議">
+          <CountdownCalendar examDate={EXAM_SESSIONS[0].dateTime} caption="天後・2027-04-24 三場連考" />
+          <Perforation label="今日建議" />
+          <div className="home-suggestion">
+            <p>
+              今日建議：<strong>{suggested.title}整卷模考</strong>
+              <span className="home-suggestion-meta">
+                {latestByBank.has(suggested.bank)
+                  ? `最近一次 ${latestByBank.get(suggested.bank)?.score} 分，及格門檻 ${PASS_SCORE} 分`
+                  : `尚未測驗，先做一卷摸底（及格門檻 ${PASS_SCORE} 分）`}
+              </span>
             </p>
-            <QuestionBankSelector
-              value={selectedBankId}
-              onChange={(id) => {
-                setSelectedBankId(id);
-                setNoQuestionsMessage('');
-              }}
-              onStartTest={handleStartSelected}
-            />
-          </Card>
+            <Button variant="primary" size="lg" onClick={() => startBank(suggested.bank, suggested.category)}>
+              開始
+              <ArrowRight size={19} aria-hidden="true" />
+            </Button>
+          </div>
+          {noQuestionsMessage && (
+            <p className="home-inline-alert" role="alert">
+              <AlertTriangle size={18} aria-hidden="true" />
+              {noQuestionsMessage}
+            </p>
+          )}
+        </PaperSheet>
+
+        <section aria-label="目標考試" className="home-exams">
+          {EXAM_SESSIONS.map(renderExamSheet)}
         </section>
+
+        <PaperSheet className="home-attachments" ariaLabel="附件清單">
+          <SectionHead title="附件清單" />
+          <button type="button" className="home-attach-row" onClick={() => navigate('/reading')}>
+            <span className="home-attach-main">
+              <span className="home-attach-name">閱讀模式</span>
+              <span className="home-attach-desc">瀏覽四個題庫的題目、解析與收藏，正解以螢光劃記標示</span>
+            </span>
+            <ArrowRight size={19} aria-hidden="true" />
+          </button>
+          <button type="button" className="home-attach-row" onClick={() => navigate('/records')}>
+            <span className="home-attach-main">
+              <span className="home-attach-name">測試紀錄</span>
+              <span className="home-attach-desc">歷史成績單與錯題檢討（{PASS_SCORE} 分及格）</span>
+            </span>
+            <ArrowRight size={19} aria-hidden="true" />
+          </button>
+          <button type="button" className="home-attach-row" onClick={() => startBank('primary')}>
+            <span className="home-attach-main">
+              <span className="home-attach-name">
+                <span className="home-attach-tab" style={{ background: SUBJECT_COLOR.primary }}>
+                  {primaryMeta.shortName}
+                </span>
+                {primaryMeta.name}
+              </span>
+              <span className="home-attach-desc mono">
+                {primaryMeta.description}・題庫共 {(questionBanks.primary ?? []).length} 題・模考{' '}
+                {primaryMeta.examQuestions} 題／{primaryMeta.examMinutes} 分鐘・
+                {primaryLatest
+                  ? `最近一次 ${primaryLatest.score} 分（${primaryLatest.passed ? '及格' : '未及格'}）・${formatDate(primaryLatest.completedAt)}`
+                  : '尚未測驗'}
+              </span>
+            </span>
+            <ArrowRight size={19} aria-hidden="true" />
+          </button>
+        </PaperSheet>
+
+        <PaperSheet className="home-manage" ariaLabel="題庫管理">
+          <SectionHead title="題庫管理" />
+          <p className="home-manage-hint">選擇題庫開始測驗，或在下方匯入／匯出題目。自訂題庫也可在此新增。</p>
+          <QuestionBankSelector
+            value={selectedBankId}
+            onChange={(id) => {
+              setSelectedBankId(id);
+              setNoQuestionsMessage('');
+            }}
+            onStartTest={handleStartSelected}
+          />
+        </PaperSheet>
 
         <ImportExportPanel selectedBank={bankValue} />
-      </motion.main>
+      </main>
     </div>
   );
 };
