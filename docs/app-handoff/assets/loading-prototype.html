@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>塗卡練習室 — 載入動畫原型</title>
+<style>
+  :root{
+    --kraft:#C8A165; --kraft-dark:#A97F45; --paper:#FBF6EA; --ink:#2B2012;
+    --graphite:#33302B; --pencil:#F5B921; --pencil-dark:#D99A0B;
+    --red:#D92B1F; --teal:#0E7C6B; --tape:rgba(246,224,150,.85);
+    --cycle:1.6s; /* one full loop */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--kraft);color:var(--ink);
+       min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px}
+  h1{font-size:22px;letter-spacing:.08em;margin-bottom:4px}
+  .sub{font-size:13px;opacity:.75;margin-bottom:22px}
+
+  /* ---------- component: KraftDesk (stage) ---------- */
+  .desk{position:relative;width:min(420px,92vw);aspect-ratio:4/5;border-radius:22px;overflow:hidden;
+        background:radial-gradient(120% 90% at 50% 0%,#D8B47E 0%,var(--kraft) 55%,var(--kraft-dark) 100%);
+        box-shadow:0 18px 40px rgba(60,40,10,.35), inset 0 0 0 1px rgba(90,60,20,.25);
+        display:flex;align-items:center;justify-content:center;container-type:inline-size}
+  .desk::after{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
+        background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(90,60,20,.35) 3px 4px)}
+
+  /* ---------- component: PaperCard ---------- */
+  .paper{position:relative;width:76%;aspect-ratio:1/1.08;background:var(--paper);border-radius:8px;
+         box-shadow:0 10px 24px rgba(60,40,10,.35);padding:16% 10% 10% 20%;
+         background-image:repeating-linear-gradient(0deg,transparent 0 34px,rgba(120,150,190,.28) 34px 35px);
+         background-position:0 12px}
+  .paper::before{content:"";position:absolute;top:0;bottom:0;left:15%;width:2px;background:rgba(217,43,31,.30)}
+  .washi{position:absolute;top:-14px;left:50%;width:46%;height:30px;transform:translateX(-50%) rotate(-2deg);
+         background:var(--tape);border-left:2px dashed rgba(160,120,40,.35);border-right:2px dashed rgba(160,120,40,.35);
+         box-shadow:0 2px 4px rgba(60,40,10,.18)}
+  .tab{position:absolute;right:-16px;top:22%;width:22px;height:74px;background:var(--teal);border-radius:0 8px 8px 0;
+       box-shadow:2px 3px 6px rgba(60,40,10,.3)}
+  .holes{position:absolute;left:4.5%;top:8%;bottom:8%;display:flex;flex-direction:column;justify-content:space-between}
+  .hole{width:16px;height:16px;border-radius:50%;background:var(--kraft);
+        box-shadow:inset 0 2px 4px rgba(60,40,10,.55), 0 1px 0 rgba(255,255,255,.5)}
+
+  /* ---------- component: Bubble ---------- */
+  .bubbles{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;margin-top:6%}
+  .bubble{position:relative;aspect-ratio:1;border:4px solid var(--graphite);border-radius:50%;background:transparent}
+  .bubble .fill{position:absolute;inset:5px;border-radius:50%;background:var(--graphite);
+                transform:scale(0);animation:fillIn var(--cycle) cubic-bezier(.34,1.4,.5,1) infinite}
+  .bubble:nth-child(1) .fill{animation-delay:calc(var(--cycle)*.06)}
+  .bubble:nth-child(2) .fill{animation-delay:calc(var(--cycle)*.24)}
+  .bubble:nth-child(3) .fill{animation-delay:calc(var(--cycle)*.42)}
+  .bubble:nth-child(4) .fill{animation-delay:calc(var(--cycle)*.60)}
+  @keyframes fillIn{
+    0%{transform:scale(0)} 10%{transform:scale(1.06)} 14%{transform:scale(1)}
+    88%{transform:scale(1);opacity:1} 96%,100%{transform:scale(1);opacity:0}
+  }
+
+  /* ---------- component: Pencil (inline SVG, moves bubble to bubble) ---------- */
+  .pencil{position:absolute;width:35.7cqw;left:0;top:0;z-index:3;pointer-events:none;
+          filter:drop-shadow(3px 5px 4px rgba(60,40,10,.35));
+          /* graphite tip inside the SVG: polygon point (75,140) rotated 45deg about (75,75)
+             -> (29.0,121.0) of the 150x150 viewBox = (19.33%, 80.67%).
+             transform-origin is pinned to the tip; JS (below) measures each bubble's
+             centre and translates the pencil so the tip lands exactly on it. */
+          transform-origin:19.33% 80.67%}
+
+  /* ---------- component: Shavings ---------- */
+  .shaving{position:absolute;width:14px;height:9px;z-index:2;pointer-events:none;opacity:0;
+           background:radial-gradient(closest-side,#F7D774 40%,#E3AC33 100%);
+           clip-path:polygon(0 100%,18% 20%,42% 70%,62% 0,82% 60%,100% 25%,92% 100%);
+           animation:shavePop var(--cycle) ease-out infinite}
+  @keyframes shavePop{
+    0%,8%{opacity:0;transform:translateY(0) rotate(0)}
+    14%{opacity:1;transform:translateY(6px) rotate(24deg)}
+    88%{opacity:1} 96%,100%{opacity:0}
+  }
+
+  /* ---------- component: RedCheck (grading pop at loop end) ---------- */
+  .redcheck{position:absolute;right:6%;bottom:4%;width:64px;z-index:4;pointer-events:none}
+  .redcheck path{stroke:var(--red);stroke-width:9;fill:none;stroke-linecap:round;stroke-linejoin:round;
+                 stroke-dasharray:120;stroke-dashoffset:120;
+                 animation:checkDraw var(--cycle) cubic-bezier(.6,0,.3,1) infinite}
+  @keyframes checkDraw{
+    0%,80%{stroke-dashoffset:120;opacity:1}
+    92%{stroke-dashoffset:0;opacity:1}
+    97%,100%{stroke-dashoffset:0;opacity:0}
+  }
+
+  .caption{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:15px;font-weight:600;
+           letter-spacing:.22em;color:#FFF7E6;text-shadow:0 1px 3px rgba(60,40,10,.5);z-index:5}
+  .caption .dots::after{content:"";animation:dots 1.2s steps(4) infinite}
+  @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+  /* ---------- component: ProgressBar (reduced-motion fallback) ---------- */
+  .progress{display:none;position:absolute;left:12%;right:12%;bottom:58px;height:8px;border-radius:99px;
+            background:rgba(255,247,230,.4);overflow:hidden;z-index:5}
+  .progress i{display:block;height:100%;width:40%;border-radius:99px;background:var(--pencil);
+              animation:slide 1.4s ease-in-out infinite}
+  @keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+
+  /* ---------- reduced motion: static paper + progress bar ---------- */
+  @media (prefers-reduced-motion: reduce){
+    .pencil,.shaving,.redcheck,.caption .dots::after{animation:none}
+    .pencil,.shaving,.redcheck{display:none}
+    .bubble .fill{animation:none;transform:scale(1);opacity:1}
+    .progress{display:block}
+  }
+  body.reduced .pencil,body.reduced .shaving,body.reduced .redcheck{display:none}
+  body.reduced .bubble .fill{animation:none;transform:scale(1);opacity:1}
+  body.reduced .caption .dots::after{animation:none;content:""}
+  body.reduced .progress{display:block}
+
+  .controls{margin-top:18px;display:flex;gap:10px}
+  button{font:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:99px;cursor:pointer;
+         border:2px solid var(--ink);background:var(--pencil);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+  button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+  .spec{margin-top:22px;width:min(640px,94vw);background:var(--paper);border-radius:14px;padding:18px 22px;
+        box-shadow:0 8px 20px rgba(60,40,10,.25);font-size:14px;line-height:1.75}
+  .spec h2{font-size:16px;margin-bottom:6px}
+  .spec code{background:#F1E4C8;border-radius:5px;padding:1px 6px;font-size:13px}
+</style>
+</head>
+<body>
+<h1>塗卡練習室</h1>
+<p class="sub">載入動畫原型 — 2B 鉛筆逐格塗卡（1.6s 循環）</p>
+
+<!-- LoadingScene: composed of KraftDesk > PaperCard(BinderHoles, WashiTape, IndexTab,
+     Bubble x4, Shavings, RedCheck) + Pencil + Caption + ProgressBar -->
+<div class="desk" id="scene" role="img" aria-label="載入中：鉛筆正在答題卡上逐格塗卡">
+  <div class="paper" id="paper">
+    <div class="washi"></div>
+    <div class="tab"></div>
+    <div class="holes" id="holes"></div>
+    <div class="bubbles" id="bubbles"></div>
+    <svg class="redcheck" viewBox="0 0 80 60"><path d="M8 34 L30 54 L72 8"/></svg>
+  </div>
+  <svg class="pencil" id="pencil" viewBox="0 0 150 150" aria-hidden="true">
+    <!-- tip at bottom-left (0,150); body runs to top-right -->
+    <g transform="rotate(45 75 75)">
+      <rect x="63" y="18" width="24" height="86" fill="#F5B921"/>
+      <rect x="63" y="18" width="8"  height="86" fill="#FFCE4A"/>
+      <rect x="79" y="18" width="8"  height="86" fill="#D99A0B"/>
+      <polygon points="63,104 87,104 75,140" fill="#F2D5A0"/>
+      <polygon points="69,122 81,122 75,140" fill="#33302B"/>
+      <rect x="63" y="8"  width="24" height="10" fill="#B9BDC4"/>
+      <rect x="63" y="0"  width="24" height="9"  rx="3" fill="#F49BAB"/>
+    </g>
+  </svg>
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <p class="caption">塗卡中<span class="dots"></span></p>
+</div>
+
+<div class="controls">
+  <button id="toggleReduced" type="button">預覽 Reduced Motion 降級</button>
+</div>
+
+<section class="spec">
+  <h2>規格摘要</h2>
+  <ul>
+    <li><b>時長</b>：單循環 <code>1.6s</code>（4 格 × 約 0.29s 塗卡 + 紅筆勾選收尾 + 淡出重置），無限循環至載入完成。</li>
+    <li><b>緩動</b>：鉛筆移動 <code>cubic-bezier(.45,.05,.35,1)</code>（抬筆跳格、落筆微頓）；泡泡填滿 <code>cubic-bezier(.34,1.4,.5,1)</code> 輕微 overshoot 像用力塗；紅筆勾 <code>stroke-dashoffset</code> 描繪。</li>
+    <li><b>降級</b>：<code>prefers-reduced-motion</code> 時隱藏鉛筆／筆屑／紅筆，紙面泡泡靜態全填滿，改顯示黃色進度條（1.4s 滑動）＋「塗卡中」文字。</li>
+    <li><b>SwiftUI 建議</b>：<code>TimelineView(.animation)</code> 驅動 phase（0–1），泡泡以 <code>scaleEffect</code>＋<code>.spring(response:.28,dampingFraction:.7)</code> 依序填滿；鉛筆用 <code>offset</code> 沿 4 個泡泡中心 keyframe 插值（<code>KeyframeAnimator</code> iOS 17+）；紅筆勾用 <code>Path.trim(from:to:)</code>；讀 <code>@Environment(\.accessibilityReduceMotion)</code> 切換靜態紙面＋<code>ProgressView</code>。啟動畫面（Launch Screen）只能靜態圖，建議放 Icon A 紙面版，本動畫用於 App 內載入／題庫下載等待。</li>
+  </ul>
+</section>
+
+<script>
+  // ---- component factories (no external resources) ----
+  const BinderHoles = (n=6) => Array.from({length:n},()=>'<span class="hole"></span>').join('');
+  const Bubble = () => '<div class="bubble"><span class="fill"></span></div>';
+  const Shaving = (left,top,delay) =>
+    `<span class="shaving" style="left:${left};top:${top};animation-delay:${delay}"></span>`;
+
+  document.getElementById('holes').innerHTML = BinderHoles();
+  document.getElementById('bubbles').innerHTML = Array.from({length:4},Bubble).join('');
+  document.getElementById('paper').insertAdjacentHTML('beforeend',
+    Shaving('30%','46%','0s') + Shaving('72%','46%','.29s') +
+    Shaving('30%','84%','.58s') + Shaving('72%','84%','.86s'));
+
+  document.getElementById('toggleReduced').addEventListener('click',e=>{
+    const on = document.body.classList.toggle('reduced');
+    e.target.textContent = on ? '回到完整動畫' : '預覽 Reduced Motion 降級';
+  });
+
+  // ---- Pencil path: tip pinned to measured bubble centres (Jimmy 2026-12-31 fix) ----
+  // Tip fraction inside the pencil box (see CSS comment): (19.33%, 80.67%).
+  const TIP = {x: 29.04/150, y: 120.96/150};
+  const CYCLE = 1600;
+  let pencilAnim = null;
+  function buildPencilPath() {
+    const desk = document.getElementById('scene').getBoundingClientRect();
+    const pencil = document.getElementById('pencil');
+    const pw = desk.width * 0.357, ph = pw; // CSS width:35.7cqw, square viewBox (SVG has no offsetWidth)
+    const centres = [...document.querySelectorAll('.bubble')].map(b => {
+      const r = b.getBoundingClientRect();
+      return {x: r.left - desk.left + r.width/2, y: r.top - desk.top + r.height/2};
+    });
+    // translate() moves the box's top-left; subtract tip offset so tip == centre.
+    // rotate() pivots on transform-origin (the tip), so rotation never moves the tip.
+    const at = (c, dx=0, dy=0, rot=0) =>
+      `translate(${c.x+dx-TIP.x*pw}px, ${c.y+dy-TIP.y*ph}px) rotate(${rot}deg)`;
+    const [b1,b2,b3,b4] = centres;
+    const hop = (a,b) => ({x:(a.x+b.x)/2, y:Math.min(a.y,b.y)-34}); // lift between bubbles
+    const frames = [
+      {offset:0.00, transform:at(b1)},
+      {offset:0.10, transform:at(b1,-6,7,-4)},          // scribble bubble 1
+      {offset:0.17, transform:at(hop(b1,b2),0,0,3)},    // lift + hop
+      {offset:0.28, transform:at(b2)},
+      {offset:0.34, transform:at(b2,-6,7,-4)},
+      {offset:0.41, transform:at(hop(b2,b3),0,0,3)},
+      {offset:0.52, transform:at(b3)},
+      {offset:0.58, transform:at(b3,-6,7,-4)},
+      {offset:0.65, transform:at(hop(b3,b4),0,0,3)},
+      {offset:0.76, transform:at(b4)},
+      {offset:0.82, transform:at(b4,-6,7,-4)},
+      {offset:0.90, transform:at(b4,26,-46,6)},         // lift away for red check
+      {offset:1.00, transform:at(b1)},
+    ];
+    if (pencilAnim) pencilAnim.cancel();
+    // easing per keyframe segment (effect-level easing would warp the whole timeline
+    // and the tip would miss the bubble centres at their scheduled times)
+    frames.forEach(fr => fr.easing = 'cubic-bezier(.45,.05,.35,1)');
+    pencilAnim = pencil.animate(frames, {duration:CYCLE, iterations:Infinity});
+    const fz = new URLSearchParams(location.search).get('freeze');
+    if (fz !== null) { pencilAnim.currentTime = parseFloat(fz) * CYCLE; pencilAnim.pause(); }
+    return pencilAnim;
+  }
+  buildPencilPath();
+  let resizeTimer;
+  addEventListener('resize', () => { clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(buildPencilPath, 120); });
+
+  // ?freeze=0.55 → pause every animation at that loop phase (for screenshot evidence)
+  const freeze = new URLSearchParams(location.search).get('freeze');
+  if (freeze !== null) {
+    const t = parseFloat(freeze) * 1.6;
+    document.querySelectorAll('*').forEach(el=>{
+      el.style.animationDelay = `-${t}s`;
+      el.style.animationPlayState = 'paused';
+    });
+    if (pencilAnim) { pencilAnim.currentTime = t * 1000; pencilAnim.pause(); }
+  }
+  if (new URLSearchParams(location.search).has('reduced')) document.body.classList.add('reduced');
+</script>
+</body>
+</html>
