@@ -148,7 +148,7 @@ export const Home: React.FC = () => {
           <button type="button" className="home-attach-row" onClick={() => navigate('/reading')}>
             <span className="home-attach-main">
               <span className="home-attach-name">閱讀模式</span>
-              <span className="home-attach-desc">瀏覽六個題庫的題目、解析與收藏，正解以螢光劃記標示</span>
+              <span className="home-attach-desc">瀏覽十五個題庫的題目、解析與收藏，正解以螢光劃記標示</span>
             </span>
             <ArrowRight size={19} aria-hidden="true" />
           </button>

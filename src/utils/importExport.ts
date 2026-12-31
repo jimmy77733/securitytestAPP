@@ -96,7 +96,7 @@ function validateOne(
   if (invalid.length > 0) {
     return { ok: false, error: `題目 ${index + 1}: 答案 ${invalid.join(', ')} 不在選項中` };
   }
-  // questionBank 驗證：有填就必須是六個內建題庫之一（或與自訂目標題庫相同），
+  // questionBank 驗證：有填就必須是十五個內建題庫之一（或與自訂目標題庫相同），
   // 且不可與匯入目標題庫不同，避免把 AI 科目 1 的題目誤匯進科目 3。
   const declaredBank = question.questionBank as string | undefined;
   if (declaredBank) {

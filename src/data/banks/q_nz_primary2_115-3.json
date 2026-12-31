@@ -1,0 +1,1506 @@
+{
+  "description": "115 年第3次淨零碳規劃管理師初級能力鑑定公告試題：淨零碳盤查規範與程序概要",
+  "questionGroups": [],
+  "questions": [
+    {
+      "id": "q_nz_primary2_115-3_1",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "關於組織溫室氣體（GHG）盤查的資訊品質原則，下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "透明度是指揭露充分且適當的 GHG 相關資訊，使預期使用者做出合理可信之決策"
+        },
+        {
+          "id": "opt_b",
+          "text": "完整性是指選擇適合預期使用者需求之 GHG 源、GHG 匯、GHG 儲存庫、數據及方法"
+        },
+        {
+          "id": "opt_c",
+          "text": "準確性是指使 GHG 相關資訊能有意義的比較"
+        },
+        {
+          "id": "opt_d",
+          "text": "相關性是指納入所有相關的 GHG 排放量與移除量"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "透明度是揭露充分且適當的溫室氣體資訊，讓預期使用者能做出合理可信決策；完整性、相關性與準確性定義不可互換。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_2",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "關於溫室氣體盤查中一級數據、二級數據及特定場所數據，下列敘述何者不正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "一級數據可能包含溫室氣體排放係數或溫室氣體活動數據"
+        },
+        {
+          "id": "opt_b",
+          "text": "一級數據均屬於特定場所數據"
+        },
+        {
+          "id": "opt_c",
+          "text": "二級數據是指不符合一級數據要求的數據"
+        },
+        {
+          "id": "opt_d",
+          "text": "特定場所數據是指直接從特定場所取得的一級數據"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "一級數據不必然都是特定場所數據；特定場所數據是直接從特定場所取得的一級數據，B 不正確。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_3",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "關於組織溫室氣體盤查基準年設定及重新計算，下列敘述何者不正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "計算方法或數據精確度改變並顯著影響排放量時，可重新計算基準年"
+        },
+        {
+          "id": "opt_b",
+          "text": "固定基準年有助於在相似條件下進行長期排放量比較"
+        },
+        {
+          "id": "opt_c",
+          "text": "組織發生重大結構性變化並對基準年排放量造成顯著影響時，可重新計算基準年排放量"
+        },
+        {
+          "id": "opt_d",
+          "text": "組織應選擇對自身最有利的數據作為基準年"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "基準年應具代表性並可比較，不能挑選對自身最有利的數據；重大結構、方法或精確度改變時可評估重算。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_4",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "關於組織溫室氣體盤查基準年排放量的重新計算，下列何種情境最需要進一步評估是否重新計算？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "取得更新的排放係數，且適用年度與計算方法均已確認"
+        },
+        {
+          "id": "opt_b",
+          "text": "調整排放數據的呈現方式，並重新整理歷年盤查結果"
+        },
+        {
+          "id": "opt_c",
+          "text": "進行組織合併，且合併前後的排放量歸屬受到影響"
+        },
+        {
+          "id": "opt_d",
+          "text": "修正盤查資料的分類方式，並重新檢視各類排放源的數據"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "組織合併會改變排放歸屬與邊界，最需要評估是否重新計算基準年，以維持可比性。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_5",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "依據 ISO 14064-1：2018，類別 2～6 的間接排放源涵蓋範圍廣泛，組織應如何決定納入溫室氣體盤查清冊的間接排放源？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "建立重大性鑑別準則，依據準則鑑別並納入重大間接排放源"
+        },
+        {
+          "id": "opt_b",
+          "text": "參考同產業其他組織的盤查範圍，依產業慣例決定應納入的間接排放源"
+        },
+        {
+          "id": "opt_c",
+          "text": "由組織內部管理階層審查後，依管理小組判斷決定應納入的間接排放源"
+        },
+        {
+          "id": "opt_d",
+          "text": "依生命週期評估結果及環境衝擊程度，判斷應納入的間接排放源"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "ISO 14064-1 類別二至六間接排放應建立重大性鑑別準則，納入重大間接排放源並說明排除理由。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_6",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某企業進行溫室氣體內部查證時，查證員僅依查檢表逐項確認，未根據現場情況調整抽樣方式，也未進一步釐清排放邊界的疑點。關於對此查證作法的評價，下列何者最適當？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "正確，因查檢表已涵蓋所有查證項目，不應擴張"
+        },
+        {
+          "id": "opt_b",
+          "text": "不足，因查證員應依現場情況調整取樣"
+        },
+        {
+          "id": "opt_c",
+          "text": "正確，因合理保證只需完成表單勾稽"
+        },
+        {
+          "id": "opt_d",
+          "text": "不足，但只會影響活動數據，不會影響邊界查證"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "查證不能只照查檢表勾稽，查證員應依現場風險與疑點調整抽樣並釐清邊界。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_7",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "依據 ISO 14064-1：2018，B 公司向鄰近的 C 公司購買由天然氣鍋爐產生的蒸氣供製程使用，請問此蒸氣所產生的排放應屬於下列何種類別？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "類別 1 直接溫室氣體排放"
+        },
+        {
+          "id": "opt_b",
+          "text": "類別 2 來自輸入能源之間接溫室氣體排放量"
+        },
+        {
+          "id": "opt_c",
+          "text": "類別 4 來自組織使用的產品之間接溫室氣體排放量"
+        },
+        {
+          "id": "opt_d",
+          "text": "類別 6 來自其他來源之間接溫室氣體排放量"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "外購蒸氣屬輸入能源，排放列類別二能源間接排放。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_8",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某公司依據 GHG Protocol 在計算 Scope 3 類別 1「購買之商品及服務」時，因供應商數量多且初級數據不易取得，需搭配不同資料來源進行估算。下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "若取得供應商提供的實際排放數據，可採用供應商特定法，依相關數據估算購買商品的排放量"
+        },
+        {
+          "id": "opt_b",
+          "text": "若取得購買商品的重量，應採用花費基礎法，並乘以相對應的產業平均排放係數"
+        },
+        {
+          "id": "opt_c",
+          "text": "若取得商品採購金額，可採用平均資料法，並以產品重量乘以排放係數計算排放量"
+        },
+        {
+          "id": "opt_d",
+          "text": "若採用次級數據進行估算，則無須說明資料來源及數據品質，以避免增加盤查作業負擔"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "取得供應商實際排放數據時可用供應商特定法；重量資料對應平均資料法，採購金額對應花費基礎法，且須說明來源與品質。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_9",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "若企業在不同年度反覆切換碳盤查的邊界設定方法，最容易導致下列何種後果？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "提升碳排數據整體的完整性"
+        },
+        {
+          "id": "opt_b",
+          "text": "減少第三方查證時的溝通量"
+        },
+        {
+          "id": "opt_c",
+          "text": "降低年度間排放量的可比性"
+        },
+        {
+          "id": "opt_d",
+          "text": "降低企業未來的碳盤查成本"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "反覆切換邊界設定方法會使年度排放量基礎不一致，降低可比性。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_10",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "企業執行溫室氣體盤查時，其組織邊界應以環境部核發之管制編號所對應之地理範圍為基準。在此範圍內，應依何種原則鑑別可控制之排放設施？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "管制編號所涵蓋的地理邊界為準。在此範圍內，需依據營運控制權法鑑別所有可控制運作的排放設施"
+        },
+        {
+          "id": "opt_b",
+          "text": "管制編號所涵蓋的地理邊界為準。在此範圍內，需依據財務控制權法鑑別所有可控制運作的排放設施"
+        },
+        {
+          "id": "opt_c",
+          "text": "組織地址所涵蓋的地理邊界為準。在此範圍內，需依據財務控制權法鑑別所有可控制運作的排放設施"
+        },
+        {
+          "id": "opt_d",
+          "text": "組織地址所涵蓋的地理邊界為準。在此範圍內，需依據營運控制權法鑑別所有可控制運作的排放設施"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "環境部盤查以管制編號對應地理範圍為基準，並在範圍內依營運控制權鑑別可控制排放設施。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_11",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某集團母公司採用「營運控制法」彙整其 115 年度溫室氣體排放量，116 年度決定將集團內其他子公司納入盤查範圍。請問新增納入盤查之子公司，其組織邊界應採用下列何種彙整方式？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "股權比例法"
+        },
+        {
+          "id": "opt_b",
+          "text": "財務控制法"
+        },
+        {
+          "id": "opt_c",
+          "text": "營運控制法"
+        },
+        {
+          "id": "opt_d",
+          "text": "依子公司個別情況選擇適用之彙整方式"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "集團彙整方法須一致，新增子公司應沿用母公司採用的營運控制法。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_12",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某公司 H 採「營運控制法」設定組織邊界，其子公司 A 由 H 公司完全控制；另與 X 公司合資成立企業 B，H 公司持有 B 公司 40％股權，但不具營運控制權。關於 H 公司溫室氣體盤查，下列敘述何者不正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "子公司 A 的公務車燃料使用所產生之排放，應納入 H 公司類別 1 排放量"
+        },
+        {
+          "id": "opt_b",
+          "text": "合資企業 B 若不在 H 公司營運控制範圍內，其排放不應直接納入 H 公司類別 1 或類別 2"
+        },
+        {
+          "id": "opt_c",
+          "text": "若 H 公司改採「股權比例法」設定組織邊界，則可依 40％股權比例認列合資企業 B 的排放"
+        },
+        {
+          "id": "opt_d",
+          "text": "在營運控制法下，H 公司應依持股比例將合資企業 B 的外購電力排放納入自身類別 2"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "營運控制法下，不具營運控制權的合資企業排放不依持股比例納入類別一或二，D 不正確。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_13",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "內部查證時發現：公司未釐清租賃倉庫是否納入盤查，且該倉庫排放量占比不高。受查單位主張「未達 5%，所以不影響」。依文件對實質性的說明，查證員最適合的判斷為何？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "不需列為查證議題，因排放量未超過 5%的門檻"
+        },
+        {
+          "id": "opt_b",
+          "text": "仍可能屬定性實質性議題，因組織及營運邊界尚未釐清"
+        },
+        {
+          "id": "opt_c",
+          "text": "不涉及基準年或邊界問題，因排放量未超過 3%的門檻"
+        },
+        {
+          "id": "opt_d",
+          "text": "僅需將倉庫列入類別 6，並依排放源分類方式處理"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "租賃倉庫是否納入涉及組織與營運邊界，即使排放占比不高，仍可能是定性實質性議題。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_14",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "依據 ISO 14064-1：2018 對溫室氣體排放類別之定義，某事業使用緊急發電機所消耗柴油，其生命週期各階段碳排放如下：原油開採（C1）→煉製成柴油（C2）→柴油運送至加油站（C3）→柴油燃燒（C4）。下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "類別一+類別四為 C1+C2+C3+C4"
+        },
+        {
+          "id": "opt_b",
+          "text": "類別四為 C1+C2+C3"
+        },
+        {
+          "id": "opt_c",
+          "text": "類別四為 C1+C2"
+        },
+        {
+          "id": "opt_d",
+          "text": "類別一+類別四為 C3+C4"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "柴油燃燒 C4 屬類別一；原油開採與煉製 C1、C2 屬類別四組織使用產品之間接排放，運送至加油站 C3 屬運輸類別。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_15",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某企業欲計算其 Scope 2（外購電力）排放。若該企業已購買再生能源憑證（Renewable Energy Certificate, RECs），根據國際規範（GHG Protocol），應如何在報告中呈現其績效？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "揭露扣除憑證後的排放數據，無須呈現原始數據"
+        },
+        {
+          "id": "opt_b",
+          "text": "同時揭露位置基礎與市場基礎兩種排放數據"
+        },
+        {
+          "id": "opt_c",
+          "text": "將外購電力排放數據調整為零，並註明憑證資訊"
+        },
+        {
+          "id": "opt_d",
+          "text": "將憑證減量數值列入 Scope 1 的移動源減量項中"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "GHG Protocol 範疇二應同時揭露位置基礎與市場基礎排放，不能只呈現扣除憑證後數據。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_16",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某事業完成排放源鑑別後，發現部分排放源已有環境部公告排放係數，部分特殊製程則無公告係數，但可取得原料碳含量檢測報告。關於排放量計算方法的選擇，下列何者最適當？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "所有排放源均應採排放係數法，以維持一致性"
+        },
+        {
+          "id": "opt_b",
+          "text": "有公告係數者採排放係數法，無公告係數者可評估質量平衡法"
+        },
+        {
+          "id": "opt_c",
+          "text": "無公告排放係數者不納入清冊，以避免排放量估算產生誤差"
+        },
+        {
+          "id": "opt_d",
+          "text": "特殊製程均採直接監測法，以確保排放量計算結果的準確性"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "有公告係數者採排放係數法；特殊製程無公告係數但有原料碳含量時，可評估質量平衡法。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_17",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某工廠一年內使用電力 500,000 kWh、柴油 20,000 L 及天然氣 100,000 m³，其排放係數分別為 0.527 kgCO₂／kWh、2.68 kgCO₂／L 及 1.85 kgCO₂／m³。請問該工廠一年內的二氧化碳排放量合計約為多少 kgCO₂？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "371,350"
+        },
+        {
+          "id": "opt_b",
+          "text": "502,100"
+        },
+        {
+          "id": "opt_c",
+          "text": "413,000"
+        },
+        {
+          "id": "opt_d",
+          "text": "421,500"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "電力 500,000×0.527＝263,500kg，柴油 20,000×2.68＝53,600kg，天然氣 100,000×1.85＝185,000kg，合計 502,100kgCO₂。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_18",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某企業使用外購電力 10,000 kWh，每 kWh 的排放係數為 0.5kgCO₂e；另使用柴油 1,000 L 作為自有發電機的燃料，每 L 柴油的排放係數為 2.5 kgCO₂e。請問該企業的類別一與類別二排放量分別為多少 kgCO₂e？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "5,000、2,500"
+        },
+        {
+          "id": "opt_b",
+          "text": "25,000、50,000"
+        },
+        {
+          "id": "opt_c",
+          "text": "500、250"
+        },
+        {
+          "id": "opt_d",
+          "text": "2,500、5,000"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "柴油發電機屬類別一：1,000×2.5＝2,500kgCO₂e；外購電力屬類別二：10,000×0.5＝5,000kgCO₂e。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_19",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某工廠全年柴油採購量為 12,000 L，年初庫存為 800 L，年底庫存為 1,100 L。若以「採購量＋年初庫存－年底庫存」計算全年柴油使用量，應認列多少 L？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "11,700"
+        },
+        {
+          "id": "opt_b",
+          "text": "12,000"
+        },
+        {
+          "id": "opt_c",
+          "text": "12,300"
+        },
+        {
+          "id": "opt_d",
+          "text": "13,900"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "全年使用量＝採購量 12,000＋年初庫存 800－年底庫存 1,100＝11,700L。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_20",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某半導體廠將冰機使用的冷媒由 R-410A（全球暖化潛勢值 GWP＝2,088）更換為 R-32（GWP＝675）。若更換前後每年冷媒洩漏量均為 5 kg，請問更換後每年可減少多少 kgCO₂e 的類別一排放量？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "10,440"
+        },
+        {
+          "id": "opt_b",
+          "text": "3,375"
+        },
+        {
+          "id": "opt_c",
+          "text": "7,065"
+        },
+        {
+          "id": "opt_d",
+          "text": "13,815"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "每年減少量＝5kg×（2,088－675）＝7,065kgCO₂e。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_21",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某排放源活動數據同時來自流量計紀錄與供應商帳單。下列說法何者最合理？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "將兩種資料的年度總量取平均值，以降低單一來源可能產生的誤差"
+        },
+        {
+          "id": "opt_b",
+          "text": "以流量計紀錄為主，應說明資料類型、來源差異與彙整邏輯"
+        },
+        {
+          "id": "opt_c",
+          "text": "以供應商帳單的年度總量為基礎"
+        },
+        {
+          "id": "opt_d",
+          "text": "流量計量測數據優先，帳單資料不需保存"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "流量計與帳單並存時，應以較能反映實際用量的流量計為主，並說明資料類型、來源差異與彙整邏輯，佐證仍須保存。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_22",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "在編製溫室氣體清冊時，關於「不確定性分析（Uncertainty Analysis）」，下列何者為其主要目的？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "證明公司提供的數據都是完全準確無誤的"
+        },
+        {
+          "id": "opt_b",
+          "text": "評估量化過程中的統計偏差，並提供數據的可信度區間"
+        },
+        {
+          "id": "opt_c",
+          "text": "由於數據難免有缺失的事實，利用不確定分析可以提高第三方的查驗得分"
+        },
+        {
+          "id": "opt_d",
+          "text": "若發現原始數據品質不佳，可透過不確定性分析的方法提升原始數據品質"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "不確定性分析評估量化結果的統計偏差與可信區間，不能證明數據完全準確或改善原始數據品質。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_23",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "緊急發電機、柴油堆高機、公務車均使用柴油。清冊若將三者合併為「柴油設備」，最容易產生下列何種問題？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "產品產量無法對應"
+        },
+        {
+          "id": "opt_b",
+          "text": "查驗費用無法估算"
+        },
+        {
+          "id": "opt_c",
+          "text": "排放型式難以判斷"
+        },
+        {
+          "id": "opt_d",
+          "text": "公司邊界無法成立"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "緊急發電機、堆高機與公務車排放型式不同，合併為柴油設備會使固定、移動等排放型式難以判斷。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_24",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某工廠的溫室氣體盤查清冊包含 3 筆排放數據，排放量分別為 0.15、0.20 及 0.65 tCO₂e，其數據誤差等級分數（A＝A1 × A2 × A3）分別為 8、12 及 24。數據品質等級判定基準如下：1～9 分為第 1 級、10～18 分為第 2 級、19～27 分為第 3 級。若依排放量加權判定整體數據品質等級，該工廠排放清冊的數據品質等級為何？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "第 1 級"
+        },
+        {
+          "id": "opt_b",
+          "text": "第 2 級"
+        },
+        {
+          "id": "opt_c",
+          "text": "第 3 級"
+        },
+        {
+          "id": "opt_d",
+          "text": "無法判定"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "加權分數＝0.15×8＋0.20×12＋0.65×24＝19.2，落在 19～27 分，屬第 3 級。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_25",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "符合 ISO14064-1：2018 溫室氣體盤查報告若有經過查證，下列何者為盤查報告書中應提及的內容？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "描述查證類型及獲得之保證等級"
+        },
+        {
+          "id": "opt_b",
+          "text": "依據環境部何項法條進行查證"
+        },
+        {
+          "id": "opt_c",
+          "text": "查證招標規範的要求"
+        },
+        {
+          "id": "opt_d",
+          "text": "查證所發現對排放量的影響"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "經查證的盤查報告書應描述查證類型與獲得的保證等級。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_26",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某企業年度盤查報告中，說明「本年度因出售廠區部分設備，導致部分排放源停止使用，排放量較基準年下降」。下列何者為其主要目的？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "說明產品碳足跡計算結果變化"
+        },
+        {
+          "id": "opt_b",
+          "text": "說明排放量變化原因及盤查一致性"
+        },
+        {
+          "id": "opt_c",
+          "text": "說明查驗機構資格符合性"
+        },
+        {
+          "id": "opt_d",
+          "text": "說明企業未來投資方向調整"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "說明設備出售造成排放源停止與排放下降，是交代排放量變化原因並維持盤查一致性。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_27",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某公司使用自廠檢測係數計算製程排放，但報告書僅註明「採用自廠係數」。為確保排放係數的可追溯性與適用性，最應補充下列何組資訊？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "檢測機構、方法、日期、頻率"
+        },
+        {
+          "id": "opt_b",
+          "text": "採購單號、付款日期、發票號碼"
+        },
+        {
+          "id": "opt_c",
+          "text": "會議紀錄、簽核單、內部通知"
+        },
+        {
+          "id": "opt_d",
+          "text": "產線名稱、班別、人員、工時"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "自廠係數須補充檢測機構、方法、日期與頻率，才能追溯並判斷適用性。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_28",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "關於產品「從搖籃到大門（Cradle-to-Gate）」的邊界範圍，下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "涵蓋原料開採、運輸至工廠、製程生產，直到產品離開工廠門口為止"
+        },
+        {
+          "id": "opt_b",
+          "text": "涵蓋產品在最終消費者手中使用的能源消耗階段"
+        },
+        {
+          "id": "opt_c",
+          "text": "涵蓋產品從製造到最終廢棄處理、回收之完整閉環循環"
+        },
+        {
+          "id": "opt_d",
+          "text": "涵蓋工廠內部行政辦公室的電力使用排放"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "搖籃到大門涵蓋原料開採、運輸、製程生產，直到產品離開工廠門口，不含使用與廢棄階段。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_29",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "依據 ISO 14067：2018 標準，關於產品碳足跡類別規則（Carbon Footprint of Products - Product Category Rules, CFP-PCR）的適用，下列敘述何者不正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "若有適用的 CFP-PCR，應依其相關要求進行產品碳足跡量化"
+        },
+        {
+          "id": "opt_b",
+          "text": "若無適用的 CFP-PCR，組織即可不依循 ISO 14067 標準，自行決定碳足跡計算方式"
+        },
+        {
+          "id": "opt_c",
+          "text": "若產品碳足跡研究採用 CFP-PCR，應符合該規則所訂定的相關要求"
+        },
+        {
+          "id": "opt_d",
+          "text": "若有多項相關的 PCR 或 CFP-PCR，應檢視並說明選用依據"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "無適用 CFP-PCR 時仍須依 ISO 14067 量化，不能自行決定計算方式，B 不正確。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_30",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "依據 ISO 14067：2018，當有數個替代分配程序可供選擇時，應進行下列何項分析，以說明選擇不同分配方法可能造成的結果差異？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "不確定性分析"
+        },
+        {
+          "id": "opt_b",
+          "text": "敏感度分析"
+        },
+        {
+          "id": "opt_c",
+          "text": "截斷原則"
+        },
+        {
+          "id": "opt_d",
+          "text": "產量分析"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "有多個替代分配程序時，應做敏感度分析，說明不同分配方法造成的結果差異。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_31",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "關於產品碳足跡（Carbon Footprint of Product, CFP）研究中的截斷準則（Cut-off Criteria），下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "作為評估產品製造成本的判定依據"
+        },
+        {
+          "id": "opt_b",
+          "text": "作為判定可排除之生命週期過程的依據"
+        },
+        {
+          "id": "opt_c",
+          "text": "作為比較不同產品碳足跡結果的依據"
+        },
+        {
+          "id": "opt_d",
+          "text": "作為決定產品功能單位設定的依據"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "截斷準則用來判定可排除的生命週期過程，並須符合累積切斷上限。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_32",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "關於生命週期評估（Life Cycle Assessment, LCA）中各階段，下列敘述何者不正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "目標與範圍界定主旨在於明確定義評估作業之目的與範圍"
+        },
+        {
+          "id": "opt_b",
+          "text": "生命週期盤查分析階段僅進行計算，不包括資料蒐集，主要目的為量化生產系統的投入與產出"
+        },
+        {
+          "id": "opt_c",
+          "text": "生命週期衝擊評估階段是利用盤查分析結果，以評估量化產品於生命週期造成環境衝擊之程度"
+        },
+        {
+          "id": "opt_d",
+          "text": "生命週期闡釋階段是整合盤查分析及衝擊評估等結果，以彙整報告、作為內部生產改善參考或進行直接應用之依據"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "生命週期盤查分析包含資料蒐集與投入產出量化，不只是計算，B 不正確。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_33",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "在生命週期評估（Life Cycle Assessment, LCA）中，當聯產品系統需要分配環境負荷時，下列方法何者應優先考慮？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "避免分配，透過系統細分或系統擴展處理"
+        },
+        {
+          "id": "opt_b",
+          "text": "依產品的物理屬性進行分配"
+        },
+        {
+          "id": "opt_c",
+          "text": "依產品的經濟價值進行分配"
+        },
+        {
+          "id": "opt_d",
+          "text": "依企業自行設定的比例進行分配"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "聯產品分配應優先避免分配，透過系統細分或系統擴展處理，其次才是物理或經濟分配。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_34",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "在進行生命週期影響評估（Life Cycle Impact Assessment, LCIA）時，「分類（Classification）」與「特徵化（Characterization）」的區別是什麼？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "分類聚焦於數據收集，特徵化計算環境影響分值"
+        },
+        {
+          "id": "opt_b",
+          "text": "分類處理空間差異，特徵化處理時間差異"
+        },
+        {
+          "id": "opt_c",
+          "text": "分類將影響歸類到範疇，特徵化量化這些範疇的影響"
+        },
+        {
+          "id": "opt_d",
+          "text": "分類僅適用於全球性影響，特徵化適用於地方性影響"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "分類是把盤查流歸入衝擊範疇，特徵化是把各範疇影響量化為衝擊指標。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_35",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "進行生命週期評估（Life Cycle Assessment, LCA）時，若要將產品碳足跡結果進行「公開對外比較（Public Comparative Assertion）」，該研究必須符合下列何者要求？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "規定必須由公司內部人員自行完成，有利於事後提升公司內部治理品質"
+        },
+        {
+          "id": "opt_b",
+          "text": "必須通過關鍵評論（Critical Review）以確保比較的公平性與透明度"
+        },
+        {
+          "id": "opt_c",
+          "text": "有義務證明其碳足跡數據在該行業排名"
+        },
+        {
+          "id": "opt_d",
+          "text": "將製程細節對大眾公開，以符合 ESG 規範"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "公開對外比較主張須通過關鍵評論，確保功能單位、邊界、數據與方法公平透明。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_36",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某公司欲比較一次性紙杯與可重複使用陶瓷杯在一年內提供相同飲品盛裝服務的環境影響。依據生命週期評估（Life Cycle Assessment, LCA）原則，下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "應以相同的功能單位作為比較基礎，以確保兩產品具有一致的功能基準"
+        },
+        {
+          "id": "opt_b",
+          "text": "只要兩產品的產品重量相同，即可直接比較其產品碳足跡"
+        },
+        {
+          "id": "opt_c",
+          "text": "只要兩產品的製造階段相同，即可忽略使用及廢棄階段的差異"
+        },
+        {
+          "id": "opt_d",
+          "text": "以產品數量作為比較基礎，即可取代功能單位以確保比較結果公平"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "一次性紙杯與陶瓷杯比較須以相同飲品盛裝服務量為功能單位，並納入清洗、重複使用與廢棄等差異。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_37",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "根據環境部產品類別規則（Product Category Rules, PCR）申請流程，下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "此階段僅由申請單位自行起草，不開放外部意見參與，以保護商業機密"
+        },
+        {
+          "id": "opt_b",
+          "text": "必須邀請專家學者和利害相關者參與公開磋商與審查，並將意見納入草案修正"
+        },
+        {
+          "id": "opt_c",
+          "text": "只要草案起草完成，不需經過環境部工作小組審查，即自動進入公告階段"
+        },
+        {
+          "id": "opt_d",
+          "text": "此階段的主要工作是定期檢討 PCR 的適用性，並視需要進行展延或廢棄"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "PCR 申請須邀請專家學者與利害相關者公開磋商審查，並把意見納入草案修正。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_38",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "在國際環境標誌與宣告（ISO 14020 系列）中，產品類別規則（Product Category Rules, PCR）主要是作為哪一類環境宣告的發展基礎？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "第一類環保標章（ISO14024），經第三者驗證後頒發商標"
+        },
+        {
+          "id": "opt_b",
+          "text": "第二類自我宣告（ISO14021），由製造商自行提出之宣告"
+        },
+        {
+          "id": "opt_c",
+          "text": "第三類環境宣告（ISO14025），提供定量化與可比性資訊"
+        },
+        {
+          "id": "opt_d",
+          "text": "能源之星環境標章（無 ISO 標準），針對單一能源議題宣告"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "PCR 是第三類環境宣告 ISO 14025 的發展基礎，提供定量化且可比的產品環境資訊。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_39",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "依據 ISO 14067：2018，當無適用之產品碳足跡類別規則（Carbon Footprint of Products - Product Category Rules, CFP-PCR）時，若存在其他國際認可且與特定物料或產品類別相關之產業標準，且該標準符合本標準之要求事項與指引時，經下列何者認定適當後，應予以採用？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "熟悉 CFP-PCR 的專家"
+        },
+        {
+          "id": "opt_b",
+          "text": "第三方的查證單位"
+        },
+        {
+          "id": "opt_c",
+          "text": "認證單位，如財團法人全國認證基金會（TAF）"
+        },
+        {
+          "id": "opt_d",
+          "text": "使用本產業標準的組織"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "無適用 CFP-PCR 而採用其他產業標準時，須由使用該標準的組織認定其適當且符合 ISO 14067 要求。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_40",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "根據壓床（衝床）的產品碳足跡類別規則（Carbon Footprint of Products - Product Category Rules, CFP-PCR）指引，當分配不可避免時，分配規則可依適用產業之物理性質作為分配之基本參數。下列何者最不適合作為物理性分配參數？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "產品的重量"
+        },
+        {
+          "id": "opt_b",
+          "text": "產品的產量"
+        },
+        {
+          "id": "opt_c",
+          "text": "產品經濟價值"
+        },
+        {
+          "id": "opt_d",
+          "text": "原料使用量"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "產品經濟價值屬經濟分配參數，不是物理性分配參數。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_41",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "進行產品生命週期製程流程圖（Life Cycle Process Flowchart）繪製時，首要步驟為何?",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "比對生產／品管用流程圖"
+        },
+        {
+          "id": "opt_b",
+          "text": "確定繪製的對象與功能單位"
+        },
+        {
+          "id": "opt_c",
+          "text": "列出流程內的投入與產出"
+        },
+        {
+          "id": "opt_d",
+          "text": "考慮未來盤查複雜度做適度簡化"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "繪製生命週期製程流程圖先確定對象與功能單位，再列投入產出並比對現場流程。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_42",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "生命週期評估（Life Cycle Assessment, LCA）的「目標與範疇界定」階段，主要決定下列何者？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "產品定價策略"
+        },
+        {
+          "id": "opt_b",
+          "text": "功能單位與系統邊界"
+        },
+        {
+          "id": "opt_c",
+          "text": "企業財務預算"
+        },
+        {
+          "id": "opt_d",
+          "text": "產品市場接受度"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "目標與範疇界定主要決定功能單位、系統邊界、數據品質與研究目的等。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_43",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "製造產品時，為了確保製程流程完整性並避免錯漏，下列作法何者最適當？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "依賴生產或品管用的流程圖即可"
+        },
+        {
+          "id": "opt_b",
+          "text": "進行辦公室內的文件與書面審查"
+        },
+        {
+          "id": "opt_c",
+          "text": "假設所有同類產品製造的步驟相同"
+        },
+        {
+          "id": "opt_d",
+          "text": "直接到現場了解並確實比對該文件"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "確保製程流程完整應到現場了解並比對文件，不能只依賴品管流程圖或假設同類產品相同。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_44",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "在界定產品系統界限時，以機械／伺服壓床（衝床）的產品類別規則（Product Category Rules, PCR）文件為例，下列何者通常不納入盤查範圍？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "產品在製造及出貨期間所使用的包裝材料"
+        },
+        {
+          "id": "opt_b",
+          "text": "原料從供應商運輸到生產廠大門"
+        },
+        {
+          "id": "opt_c",
+          "text": "生產廠房建築及生產設備本身"
+        },
+        {
+          "id": "opt_d",
+          "text": "壓床的主要組件（如臺身、滑塊）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "壓床 PCR 通常不納入生產廠房建築及生產設備本身；包裝、原料運輸與主要組件須依邊界納入。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_45",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "若無法評估從搖籃到墳墓的完整產品碳足跡（Carbon Footprint of Product, CFP），採用「部分碳足跡」時，必須符合哪一項重要原則？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "模組性原則，應可隨時組合成產品碳足跡"
+        },
+        {
+          "id": "opt_b",
+          "text": "經濟性原則，應確保數據蒐集成本最低化"
+        },
+        {
+          "id": "opt_c",
+          "text": "抵換性原則，應透過購買碳權來補足缺口"
+        },
+        {
+          "id": "opt_d",
+          "text": "簡化性原則，可直接忽略未盤查到的階段"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "部分碳足跡須符合模組性原則，未來能與其他模組組合成完整產品碳足跡。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_46",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "在進行產品碳足跡（Carbon Footprint of Product, CFP）活動數據盤查時，質量平衡（Mass Balance）可作為重要的數據檢核方法。關於質量平衡檢核時應注意之事項，下列敘述何者不正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "檢查物料清單與活動數據，確認是否有項目遺漏或重複計入"
+        },
+        {
+          "id": "opt_b",
+          "text": "檢查各項活動數據的計量單位，確認數據換算方式是否一致"
+        },
+        {
+          "id": "opt_c",
+          "text": "確認循環使用與一次性使用的物料，是否依實際情況分別記錄"
+        },
+        {
+          "id": "opt_d",
+          "text": "使用成品組成回推原料用量時，不考慮製程中產生的廢料"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "質量平衡檢核須考慮製程廢料與損耗，用成品組成回推原料用量時不能忽略廢料，D 不正確。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_47",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "關於產品生命週期中溫室氣體排放抵換機制（Offsetting）的應用，下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "應在產品最終處理階段使用碳抵換機制以減少總排放"
+        },
+        {
+          "id": "opt_b",
+          "text": "應使用抵換機制來補償部分 CFP"
+        },
+        {
+          "id": "opt_c",
+          "text": "產品生命週期任何一個階段，均不應使用任何溫室氣體排放抵換機制"
+        },
+        {
+          "id": "opt_d",
+          "text": "使用可導致較少溫室氣體排放的能源（例如再生能源）屬於抵換的一種形式"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "產品碳足跡任何生命週期階段都不應使用碳抵換機制扣減；使用再生能源是降低實際排放，不是抵換。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_48",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某電子零件製造商在計算產品碳足跡（Carbon Footprint of Product, CFP）時，使用能源署公布的電力排碳係數，量化產品生命週期的電力消耗排放。關於此作法可能產生的問題，下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "影響「透明度」，因為電力排碳係數屬於機密資訊，不宜對外揭露"
+        },
+        {
+          "id": "opt_b",
+          "text": "影響「完整性」與「準確性」，因為組織型盤查係數未必涵蓋產品生命週期所需的上游排放"
+        },
+        {
+          "id": "opt_c",
+          "text": "影響「一致性」，因為組織型盤查與產品碳足跡必須採用不同的全球暖化潛勢期間"
+        },
+        {
+          "id": "opt_d",
+          "text": "影響「完整性」，因為電力排碳係數僅適用於消費者產品，不適用於企業間交易產品"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "組織型電力排碳係數未必涵蓋產品生命週期上游排放，用於 CFP 會影響完整性與準確性。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_49",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "關於產品碳足跡（Carbon Footprint of Product, CFP）依據 ISO 14067 進行量化時，若產品具有「碳儲存（Carbon Storage）」特性（如木製品），應如何處理？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "將碳儲存量自產品總碳足跡中扣除，並依一般規則進行量化"
+        },
+        {
+          "id": "opt_b",
+          "text": "依標準要求說明儲存期間與釋放機制，避免逕將儲存量永久扣除"
+        },
+        {
+          "id": "opt_c",
+          "text": "將碳儲存視為非量化項目，並排除於生命週期評估的範圍之外"
+        },
+        {
+          "id": "opt_d",
+          "text": "碳儲存量的計算限於造林活動，不納入木製品等產品的評估"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "木製品碳儲存須依標準說明儲存期間與釋放機制，不能逕自永久扣除。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    },
+    {
+      "id": "q_nz_primary2_115-3_50",
+      "questionBank": "nz_primary2",
+      "type": "single",
+      "question": "某地址內有 A 公司工廠登記證與 B 公司工廠登記證，兩者共用部分公用設施。A 公司建立清冊時，把整個地址內所有排放源都列入。下列何項處理方式最能降低重複計算風險？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "依登記及管理邊界區分，並確認共用設施的排放源歸屬"
+        },
+        {
+          "id": "opt_b",
+          "text": "以地址作為盤查邊界，將所有排放源統一列入 A 公司"
+        },
+        {
+          "id": "opt_c",
+          "text": "依排放源的能源類型區分，將共用設施改列能源間接排放"
+        },
+        {
+          "id": "opt_d",
+          "text": "依公司排放量的大小區分，由排放量較大者統一登錄"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "同一地址有兩張工廠登記證時，應依登記及管理邊界區分排放源並確認共用設施歸屬，避免重複計算。",
+      "year": "115-3",
+      "category": "淨零碳盤查規範與程序概要"
+    }
+  ]
+}

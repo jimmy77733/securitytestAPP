@@ -16,7 +16,16 @@ interface QuestionState {
     ai_primary1: Question[];
     ai_primary2: Question[];
     ai1: Question[];
+    ai2: Question[];
     ai3: Question[];
+    nz_primary1: Question[];
+    nz_primary2: Question[];
+    nz1: Question[];
+    nz2: Question[];
+    bi_primary1: Question[];
+    bi_primary2: Question[];
+    aiot_primary1: Question[];
+    aiot_primary2: Question[];
     [key: string]: Question[]; // 支援自定義題庫
   };
   /** 題組內容（依 groupKey 對應），不持久化，由題庫載入時填入 */
@@ -40,7 +49,7 @@ interface QuestionState {
 }
 
 function emptyBanks(): QuestionState['questionBanks'] {
-  return { primary: [], intermediate: [], ai_primary1: [], ai_primary2: [], ai1: [], ai3: [] };
+  return { primary: [], intermediate: [], ai_primary1: [], ai_primary2: [], ai1: [], ai2: [], ai3: [], nz_primary1: [], nz_primary2: [], nz1: [], nz2: [], bi_primary1: [], bi_primary2: [], aiot_primary1: [], aiot_primary2: [] };
 }
 
 /**

@@ -3,8 +3,8 @@
  * 題庫驗證：node scripts/validate-banks.mjs（或 npm run validate-banks）
  *
  * 檢查 src/data/banks/*.json（陣列或 { description?, questionGroups?, questions }）：
- * - 每檔題數與六庫總數（primary / intermediate / ai_primary1 / ai_primary2 / ai1 / ai3）
- * - id 全域唯一、questionBank 為四庫之一、type 為 single / multiple
+ * - 每檔題數與十五庫總數（primary / intermediate / ai_primary1 / ai_primary2 / ai1 / ai2 / ai3 / nz_primary1 / nz_primary2 / nz1 / nz2 / bi_primary1 / bi_primary2 / aiot_primary1 / aiot_primary2）
+ * - id 全域唯一、questionBank 為十五庫之一、type 為 single / multiple
  * - options 恰 4 個且 id 為 opt_a～opt_d（不重複）
  * - correctAnswers 非空且都在 options 內；single 恰 1 個答案
  * - question / explanation / year / category 非空
@@ -27,7 +27,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const banksDir = join(root, 'src', 'data', 'banks');
 const imagesDir = join(root, 'public', 'question-images');
 
-const VALID_BANKS = ['primary', 'intermediate', 'ai_primary1', 'ai_primary2', 'ai1', 'ai3'];
+const VALID_BANKS = ['primary', 'intermediate', 'ai_primary1', 'ai_primary2', 'ai1', 'ai2', 'ai3', 'nz_primary1', 'nz_primary2', 'nz1', 'nz2', 'bi_primary1', 'bi_primary2', 'aiot_primary1', 'aiot_primary2'];
 const VALID_OPTION_IDS = ['opt_a', 'opt_b', 'opt_c', 'opt_d'];
 
 const errors = [];
@@ -42,6 +42,10 @@ const LEGACY_MULTI_ANSWER_SINGLE = new Set([
   'q_intermediate_109-1_p_26', 'q_intermediate_109-1_o_30',
   'q_primary_109-2_s_45', 'q_primary_111-1_s_25', 'q_primary_111-2_s_6',
   'q_primary_111-2_s_14', 'q_primary_112-1_s_49',
+]);
+// 官方公告試題明載雙答案（非 legacy 資料問題）：single 題選中其一即算對，列警告提醒。
+const OFFICIAL_DUAL_ANSWER_SINGLE = new Set([
+  'q_nz_primary1_115-3_13',
 ]);
 const LEGACY_THREE_OPTIONS = new Set([
   'q_intermediate_114-1_p_40', 'q_intermediate_114-2_p_24',
@@ -177,6 +181,7 @@ for (const file of files) {
     if (q.type === 'single' && answers.length !== 1) {
       const msg = `${label}: single 題須恰 1 個正確答案，目前 ${answers.length} 個`;
       if (LEGACY_MULTI_ANSWER_SINGLE.has(q.id)) warnings.push(`[legacy] ${msg}（送分/雙答案）`);
+      else if (OFFICIAL_DUAL_ANSWER_SINGLE.has(q.id)) warnings.push(`[official-dual-answer] ${msg}（官方雙答案）`);
       else errors.push(msg);
     }
     if (q.type === 'multiple' && answers.length === 1) {

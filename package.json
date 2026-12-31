@@ -16,7 +16,8 @@
     "load-questions": "tsx scripts/loadQuestions.ts",
     "validate-questions": "tsx scripts/manualImportHelper.ts",
     "generate-image-manifest": "node scripts/generate-question-image-manifest.js",
-    "validate-banks": "node scripts/validate-banks.mjs"
+    "validate-banks": "node scripts/validate-banks.mjs",
+    "build-packs": "node scripts/build-packs.mjs"
   },
   "dependencies": {
     "date-fns": "^2.30.0",

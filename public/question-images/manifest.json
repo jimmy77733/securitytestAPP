@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-31T04:23:37.640Z",
+  "generatedAt": "2026-12-31T15:40:17.493Z",
   "imageIds": [
     "g_intermediate_114-2_規劃_1_1",
     "g_intermediate_114-2_規劃_2_1",
@@ -32,6 +32,14 @@
     "intermediate_資訊安全防護實務_109_2_1",
     "intermediate_資訊安全防護實務_109_4_1",
     "intermediate_資訊安全防護實務_109_4_2",
+    "q_ai2_114-2_3",
+    "q_ai2_114-2_40",
+    "q_ai2_114-2_41",
+    "q_ai2_114-2_42",
+    "q_ai2_114-2_48",
+    "q_ai2_114-2_49",
+    "q_ai2_114-2_50",
+    "q_ai2_115-1_23",
     "q_intermediate_108-1_p_12",
     "q_intermediate_108-1_p_32",
     "q_intermediate_108-1_p_38",
@@ -56,5 +64,5 @@
     "q_primary_114-2_m_45",
     "q_primary_114-2_s_15"
   ],
-  "count": 53
+  "count": 61
 }
