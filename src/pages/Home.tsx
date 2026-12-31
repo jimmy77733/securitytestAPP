@@ -1,160 +1,108 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FileText, Clock, User, AlertTriangle, Sun, Moon, Monitor, RefreshCw } from 'lucide-react';
+import {
+  AlertTriangle,
+  BookOpen,
+  Clock,
+  GraduationCap,
+  Monitor,
+  Moon,
+  ShieldCheck,
+  Sun,
+  User,
+} from 'lucide-react';
 import { useUserStore } from '@/store/userStore';
 import { useBankStore } from '@/store/bankStore';
 import { useQuestionStore } from '@/store/questionStore';
+import { useTestStore } from '@/store/testStore';
 import { useThemeStore } from '@/store/themeStore';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { ExamCard } from '@/components/ExamCard';
+import { BuildSyncButton } from '@/components/BuildSyncButton';
 import { QuestionBankSelector } from '@/components/QuestionBankSelector';
 import { ImportExportPanel } from '@/components/ImportExportPanel';
+import { BANK_META, EXAM_SESSIONS, PASS_SCORE, type ExamSession } from '@/data/bankMeta';
+import type { QuestionBank, TestRecord } from '@/types';
+import { formatDate } from '@/utils/questionUtils';
 import './Home.css';
-
-const BUILD_PROGRESS_MAX = 92;
-const BUILD_PROGRESS_INTERVAL_MS = 800;
-const BUILD_PROGRESS_STEP = 4;
-const BUILD_PROGRESS_COMPLETE_DURATION_MS = 550;
-
-/** easeOutCubic: 緩和加速感，由快漸慢到 100% */
-function easeOutCubic(t: number): number {
-  return 1 - (1 - t) ** 3;
-}
 
 export const Home: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser } = useUserStore();
   const { getBankById } = useBankStore();
-  const { getQuestions } = useQuestionStore();
-  const [selectedBankId, setSelectedBankId] = useState<string>('primary');
-  const [noQuestionsMessage, setNoQuestionsMessage] = useState<string>('');
-  const [buildModalOpen, setBuildModalOpen] = useState(false);
-  const [buildMessage, setBuildMessage] = useState<{ success: boolean; text: string } | null>(null);
-  const [buildLoading, setBuildLoading] = useState(false);
-  const [buildProgress, setBuildProgress] = useState(0);
-  const progressTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const completeAnimationRef = useRef<number | null>(null);
-  const progressRef = useRef(0);
-  progressRef.current = buildProgress;
+  const questionBanks = useQuestionStore((s) => s.questionBanks);
+  const testRecords = useTestStore((s) => s.testRecords);
+  const [selectedBankId, setSelectedBankId] = useState<string>('intermediate');
+  const [noQuestionsMessage, setNoQuestionsMessage] = useState('');
   const { mode: themeMode, cycleTheme } = useThemeStore();
 
-  useEffect(() => {
-    if (!buildLoading) return;
-    setBuildProgress(0);
-    progressTimerRef.current = setInterval(() => {
-      setBuildProgress((p) => {
-        const next = Math.min(p + BUILD_PROGRESS_STEP, BUILD_PROGRESS_MAX);
-        if (next >= BUILD_PROGRESS_MAX && progressTimerRef.current) {
-          clearInterval(progressTimerRef.current);
-          progressTimerRef.current = null;
-        }
-        return next;
-      });
-    }, BUILD_PROGRESS_INTERVAL_MS);
-    return () => {
-      if (progressTimerRef.current) {
-        clearInterval(progressTimerRef.current);
-        progressTimerRef.current = null;
+  const latestByBank = useMemo(() => {
+    const map = new Map<string, TestRecord>();
+    if (!currentUser) return map;
+    for (const record of testRecords) {
+      if (record.userId !== currentUser.id) continue;
+      const prev = map.get(record.questionBank);
+      if (!prev || new Date(record.completedAt) > new Date(prev.completedAt)) {
+        map.set(record.questionBank, record);
       }
-    };
-  }, [buildLoading]);
-
-  useEffect(() => {
-    if (buildLoading || !buildMessage) return;
-    const startValue = progressRef.current;
-    if (startValue >= 100) return;
-    const startTime = performance.now();
-    const animate = () => {
-      const elapsed = performance.now() - startTime;
-      const ratio = Math.min(1, elapsed / BUILD_PROGRESS_COMPLETE_DURATION_MS);
-      const eased = easeOutCubic(ratio);
-      const value = startValue + (100 - startValue) * eased;
-      setBuildProgress(value);
-      if (ratio < 1) {
-        completeAnimationRef.current = requestAnimationFrame(animate);
-      } else {
-        completeAnimationRef.current = null;
-      }
-    };
-    completeAnimationRef.current = requestAnimationFrame(animate);
-    return () => {
-      if (completeAnimationRef.current != null) {
-        cancelAnimationFrame(completeAnimationRef.current);
-        completeAnimationRef.current = null;
-      }
-    };
-  }, [buildLoading, buildMessage]);
-
-  const handleTriggerBuild = async () => {
-    setBuildLoading(true);
-    setBuildMessage(null);
-    setBuildProgress(0);
-    setBuildModalOpen(true);
-    try {
-      const base = typeof window !== 'undefined' && window.location?.origin ? window.location.origin : '';
-      const res = await fetch(`${base}/api/trigger-build`, { method: 'POST' });
-      const data = await res.json().catch(() => ({}));
-      if (data.success) {
-        setBuildMessage({ success: true, text: '已同步建置完成。' });
-      } else {
-        setBuildMessage({ success: false, text: data.error ? `建置失敗：${data.error}` : '建置失敗，請確認伺服器環境可執行 npm run build。' });
-      }
-    } catch (err) {
-      setBuildMessage({ success: false, text: '無法連線至建置服務，請確認以本機伺服器（或執行檔）方式運行。' });
-    } finally {
-      setBuildLoading(false);
     }
-  };
-
-  const handleCloseBuildModal = () => {
-    setBuildModalOpen(false);
-    setBuildMessage(null);
-    setBuildProgress(0);
-  };
-
-  const handleConfirmRefresh = () => {
-    window.location.reload();
-  };
-
-  const handleStartTest = () => {
-    setNoQuestionsMessage('');
-    const bank = getBankById(selectedBankId);
-    if (!bank) return;
-    const questions = getQuestions(bank.value);
-    if (questions.length === 0) {
-      setNoQuestionsMessage('尚未匯入題目，請先新增或匯入題目後再開始測驗。');
-      return;
-    }
-    navigate(`/test-setup/${bank.value}`);
-  };
+    return map;
+  }, [testRecords, currentUser]);
 
   if (!currentUser) {
     navigate('/');
     return null;
   }
 
+  const startBank = (bank: QuestionBank | string, category?: string) => {
+    const questions = questionBanks[bank] ?? [];
+    if (questions.length === 0) {
+      setNoQuestionsMessage('此題庫尚無題目，請先匯入題目後再開始測驗。');
+      return;
+    }
+    setNoQuestionsMessage('');
+    navigate(`/test-setup/${bank}`, { state: category ? { category } : undefined });
+  };
+
+  const handleStartSelected = () => {
+    const bank = getBankById(selectedBankId);
+    if (!bank) return;
+    startBank(bank.value);
+  };
+
   const selectedBank = getBankById(selectedBankId);
   const bankValue = selectedBank?.value || selectedBankId;
+  const primaryMeta = BANK_META.primary;
+  const primaryLatest = latestByBank.get('primary') ?? null;
+
+  const renderExamCard = (session: ExamSession) => {
+    const questions = questionBanks[session.bank] ?? [];
+    const subjectCount = session.category
+      ? questions.filter((q) => q.category === session.category).length
+      : undefined;
+    return (
+      <ExamCard
+        key={session.id}
+        session={session}
+        questionCount={questions.length}
+        subjectCount={subjectCount}
+        latestRecord={latestByBank.get(session.bank) ?? null}
+        onStart={() => startBank(session.bank, session.category)}
+      />
+    );
+  };
 
   return (
     <div className="home">
       <div className="home-header">
         <div className="user-info">
-          <User size={24} />
+          <User size={24} aria-hidden="true" />
           <span>{currentUser.name}</span>
         </div>
         <div className="home-header-actions">
-          <button
-            type="button"
-            className="theme-toggle build-sync-btn"
-            onClick={handleTriggerBuild}
-            disabled={buildLoading}
-            title="同步建置最新版本"
-            aria-label="同步建置最新版本"
-          >
-            <RefreshCw size={20} className={buildLoading ? 'spin' : ''} />
-          </button>
+          <BuildSyncButton />
           <button
             type="button"
             className="theme-toggle"
@@ -166,117 +114,90 @@ export const Home: React.FC = () => {
             {themeMode === 'light' && <Sun size={20} />}
             {themeMode === 'dark' && <Moon size={20} />}
           </button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => navigate('/')}
-          >
+          <Button variant="ghost" size="sm" onClick={() => navigate('/')}>
             切換使用者
           </Button>
         </div>
       </div>
 
-      <motion.div
+      <motion.main
         className="home-container"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.4 }}
       >
-        <h1 className="page-title">題庫練習平台</h1>
-        <p className="page-subtitle">選擇題庫與測驗模式開始練習</p>
+        <h1 className="page-title">iPAS 題庫練習</h1>
+        <p className="page-subtitle">
+          2027-04-24 三場考試：資安中級規劃實務、AI 科目 1、AI 科目 3。及格門檻 {PASS_SCORE} 分。
+        </p>
 
-        <div className="mode-selection">
-          <Card className="mode-card">
-            <h2 className="mode-title">選擇題庫</h2>
-            {noQuestionsMessage && (
-              <div className="home-inline-alert" role="alert">
-                <AlertTriangle size={20} />
-                <span>{noQuestionsMessage}</span>
-              </div>
-            )}
-            <QuestionBankSelector
-              value={selectedBankId}
-              onChange={(id) => {
-              setSelectedBankId(id);
-              setNoQuestionsMessage('');
-            }}
-              onStartTest={handleStartTest}
-            />
+        {noQuestionsMessage && (
+          <div className="home-inline-alert" role="alert">
+            <AlertTriangle size={20} aria-hidden="true" />
+            <span>{noQuestionsMessage}</span>
+          </div>
+        )}
+
+        <section aria-label="目標考試">
+          <div className="exam-card-grid">{EXAM_SESSIONS.map(renderExamCard)}</div>
+        </section>
+
+        <section className="home-primary-entry" aria-label="資安初級">
+          <Card className="primary-entry-card">
+            <div className="primary-entry-icon">
+              <ShieldCheck size={28} aria-hidden="true" />
+            </div>
+            <div className="primary-entry-text">
+              <h2>{primaryMeta.name}</h2>
+              <p>
+                {primaryMeta.description}・題庫共 {(questionBanks.primary ?? []).length} 題・模考{' '}
+                {primaryMeta.examQuestions} 題／{primaryMeta.examMinutes} 分鐘
+              </p>
+              <p className="primary-entry-latest">
+                {primaryLatest
+                  ? `最近一次 ${primaryLatest.score} 分（${primaryLatest.passed ? '及格' : '不及格'}）・${formatDate(primaryLatest.completedAt)}`
+                  : '尚未測驗'}
+              </p>
+            </div>
+            <Button variant="primary" size="lg" onClick={() => startBank('primary')}>
+              <GraduationCap size={20} aria-hidden="true" />
+              開始練習
+            </Button>
           </Card>
-        </div>
-
-        <ImportExportPanel selectedBank={bankValue} />
+        </section>
 
         <div className="quick-actions">
           <Card className="action-card" onClick={() => navigate('/reading')}>
-            <FileText size={32} />
+            <BookOpen size={32} aria-hidden="true" />
             <h3>閱讀模式</h3>
-            <p>瀏覽所有題目與解析</p>
+            <p>瀏覽四個題庫的題目、解析與收藏</p>
           </Card>
           <Card className="action-card" onClick={() => navigate('/records')}>
-            <Clock size={32} />
+            <Clock size={32} aria-hidden="true" />
             <h3>測試紀錄</h3>
-            <p>查看歷史成績與錯題</p>
+            <p>查看歷史成績與錯題（{PASS_SCORE} 分及格）</p>
           </Card>
         </div>
-      </motion.div>
 
-      {buildModalOpen && (
-        <div
-          className="build-sync-modal-overlay"
-          onClick={() => { if (!buildLoading && buildMessage && !buildMessage.success) handleCloseBuildModal(); }}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="build-sync-modal-title"
-        >
-          <div className="build-sync-modal" onClick={(e) => e.stopPropagation()}>
-            <h3 id="build-sync-modal-title" className="build-sync-modal-title">
-              同步建置
-            </h3>
-            {buildLoading || !buildMessage ? (
-              <>
-                <p className="build-sync-modal-status">正在同步建置系統資料中，請稍候…</p>
-                <div className="build-sync-progress-wrap">
-                  <div className="build-sync-progress-track">
-                    <motion.div
-                      className="build-sync-progress-fill"
-                      initial={{ width: 0 }}
-                      animate={{ width: `${buildProgress}%` }}
-                      transition={{ duration: 0.3 }}
-                    />
-                  </div>
-                  <span className="build-sync-progress-pct" aria-live="polite">
-                    {Math.round(buildProgress)}%
-                  </span>
-                </div>
-              </>
-            ) : (
-              <>
-                <p className={buildMessage.success ? 'build-sync-success' : 'build-sync-error'}>{buildMessage.text}</p>
-                <div className="build-sync-progress-wrap build-sync-progress-done">
-                  <div className="build-sync-progress-track">
-                    <div className="build-sync-progress-fill" style={{ width: `${buildProgress}%` }} />
-                  </div>
-                  <span className="build-sync-progress-pct" aria-live="polite">{Math.round(buildProgress)}%</span>
-                </div>
-                {buildMessage.success ? (
-                  <>
-                    <p className="build-sync-refresh-hint">點擊下方按鈕將主動刷新頁面以使用最新版本內容。</p>
-                    <button type="button" className="build-sync-modal-btn build-sync-confirm-btn" onClick={handleConfirmRefresh}>
-                      確認並刷新頁面
-                    </button>
-                  </>
-                ) : (
-                  <button type="button" className="build-sync-modal-btn" onClick={() => handleCloseBuildModal()}>
-                    關閉
-                  </button>
-                )}
-              </>
-            )}
-          </div>
-        </div>
-      )}
+        <section className="mode-selection" aria-label="題庫管理">
+          <Card className="mode-card">
+            <h2 className="mode-title">題庫管理</h2>
+            <p className="mode-hint">
+              選擇題庫開始測驗，或在下方匯入／匯出題目。自訂題庫也可在此新增。
+            </p>
+            <QuestionBankSelector
+              value={selectedBankId}
+              onChange={(id) => {
+                setSelectedBankId(id);
+                setNoQuestionsMessage('');
+              }}
+              onStartTest={handleStartSelected}
+            />
+          </Card>
+        </section>
+
+        <ImportExportPanel selectedBank={bankValue} />
+      </motion.main>
     </div>
   );
 };
-

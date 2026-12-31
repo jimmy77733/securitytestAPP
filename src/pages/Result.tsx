@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CheckCircle, XCircle, Clock, Award, Home } from 'lucide-react';
+import { Check, CheckCircle, X, XCircle, Clock, Award, Home } from 'lucide-react';
 import { useTestStore } from '@/store/testStore';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
-import { formatDuration, formatDate } from '@/utils/questionUtils';
+import { formatDuration, formatDate, optionLabel } from '@/utils/questionUtils';
+import { PASS_SCORE, bankFullName } from '@/data/bankMeta';
+import { RichText } from '@/components/RichText';
 import type { UserAnswer } from '@/types';
 import './Result.css';
 
@@ -125,13 +127,22 @@ export const Result: React.FC = () => {
                 <div className={`stat-value ${record.passed ? 'passed' : 'failed'}`}>
                   {record.passed ? '及格' : '不及格'}
                 </div>
-                <div className="stat-label">狀態</div>
+                <div className="stat-label">狀態（{PASS_SCORE} 分及格）</div>
               </div>
             </div>
           </div>
 
           <div className="result-meta">
-            <p>測驗模式：{record.mode === 'exam' ? '標準模擬模式' : '即時檢誤模式'}</p>
+            <p>
+              題庫：{bankFullName(record.questionBank)}
+              {record.category ? `・${record.category}` : ''}
+              {record.year ? `・${record.year} 梯次` : ''}
+            </p>
+            <p>
+              測驗模式：{record.mode === 'exam' ? '模擬考試' : '即時檢誤'}
+              {record.orderMode ? `・${record.orderMode === 'full' ? '整卷作答' : '隨機練習'}` : ''}
+              {record.timedOut ? '・時間到自動交卷' : ''}
+            </p>
             <p>完成時間：{formatDate(record.completedAt)}</p>
           </div>
         </Card>
@@ -162,6 +173,7 @@ export const Result: React.FC = () => {
 
         <div className="answers-list">
           {filteredAnswers.map((answer, index) => {
+            const originalIndex = record.answers.findIndex((a) => a.questionId === answer.questionId);
             const question = record.questions.find((q) => q.id === answer.questionId);
             if (!question) return null;
 
@@ -178,7 +190,7 @@ export const Result: React.FC = () => {
                   className={`answer-card ${answer.isCorrect ? 'correct' : 'incorrect'}`}
                 >
                   <div className="answer-header">
-                    <span className="answer-number">第 {index + 1} 題</span>
+                    <span className="answer-number">第 {originalIndex + 1} 題</span>
                     {question.type === 'multiple' && (
                       <span className="question-type-badge">[複選]</span>
                     )}
@@ -189,7 +201,7 @@ export const Result: React.FC = () => {
                     )}
                   </div>
 
-                  <h3 className="answer-question">{question.question}</h3>
+                  <h3 className="answer-question"><RichText text={question.question} /></h3>
 
                   <div className="answer-options">
                     {question.options.map((option) => {
@@ -202,9 +214,10 @@ export const Result: React.FC = () => {
                           className={`answer-option ${isSelected ? 'selected' : ''} ${isCorrect ? 'correct' : ''} ${isSelected && !isCorrect ? 'wrong' : ''}`}
                         >
                           <span className="option-label">
-                            {isCorrect && '✓ '}
-                            {isSelected && !isCorrect && '✗ '}
-                            {option.text}
+                            {isCorrect && <Check size={16} aria-label="正確答案" />}
+                            {isSelected && !isCorrect && <X size={16} aria-label="你選的錯誤答案" />}
+                            <span className="option-letter">{optionLabel(option.id)}</span>
+                            <RichText text={option.text} />
                           </span>
                           {isCorrect && (
                             <span className="correct-badge">正確答案</span>
@@ -216,8 +229,8 @@ export const Result: React.FC = () => {
 
                   {question.explanation && (
                     <div className="answer-explanation">
-                      <h4>解析：</h4>
-                      <p>{question.explanation}</p>
+                      <h4>解析</h4>
+                      <RichText text={question.explanation} />
                     </div>
                   )}
                 </Card>

@@ -133,3 +133,15 @@
   color: var(--color-error);
 }
 
+
+
+@media (max-width: 640px) {
+  .records-page {
+    padding: var(--spacing-md);
+  }
+
+  .record-header {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+}

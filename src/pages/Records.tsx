@@ -7,6 +7,7 @@ import { useTestStore } from '@/store/testStore';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { formatDate, formatDuration } from '@/utils/questionUtils';
+import { PASS_SCORE, bankLabel } from '@/data/bankMeta';
 import './Records.css';
 
 export const Records: React.FC = () => {
@@ -64,8 +65,11 @@ export const Records: React.FC = () => {
                   <div className="record-header">
                     <div className="record-info">
                       <h3 className="record-title">
-                        {record.questionBank === 'primary' ? '初級題庫' : '中級題庫'} -{' '}
-                        {record.mode === 'exam' ? '標準模擬模式' : '即時檢誤模式'}
+                        {bankLabel(record.questionBank)}
+                        {record.category ? `・${record.category}` : ''} -{' '}
+                        {record.mode === 'exam' ? '模擬考試' : '即時檢誤'}
+                        {record.orderMode ? `・${record.orderMode === 'full' ? '整卷' : '隨機'}` : ''}
+                        {record.year ? `・${record.year}` : ''}
                       </h3>
                       <p className="record-date">{formatDate(record.completedAt)}</p>
                     </div>
@@ -73,7 +77,9 @@ export const Records: React.FC = () => {
                       <div className={`score-badge ${record.passed ? 'passed' : 'failed'}`}>
                         {record.score}
                       </div>
-                      <span className="score-label">分</span>
+                      <span className="score-label">
+                        分（{record.passed ? '及格' : '不及格'}，{PASS_SCORE} 分及格）
+                      </span>
                     </div>
                   </div>
 

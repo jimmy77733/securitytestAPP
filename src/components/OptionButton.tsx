@@ -1,7 +1,8 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
 import type { QuestionType } from '@/types';
+import { optionLabel } from '@/utils/questionUtils';
+import { RichText } from './RichText';
 import './OptionButton.css';
 
 interface OptionButtonProps {
@@ -12,46 +13,58 @@ interface OptionButtonProps {
   isWrong?: boolean;
   showAnswer?: boolean;
   type: QuestionType;
+  disabled?: boolean;
   onClick: () => void;
 }
 
 export const OptionButton: React.FC<OptionButtonProps> = ({
-  optionId: _optionId,
+  optionId,
   text,
   isSelected,
   isCorrect,
   isWrong,
   showAnswer,
   type,
+  disabled = false,
   onClick,
 }) => {
   const isMultiple = type === 'multiple';
+  const stateLabel = isWrong
+    ? '，答錯'
+    : showAnswer && isCorrect
+      ? '，正確答案'
+      : isSelected
+        ? '，已選取'
+        : '';
 
   return (
-    <motion.button
+    <button
+      type="button"
       className={`option-btn ${isSelected ? 'selected' : ''} ${isCorrect ? 'correct' : ''} ${isWrong ? 'wrong' : ''} ${showAnswer ? 'show-answer' : ''} ${isMultiple ? 'multiple' : 'single'}`}
       onClick={onClick}
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      transition={{ duration: 0.2 }}
+      disabled={disabled}
+      aria-pressed={isSelected}
+      aria-label={`選項 ${optionLabel(optionId)}${stateLabel}`}
     >
-      <div className="option-indicator">
+      <span className="option-indicator" aria-hidden="true">
         {isMultiple ? (
-          <div className={`checkbox ${isSelected ? 'checked' : ''}`}>
+          <span className={`checkbox ${isSelected ? 'checked' : ''}`}>
             {isSelected && <Check size={16} />}
-          </div>
+          </span>
         ) : (
-          <div className={`radio ${isSelected ? 'checked' : ''}`}>
-            {isSelected && <div className="radio-dot" />}
-          </div>
+          <span className={`radio ${isSelected ? 'checked' : ''}`}>
+            {isSelected && <span className="radio-dot" />}
+          </span>
         )}
-      </div>
-      <span className="option-text">{text}</span>
-      {showAnswer && isCorrect && (
-        <span className="correct-badge">正確解答</span>
-      )}
-      {isWrong && <X size={20} className="wrong-icon" />}
-    </motion.button>
+      </span>
+      <span className="option-letter" aria-hidden="true">
+        {optionLabel(optionId)}
+      </span>
+      <span className="option-text">
+        <RichText text={text} />
+      </span>
+      {showAnswer && isCorrect && <span className="correct-badge">正確解答</span>}
+      {isWrong && <X size={20} className="wrong-icon" aria-hidden="true" />}
+    </button>
   );
 };
-

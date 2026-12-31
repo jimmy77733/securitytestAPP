@@ -43,7 +43,7 @@ async function loadImageManifest(): Promise<Set<string>> {
     imageIdSet = new Set(manifest.imageIds || []);
     manifestLoaded = true;
     
-    console.log(`✅ 已載入圖片清單：${imageIdSet.size} 個題目有圖片`);
+    console.log(`已載入圖片清單：${imageIdSet.size} 個題目有圖片`);
     return imageIdSet;
   } catch (error) {
     console.warn('載入圖片 manifest 失敗，將不顯示圖片功能:', error);

@@ -1,179 +1,284 @@
-import React from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import React, { useMemo, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CheckCircle, AlertCircle, AlertTriangle } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ClipboardList, Shuffle, Timer, Zap } from 'lucide-react';
 import { useUserStore } from '@/store/userStore';
-import { useQuestionStore } from '@/store/questionStore';
+import { useQuestionStore, shuffleQuestions } from '@/store/questionStore';
 import { useBankStore } from '@/store/bankStore';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
-import type { QuestionBank, TestMode } from '@/types';
+import { BANK_META, PASS_SCORE, computeTimeLimitSec, isQuestionBank } from '@/data/bankMeta';
+import { sortByQuestionNumber } from '@/utils/questionUtils';
+import type { OrderMode, TestMode } from '@/types';
 import './TestSetup.css';
 
 export const TestSetup: React.FC = () => {
   const navigate = useNavigate();
-  const { bank } = useParams<{ bank: QuestionBank | string }>();
+  const location = useLocation();
+  const { bank } = useParams<{ bank: string }>();
   const { currentUser } = useUserStore();
-  const { getQuestions, getRandomQuestions, getAvailableYears, getAvailableCategories } = useQuestionStore();
+  const questionBanks = useQuestionStore((s) => s.questionBanks);
+  const { getAvailableYears, getAvailableCategories, getFilteredQuestions } = useQuestionStore();
   const { getBanks } = useBankStore();
+
+  const meta = bank && isQuestionBank(bank) ? BANK_META[bank] : null;
+  const questions = bank ? questionBanks[bank] ?? [] : [];
+  const availableYears = bank ? getAvailableYears(bank) : [];
+  const availableCategories = bank ? getAvailableCategories(bank) : [];
+  const preselectedCategory = (location.state as { category?: string } | null)?.category;
+
+  const subjectOptions = useMemo(() => {
+    if (!meta?.subjects) return [];
+    const known = meta.subjects.filter((s) => availableCategories.includes(s.category));
+    const extras = availableCategories
+      .filter((c) => !meta.subjects?.some((s) => s.category === c))
+      .map((c) => ({ category: c, shortLabel: c }));
+    return [...known, ...extras];
+    // availableCategories 每次 render 都是新陣列，內容以 join 為準
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [meta, availableCategories.join('|')]);
+
+  const latestYear = availableYears.length ? availableYears[availableYears.length - 1] : '';
+  const [orderMode, setOrderMode] = useState<OrderMode>('full');
+  const [mode, setMode] = useState<TestMode>('exam');
+  const [selectedYear, setSelectedYear] = useState<string>(latestYear);
+  const [selectedCategory, setSelectedCategory] = useState<string>(() => {
+    if (preselectedCategory && availableCategories.includes(preselectedCategory)) {
+      return preselectedCategory;
+    }
+    return subjectOptions[0]?.category ?? '';
+  });
+  const [randomCount, setRandomCount] = useState<number>(meta?.examQuestions ?? 20);
+  const [setupMessage, setSetupMessage] = useState('');
 
   if (!currentUser || !bank) {
     navigate('/home');
     return null;
   }
 
-  const questions = getQuestions(bank);
-  const availableYears = getAvailableYears(bank);
-  const availableCategories = getAvailableCategories(bank);
-  const [selectedYear, setSelectedYear] = React.useState<string>('');
-  const [selectedCategory, setSelectedCategory] = React.useState<string>('');
-  const [orderMode, setOrderMode] = React.useState<'random' | 'sequential'>('random');
-  const [setupMessage, setSetupMessage] = React.useState<string>('');
+  const bankOption = getBanks().find((b) => b.value === bank);
+  const bankName = meta ? meta.name : bankOption?.name || bank;
+  const needsCategory = Boolean(meta?.subjects);
+  const effectiveCategory = needsCategory ? selectedCategory : '';
+  const effectiveYear = selectedYear;
 
-  const handleStartTest = (mode: TestMode) => {
+  const pool = getFilteredQuestions(bank, {
+    year: effectiveYear || undefined,
+    category: effectiveCategory || undefined,
+  });
+  const plannedCount =
+    orderMode === 'full' ? pool.length : Math.min(Math.max(1, randomCount || 1), pool.length);
+  const timeLimitSec = computeTimeLimitSec(bank, mode, orderMode, plannedCount);
+
+  const fullIncomplete =
+    orderMode === 'full' && (!selectedYear || (needsCategory && !selectedCategory));
+
+  const handleStart = () => {
     setSetupMessage('');
     if (questions.length === 0) {
-      setSetupMessage('尚未匯入題目，請先新增或匯入題目後再開始測驗。');
+      setSetupMessage('此題庫尚無題目，請先匯入題目後再開始測驗。');
       return;
     }
-
-    const yearFilter = selectedYear === '' ? undefined : selectedYear;
-    const categoryFilter = selectedCategory === '' ? undefined : selectedCategory;
-    const canUseSequential = selectedYear !== '' && selectedCategory !== '';
-    const shuffle = !canUseSequential || orderMode === 'random';
-    const testQuestions = getRandomQuestions(bank, 50, yearFilter, categoryFilter, shuffle);
-    if (testQuestions.length === 0) {
-      setSetupMessage('所選年份或類別沒有題目，請改選其他條件或改為「不限制」。');
+    if (fullIncomplete) {
+      setSetupMessage(
+        needsCategory
+          ? '整卷作答請先選定梯次與科目。'
+          : '整卷作答請先選定梯次。'
+      );
       return;
     }
+    if (pool.length === 0) {
+      setSetupMessage('所選梯次或科目沒有題目，請改選其他條件。');
+      return;
+    }
+    const testQuestions =
+      orderMode === 'full'
+        ? sortByQuestionNumber(pool)
+        : shuffleQuestions(pool).slice(0, plannedCount);
 
     navigate(`/test/${bank}/${mode}`, {
-      state: { questions: testQuestions },
+      state: {
+        questions: testQuestions,
+        timeLimitSec: computeTimeLimitSec(bank, mode, orderMode, testQuestions.length),
+        category: effectiveCategory || undefined,
+        year: effectiveYear || undefined,
+        orderMode,
+      },
     });
   };
 
-  // 獲取題庫名稱
-  const banks = getBanks();
-  const bankOption = banks.find((b) => b.value === bank);
-  const bankName = bankOption?.name || (bank === 'primary' ? '初級題庫' : bank === 'intermediate' ? '中級題庫' : bank);
-
   return (
     <div className="test-setup">
-      <motion.div
+      <motion.main
         className="test-setup-container"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.4 }}
       >
+        <Button variant="ghost" size="sm" onClick={() => navigate('/home')}>
+          <ArrowLeft size={18} aria-hidden="true" />
+          返回首頁
+        </Button>
         <h1 className="page-title">{bankName}</h1>
-        <p className="page-subtitle">選擇測驗模式</p>
+        <p className="page-subtitle">
+          {meta
+            ? `${meta.description}・模考規格 ${meta.examQuestions} 題／${meta.examMinutes} 分鐘・${PASS_SCORE} 分及格・${meta.sourceNote}`
+            : `自訂題庫・${PASS_SCORE} 分及格`}
+          {bank === 'primary' && '（初級模考以 50 題／75 分鐘計時）'}
+        </p>
 
         {setupMessage && (
           <div className="test-setup-inline-alert" role="alert">
-            <AlertTriangle size={20} />
+            <AlertTriangle size={20} aria-hidden="true" />
             <span>{setupMessage}</span>
           </div>
         )}
 
-        {(availableYears.length > 0 || availableCategories.length > 0) && (
+        <Card className="setup-card">
+          <h2 className="setup-section-title">出題方式</h2>
+          <div className="segmented" role="radiogroup" aria-label="出題方式">
+            <button
+              type="button"
+              role="radio"
+              aria-checked={orderMode === 'full'}
+              className={`segmented-item ${orderMode === 'full' ? 'active' : ''}`}
+              onClick={() => setOrderMode('full')}
+            >
+              <ClipboardList size={18} aria-hidden="true" />
+              整卷作答
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={orderMode === 'random'}
+              className={`segmented-item ${orderMode === 'random' ? 'active' : ''}`}
+              onClick={() => setOrderMode('random')}
+            >
+              <Shuffle size={18} aria-hidden="true" />
+              隨機練習
+            </button>
+          </div>
+          <p className="setup-hint">
+            {orderMode === 'full'
+              ? '選定梯次與科目，整份試卷照題號順序作答。'
+              : '在所選範圍內隨機抽題，可指定題數。'}
+          </p>
+
           <div className="test-setup-filters">
-            {availableYears.length > 0 && (
+            <div className="filter-group">
+              <label htmlFor="year-select" className="filter-label">
+                梯次
+              </label>
+              <select
+                id="year-select"
+                className="filter-select"
+                value={selectedYear}
+                onChange={(e) => setSelectedYear(e.target.value)}
+              >
+                {orderMode === 'random' && <option value="">不限制</option>}
+                {orderMode === 'full' && <option value="">請選擇梯次</option>}
+                {[...availableYears].reverse().map((y) => (
+                  <option key={y} value={y}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {needsCategory && (
               <div className="filter-group">
-                <label htmlFor="year-select" className="filter-label">題目年份</label>
-                <select
-                  id="year-select"
-                  className="filter-select"
-                  value={selectedYear}
-                  onChange={(e) => setSelectedYear(e.target.value)}
-                >
-                  <option value="">不限制（全選隨機）</option>
-                  {availableYears.map((y) => (
-                    <option key={y} value={y}>{y}</option>
-                  ))}
-                </select>
-              </div>
-            )}
-            {availableCategories.length > 0 && (
-              <div className="filter-group">
-                <label htmlFor="category-select" className="filter-label">類別</label>
+                <label htmlFor="category-select" className="filter-label">
+                  科目
+                </label>
                 <select
                   id="category-select"
                   className="filter-select"
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
                 >
-                  <option value="">不限制（全選隨機）</option>
-                  {availableCategories.map((c) => (
-                    <option key={c} value={c}>{c}</option>
+                  {orderMode === 'random' && <option value="">不限制</option>}
+                  {orderMode === 'full' && <option value="">請選擇科目</option>}
+                  {subjectOptions.map((s) => (
+                    <option key={s.category} value={s.category}>
+                      {s.category}
+                    </option>
                   ))}
                 </select>
               </div>
             )}
-            <div className="filter-group">
-              <label htmlFor="order-select" className="filter-label">題目順序</label>
-              <select
-                id="order-select"
-                className="filter-select"
-                value={selectedYear !== '' && selectedCategory !== '' ? orderMode : 'random'}
-                onChange={(e) => setOrderMode(e.target.value as 'random' | 'sequential')}
-                disabled={selectedYear === '' || selectedCategory === ''}
-              >
-                <option value="random">隨機打亂</option>
-                <option value="sequential">依序作答</option>
-              </select>
-              {(selectedYear === '' || selectedCategory === '') && (
-                <span className="filter-hint">請先選擇年份與類別才能依序作答</span>
-              )}
-            </div>
+
+            {orderMode === 'random' && (
+              <div className="filter-group">
+                <label htmlFor="count-input" className="filter-label">
+                  題數
+                </label>
+                <input
+                  id="count-input"
+                  className="filter-select count-input"
+                  type="number"
+                  min={1}
+                  max={Math.max(1, pool.length)}
+                  value={randomCount}
+                  onChange={(e) => setRandomCount(parseInt(e.target.value, 10) || 1)}
+                />
+                <span className="filter-hint">範圍內共 {pool.length} 題</span>
+              </div>
+            )}
           </div>
-        )}
 
-        <div className="mode-cards">
-          <Card className="mode-option-card">
-            <div className="mode-icon">
-              <CheckCircle size={48} />
-            </div>
-            <h2 className="mode-option-title">標準模擬模式</h2>
-            <p className="mode-description">
-              填答過程中不顯示對錯，可自由翻閱上一題修改答案，直到 50 題完成並「提交問卷」後才統一結算。
-            </p>
-            <p className="mode-suitable">適用：考前衝刺、模擬真實考試體感</p>
-            <Button
-              variant="primary"
-              size="lg"
-              fullWidth
-              onClick={() => handleStartTest('exam')}
-            >
-              開始測驗
-            </Button>
-          </Card>
+          <p className="setup-summary" aria-live="polite">
+            本次出題 <strong>{plannedCount}</strong> 題
+            {meta && orderMode === 'full' && plannedCount !== meta.examQuestions && pool.length > 0
+              ? `（官方規格 ${meta.examQuestions} 題，此梯次現有 ${pool.length} 題）`
+              : ''}
+            {mode === 'exam' && timeLimitSec !== null
+              ? `・倒數 ${Math.round(timeLimitSec / 60)} 分鐘，時間到自動交卷`
+              : '・不倒數，作答頁顯示已用時間'}
+          </p>
+        </Card>
 
-          <Card className="mode-option-card">
-            <div className="mode-icon mode-icon-training">
-              <AlertCircle size={48} />
-            </div>
-            <h2 className="mode-option-title">即時檢誤模式</h2>
-            <p className="mode-description">
-              選取答案後點擊「確認答案」，系統立即給予視覺反饋。若正確顯示綠色勾號，若錯誤則高亮顯示正確答案，幫助立即導正觀念。
-            </p>
-            <p className="mode-suitable">適用：觀念建立階段、邊做邊學</p>
-            <Button
-              variant="success"
-              size="lg"
-              fullWidth
-              onClick={() => handleStartTest('training')}
-            >
-              開始練習
-            </Button>
-          </Card>
+        <div className="mode-cards" role="radiogroup" aria-label="測驗模式">
+          <button
+            type="button"
+            role="radio"
+            aria-checked={mode === 'exam'}
+            className={`mode-option-card ${mode === 'exam' ? 'active' : ''}`}
+            onClick={() => setMode('exam')}
+          >
+            <span className="mode-icon">
+              <Timer size={30} aria-hidden="true" />
+            </span>
+            <span className="mode-option-title">模擬考試</span>
+            <span className="mode-description">
+              倒數計時、時間到自動交卷；作答中不顯示對錯，可跳題與修改，交卷後統一結算。
+            </span>
+            <span className="mode-suitable">適用：考前衝刺、模擬真實考試體感</span>
+          </button>
+
+          <button
+            type="button"
+            role="radio"
+            aria-checked={mode === 'training'}
+            className={`mode-option-card ${mode === 'training' ? 'active' : ''}`}
+            onClick={() => setMode('training')}
+          >
+            <span className="mode-icon mode-icon-training">
+              <Zap size={30} aria-hidden="true" />
+            </span>
+            <span className="mode-option-title">即時檢誤</span>
+            <span className="mode-description">
+              不倒數；每題確認後立即顯示對錯與解析，答錯時高亮正確答案，邊做邊學。
+            </span>
+            <span className="mode-suitable">適用：觀念建立階段</span>
+          </button>
         </div>
 
         <div className="test-setup-footer">
-          <Button variant="ghost" onClick={() => navigate('/home')}>
-            返回
+          <Button variant="primary" size="lg" fullWidth onClick={handleStart}>
+            開始{mode === 'exam' ? '模擬考試' : '即時檢誤'}（{plannedCount} 題）
           </Button>
         </div>
-      </motion.div>
+      </motion.main>
     </div>
   );
 };

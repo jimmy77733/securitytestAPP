@@ -17,11 +17,11 @@
 
 .card-correct {
   border: 2px solid var(--color-success);
-  background-color: rgba(39, 174, 96, 0.05);
+  background-color: var(--color-correct-bg);
 }
 
 .card-incorrect {
   border: 2px solid var(--color-error);
-  background-color: rgba(231, 76, 60, 0.05);
+  background-color: var(--color-wrong-bg);
 }
 

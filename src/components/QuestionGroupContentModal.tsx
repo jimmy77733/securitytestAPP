@@ -3,6 +3,7 @@ import { X, Image as ImageIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useQuestionStore } from '@/store/questionStore';
 import { useImportedImagesStore } from '@/store/importedImagesStore';
+import { RichText } from './RichText';
 import './QuestionImageModal.css';
 
 interface QuestionGroupContentModalProps {
@@ -69,7 +70,7 @@ export const QuestionGroupContentModal: React.FC<QuestionGroupContentModalProps>
               )}
               {content?.contentText && (
                 <div className="question-group-content-text">
-                  <p>{content.contentText}</p>
+                  <RichText text={content.contentText} />
                 </div>
               )}
               {imageIds.length > 0 && (

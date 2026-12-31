@@ -185,7 +185,7 @@
 
 .reading-frequency-sync-success {
   margin: 0;
-  color: var(--color-success, #27ae60);
+  color: var(--color-success);
   font-weight: 500;
 }
 
@@ -243,7 +243,7 @@
 
 .reading-frequency-sync-error {
   margin: 0;
-  color: var(--color-error, #e74c3c);
+  color: var(--color-error);
   font-weight: 500;
 }
 
@@ -300,12 +300,12 @@
 
 .question-item:hover {
   border-color: var(--color-primary);
-  background-color: rgba(52, 152, 219, 0.05);
+  background-color: var(--color-selected-bg);
 }
 
 .question-item.active {
   border-color: var(--color-primary);
-  background-color: rgba(52, 152, 219, 0.1);
+  background-color: var(--color-selected-bg);
   font-weight: 600;
 }
 
@@ -322,9 +322,7 @@
   font-size: 14px;
 }
 
-[data-theme="dark"] .question-item-number {
-  color: #fff;
-}
+
 
 .question-item-text {
   flex: 1;
@@ -404,7 +402,7 @@
 }
 
 .favorite-btn:hover {
-  background-color: rgba(231, 76, 60, 0.1);
+  background-color: var(--color-wrong-bg);
   transform: scale(1.1);
 }
 
@@ -426,7 +424,7 @@
 
 .question-detail-option.correct {
   border-color: var(--color-success);
-  background-color: rgba(39, 174, 96, 0.1);
+  background-color: var(--color-correct-bg);
   font-weight: 600;
 }
 
@@ -486,3 +484,65 @@
   font-size: 18px;
 }
 
+
+
+/* 四題庫按鈕與詳情文字（程式碼區塊、選項代號） */
+.bank-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.question-detail-text {
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+.question-detail-bank {
+  margin-top: var(--spacing-xs);
+  font-size: 13px;
+  color: var(--color-text-light);
+}
+
+.question-detail-option {
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.question-detail-option .option-letter {
+  font-weight: 800;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.question-detail-option .option-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.question-detail-explanation {
+  line-height: 1.8;
+}
+
+@media (max-width: 860px) {
+  .reading-container {
+    grid-template-columns: 1fr;
+  }
+
+  .questions-scroll {
+    max-height: 320px;
+  }
+}
+
+@media (max-width: 640px) {
+  .reading-page {
+    padding: var(--spacing-md);
+  }
+
+  .reading-filter-select {
+    min-width: 0;
+    width: 100%;
+  }
+}

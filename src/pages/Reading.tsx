@@ -18,6 +18,9 @@ import {
   getFrequencyInfoForQuestion,
   computeFrequencyByCategory,
 } from '@/utils/questionFrequency';
+import { BANK_META, QUESTION_BANKS, bankLabel } from '@/data/bankMeta';
+import { RichText } from '@/components/RichText';
+import { optionLabel } from '@/utils/questionUtils';
 import type { QuestionBank, Question } from '@/types';
 import './Reading.css';
 
@@ -41,16 +44,11 @@ export const Reading: React.FC = () => {
   const [frequencySyncResult, setFrequencySyncResult] = useState<'success' | { error: string } | null>(null);
   const [frequencyLastSyncedAt, setFrequencyLastSyncedAt] = useState<string | null>(null);
 
-  if (!currentUser) {
-    navigate('/');
-    return null;
-  }
-
   const availableYears = selectedBank !== 'favorites' ? getAvailableYears(selectedBank) : [];
   const availableCategories = selectedBank !== 'favorites' ? getAvailableCategories(selectedBank) : [];
 
   const bankQuestionCount = selectedBank !== 'favorites' ? getQuestions(selectedBank).length : 0;
-  const favoritesCount = getFavorites(currentUser.id).length;
+  const favoritesCount = currentUser ? getFavorites(currentUser.id).length : 0;
 
   const frequencyData = selectedBank !== 'favorites' ? getStoredFrequency(selectedBank) : null;
   const frequencyDisplayTime = frequencyData?.lastSyncedAt
@@ -60,12 +58,12 @@ export const Reading: React.FC = () => {
   const questions = useMemo(() => {
     let list: Question[];
     if (selectedBank === 'favorites') {
-      list = getFavorites(currentUser.id).map((f) => f.question);
+      list = currentUser ? getFavorites(currentUser.id).map((f) => f.question) : [];
     } else {
       list = getQuestions(selectedBank);
       if (!useFrequencyFilter && selectedYear) list = list.filter((q) => q.year === selectedYear);
       if (selectedCategory) list = list.filter((q) => q.category === selectedCategory);
-      const bankForFreq = selectedBank === 'primary' || selectedBank === 'intermediate' ? selectedBank : null;
+      const bankForFreq = selectedBank;
       const storedFreq = bankForFreq ? getStoredFrequency(bankForFreq) : null;
       if (useFrequencyFilter && storedFreq?.byCategory) {
         const idSet = new Set<string>();
@@ -97,7 +95,9 @@ export const Reading: React.FC = () => {
       seen.add(q.id);
       return true;
     });
-  }, [selectedBank, selectedYear, selectedCategory, currentUser.id, bankQuestionCount, favoritesCount, useFrequencyFilter, frequencyLastSyncedAt]);
+    // bankQuestionCount/favoritesCount/frequencyLastSyncedAt 為刻意的重算觸發器
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedBank, selectedYear, selectedCategory, currentUser, getFavorites, getQuestions, bankQuestionCount, favoritesCount, useFrequencyFilter, frequencyLastSyncedAt]);
 
   // 當題目列表變更時，預先計算哪些題目有圖片
   useEffect(() => {
@@ -108,6 +108,11 @@ export const Reading: React.FC = () => {
       setQuestionIdsWithImages(new Set());
     }
   }, [questions]);
+
+  if (!currentUser) {
+    navigate('/');
+    return null;
+  }
 
   const handleToggleFavorite = (question: Question) => {
     if (isFavorite(currentUser.id, question.id)) {
@@ -176,32 +181,22 @@ export const Reading: React.FC = () => {
           <Card className="bank-selector">
             <h3 className="sidebar-title">選擇題庫</h3>
             <div className="bank-buttons">
-              <Button
-                variant={selectedBank === 'primary' ? 'primary' : 'secondary'}
-                size="sm"
-                fullWidth
-                onClick={() => {
-                  setSelectedBank('primary');
-                  setSelectedYear('');
-                  setSelectedCategory('');
-                  setCurrentQuestion(null);
-                }}
-              >
-                初級題庫
-              </Button>
-              <Button
-                variant={selectedBank === 'intermediate' ? 'primary' : 'secondary'}
-                size="sm"
-                fullWidth
-                onClick={() => {
-                  setSelectedBank('intermediate');
-                  setSelectedYear('');
-                  setSelectedCategory('');
-                  setCurrentQuestion(null);
-                }}
-              >
-                中級題庫
-              </Button>
+              {QUESTION_BANKS.map((bank) => (
+                <Button
+                  key={bank}
+                  variant={selectedBank === bank ? 'primary' : 'secondary'}
+                  size="sm"
+                  fullWidth
+                  onClick={() => {
+                    setSelectedBank(bank);
+                    setSelectedYear('');
+                    setSelectedCategory('');
+                    setCurrentQuestion(null);
+                  }}
+                >
+                  {BANK_META[bank].shortName}（{getQuestions(bank).length}）
+                </Button>
+              ))}
               <Button
                 variant={selectedBank === 'favorites' ? 'primary' : 'secondary'}
                 size="sm"
@@ -366,8 +361,8 @@ export const Reading: React.FC = () => {
                     >
                       <span className="question-item-number">{index + 1}</span>
                       <span className="question-item-text">
-                        {question.question.substring(0, 50)}
-                        {question.question.length > 50 ? '...' : ''}
+                        {question.question.replace(/```[\w+-]*/g, '').replace(/\s+/g, ' ').substring(0, 60)}
+                        {question.question.length > 60 ? '…' : ''}
                       </span>
                       {freqInfo && (
                         <span className="question-item-frequency">
@@ -398,11 +393,18 @@ export const Reading: React.FC = () => {
                       {currentQuestion.type === 'multiple' && (
                         <span className="question-type-badge">[複選]</span>
                       )}
-                      <h2>{currentQuestion.question}</h2>
+                      <h2 className="question-detail-text">
+                        <RichText text={currentQuestion.question} />
+                      </h2>
+                      <p className="question-detail-bank">
+                        {bankLabel(currentQuestion.questionBank)}
+                        {currentQuestion.category ? `・${currentQuestion.category}` : ''}
+                        {currentQuestion.year ? `・${currentQuestion.year} 梯次` : ''}
+                      </p>
                       {useFrequencyFilter && frequencyData && (() => {
                         const freqInfo = getFrequencyInfoForQuestion(frequencyData, currentQuestion.id);
                         if (!freqInfo) return null;
-                        const categoryQuestions = selectedBank === 'primary' || selectedBank === 'intermediate'
+                        const categoryQuestions = selectedBank !== 'favorites'
                           ? getQuestions(selectedBank).filter((q) => q.category === currentQuestion.category)
                           : [];
                         const totalYearsInCategory = new Set(categoryQuestions.map((q) => q.year).filter(Boolean)).size;
@@ -461,7 +463,10 @@ export const Reading: React.FC = () => {
                           key={option.id}
                           className={`question-detail-option ${isCorrect ? 'correct' : ''}`}
                         >
-                          <span className="option-text">{option.text}</span>
+                          <span className="option-letter">{optionLabel(option.id)}</span>
+                          <span className="option-text">
+                            <RichText text={option.text} />
+                          </span>
                           {isCorrect && (
                             <span className="correct-badge">正確答案</span>
                           )}
@@ -472,19 +477,11 @@ export const Reading: React.FC = () => {
 
                   {currentQuestion.explanation && (
                     <div className="question-detail-explanation">
-                      <h4>解析：</h4>
-                      <p>{currentQuestion.explanation}</p>
+                      <h4>解析</h4>
+                      <RichText text={currentQuestion.explanation} />
                     </div>
                   )}
 
-                  {currentQuestion.year && (
-                    <div className="question-meta">
-                      <span>年份：{currentQuestion.year}</span>
-                      {currentQuestion.category && (
-                        <span>分類：{currentQuestion.category}</span>
-                      )}
-                    </div>
-                  )}
                 </Card>
               </motion.div>
             ) : (

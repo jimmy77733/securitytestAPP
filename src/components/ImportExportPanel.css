@@ -63,8 +63,8 @@
 }
 
 [data-theme="dark"] .export-filter-select {
-  color: #2C3E50;
-  background: #fff;
+  color: var(--color-text);
+  background: var(--color-card);
 }
 
 .export-confirm-modal .export-confirm-icon {
@@ -135,7 +135,7 @@
 
 .format-info-btn:hover {
   border-color: var(--color-primary);
-  background-color: rgba(52, 152, 219, 0.05);
+  background-color: var(--color-selected-bg);
   color: var(--color-primary);
 }
 
@@ -237,12 +237,12 @@
 }
 
 .import-result.success {
-  background-color: rgba(39, 174, 96, 0.1);
+  background-color: var(--color-correct-bg);
   border-color: var(--color-success);
 }
 
 .import-result.error {
-  background-color: rgba(231, 76, 60, 0.1);
+  background-color: var(--color-wrong-bg);
   border-color: var(--color-error);
 }
 
@@ -301,7 +301,7 @@
 }
 
 .stat-value.warning {
-  color: #F39C12;
+  color: var(--color-accent);
 }
 
 .result-errors {
@@ -369,7 +369,7 @@
 }
 
 .import-modal-icon {
-  color: #F39C12;
+  color: var(--color-accent);
   flex-shrink: 0;
 }
 
@@ -407,7 +407,7 @@
 
 .import-modal-diff-summary {
   display: block;
-  color: #F39C12;
+  color: var(--color-accent);
   margin-bottom: var(--spacing-xs);
 }
 
@@ -571,7 +571,7 @@
 
 .image-import-item.over-limit {
   border-color: var(--color-error);
-  background: rgba(231, 76, 60, 0.08);
+  background: var(--color-wrong-bg);
 }
 
 .image-import-filename {
@@ -589,7 +589,7 @@
   color: var(--color-error);
   padding: 2px 8px;
   border-radius: var(--radius-sm);
-  background: rgba(231, 76, 60, 0.15);
+  background: var(--color-wrong-bg);
 }
 
 .image-import-remove {
@@ -638,8 +638,8 @@
   gap: var(--spacing-sm);
   color: var(--color-error);
   font-size: 13px;
-  background: rgba(231, 76, 60, 0.08);
-  border-top: 1px solid rgba(231, 76, 60, 0.2);
+  background: var(--color-wrong-bg);
+  border-top: 1px solid var(--color-error);
 }
 
 .image-import-error-preview .image-import-error-content {
@@ -690,11 +690,11 @@
 }
 
 .image-manifest-sync-result .success-icon {
-  color: var(--color-success, #27ae60);
+  color: var(--color-success);
 }
 
 .image-manifest-sync-result .error-icon {
-  color: var(--color-error, #e74c3c);
+  color: var(--color-error);
 }
 
 /* 圖片清單同步 - 等待動畫 */

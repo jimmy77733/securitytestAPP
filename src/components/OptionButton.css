@@ -1,61 +1,67 @@
 .option-btn {
   width: 100%;
+  min-height: 56px;
   padding: var(--spacing-md) var(--spacing-lg);
   background-color: var(--color-card);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-md);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--spacing-md);
   cursor: pointer;
-  transition: all var(--transition-normal);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
   text-align: left;
-  font-size: 16px;
+  font-size: 17px;
+  line-height: 1.6;
   color: var(--color-text);
   font-family: inherit;
 }
 
-.option-btn:hover {
+.option-btn:hover:not(:disabled) {
   border-color: var(--color-primary);
-  background-color: rgba(52, 152, 219, 0.05);
+  background-color: var(--color-selected-bg);
+}
+
+.option-btn:disabled {
+  cursor: default;
+  opacity: 0.92;
 }
 
 .option-btn.selected {
   border-color: var(--color-primary);
-  background-color: rgba(52, 152, 219, 0.1);
-  box-shadow: var(--shadow-md);
+  background-color: var(--color-selected-bg);
+  box-shadow: var(--shadow-sm);
 }
 
 .option-btn.correct {
   border-color: var(--color-success);
-  background-color: rgba(39, 174, 96, 0.1);
+  background-color: var(--color-correct-bg);
 }
 
 .option-btn.wrong {
   border-color: var(--color-error);
-  background-color: rgba(231, 76, 60, 0.1);
+  background-color: var(--color-wrong-bg);
 }
 
 .option-btn.show-answer.correct {
   border-color: var(--color-success);
-  background-color: rgba(39, 174, 96, 0.15);
+  background-color: var(--color-correct-bg);
   font-weight: 600;
 }
 
 .option-indicator {
   flex-shrink: 0;
+  padding-top: 2px;
 }
 
-/* 單選按鈕（圓形） */
 .radio {
   width: 24px;
   height: 24px;
-  border: 2px solid var(--color-border);
+  border: 2px solid var(--color-text-light);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--transition-normal);
 }
 
 .radio.checked {
@@ -69,37 +75,45 @@
   border-radius: 50%;
 }
 
-/* 多選按鈕（方形） */
 .checkbox {
   width: 24px;
   height: 24px;
-  border: 2px solid var(--color-border);
+  border: 2px solid var(--color-text-light);
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--transition-normal);
   background-color: var(--color-card);
 }
 
 .checkbox.checked {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
-  color: white;
+  color: var(--color-on-primary);
+}
+
+.option-letter {
+  flex-shrink: 0;
+  font-weight: 800;
+  color: var(--color-primary);
+  min-width: 1.2em;
 }
 
 .option-text {
   flex: 1;
+  min-width: 0;
 }
 
 .correct-badge {
   background-color: var(--color-success);
-  color: white;
+  color: var(--color-on-success);
   padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: var(--radius-sm);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .wrong-icon {
@@ -107,3 +121,10 @@
   flex-shrink: 0;
 }
 
+@media (max-width: 480px) {
+  .option-btn {
+    padding: var(--spacing-md);
+    font-size: 16px;
+    gap: var(--spacing-sm);
+  }
+}

@@ -1,0 +1,103 @@
+.question-navigator {
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.question-navigator-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.question-navigator-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-weight: 700;
+}
+
+.question-navigator-legend {
+  display: inline-flex;
+  gap: var(--spacing-md);
+  font-size: 13px;
+  color: var(--color-text-light);
+}
+
+.legend-item::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+.legend-answered::before {
+  background: var(--color-primary);
+}
+
+.legend-unanswered::before {
+  background: var(--color-warning-bg);
+  border: 1px dashed var(--color-warning-border);
+}
+
+.question-navigator-filter {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.question-navigator-empty {
+  color: var(--color-text-light);
+  font-size: 14px;
+}
+
+.question-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.question-grid-item {
+  min-height: 46px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.question-grid-item:hover {
+  border-color: var(--color-primary);
+}
+
+.question-grid-item.answered {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.question-grid-item.unanswered {
+  background: var(--color-warning-bg);
+  border-style: dashed;
+  border-color: var(--color-warning-border);
+  color: var(--color-warning-text);
+}
+
+.question-grid-item.current {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 1px;
+}

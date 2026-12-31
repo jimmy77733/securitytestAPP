@@ -28,7 +28,7 @@ export const useImportedImagesStore = create<ImportedImagesState>((set, get) => 
     Object.values(prev).forEach((url) => {
       try {
         URL.revokeObjectURL(url);
-      } catch (_) {}
+      } catch { /* 忽略已失效的 object URL */ }
     });
     try {
       const ids = await getImportedImageIds();

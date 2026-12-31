@@ -1,6 +1,5 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import type { Question } from '../src/types';
 
 /**
  * 手動匯入題目輔助工具

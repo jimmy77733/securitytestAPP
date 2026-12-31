@@ -1,53 +1,63 @@
 /**
- * 題庫載入：從 src/data/banks/*.json 依前贅詞分檔載入
- * 執行 npm run load-questions 會將驗證後的題目寫入 banks/*.json，本檔僅負責載入
- * 支援格式：陣列 Question[] 或 { questions: Question[], questionGroups?: QuestionGroupContent[] }
+ * 題庫載入：從 src/data/banks/*.json 分檔載入四個內建題庫
+ * （primary 資安初級、intermediate 資安中級、ai1 AI 科目 1、ai3 AI 科目 3）。
+ * 支援格式：陣列 Question[] 或 { description?, questions: Question[], questionGroups?: QuestionGroupContent[] }
+ * 題目依 questionBank 欄位分庫；不屬於四庫的題目不載入（自訂題庫走匯入流程）。
  */
 
 import { loadQuestionBank } from '@/utils/questionLoader';
 import { useQuestionStore } from '@/store/questionStore';
-import type { Question, QuestionGroupContent } from '@/types';
+import { QUESTION_BANKS, isQuestionBank } from '@/data/bankMeta';
+import type { Question, QuestionBank, QuestionGroupContent } from '@/types';
 
-type BankModule = { default: Question[] | { questions: Question[]; questionGroups?: QuestionGroupContent[] } };
+type BankFile =
+  | Question[]
+  | { description?: string; questions: Question[]; questionGroups?: QuestionGroupContent[] };
 
-const bankModules = (import.meta as unknown as { glob: (p: string, o?: { eager?: boolean }) => Record<string, BankModule> }).glob(
-  './banks/*.json',
-  { eager: true }
-);
+type BankModule = { default: BankFile };
 
-function loadAllQuestionBanks(): void {
-  const allQuestions: Question[] = [];
+const bankModules = (
+  import.meta as unknown as {
+    glob: (p: string, o?: { eager?: boolean }) => Record<string, BankModule>;
+  }
+).glob('./banks/*.json', { eager: true });
+
+function loadAllQuestionBanks(): Record<QuestionBank, number> {
+  const byBank: Record<QuestionBank, Question[]> = {
+    primary: [],
+    intermediate: [],
+    ai1: [],
+    ai3: [],
+  };
   const { loadQuestionGroups } = useQuestionStore.getState();
 
-  for (const key of Object.keys(bankModules)) {
-    const mod = (bankModules as Record<string, BankModule>)[key];
-    const raw = (mod as { default: Question[] | { questions: Question[]; questionGroups?: QuestionGroupContent[] } })?.default;
-    let list: Question[];
+  // 依檔名排序，確保同庫題目順序穩定（整卷再依題號排序）
+  for (const key of Object.keys(bankModules).sort()) {
+    const raw = bankModules[key]?.default;
+    let list: Question[] = [];
     if (Array.isArray(raw)) {
       list = raw;
     } else if (raw && typeof raw === 'object' && Array.isArray(raw.questions)) {
       list = raw.questions;
-      if (raw.questionGroups?.length) {
-        loadQuestionGroups(raw.questionGroups);
-      }
-    } else {
-      list = [];
+      if (raw.questionGroups?.length) loadQuestionGroups(raw.questionGroups);
     }
-    if (list.length) {
-      allQuestions.push(...list);
+    for (const question of list) {
+      if (isQuestionBank(question.questionBank)) {
+        byBank[question.questionBank].push(question);
+      } else {
+        console.warn(`題目 ${question.id} 的 questionBank「${question.questionBank}」不在四庫內，已略過`);
+      }
     }
   }
 
-  const primary = allQuestions.filter((q) => q.questionBank === 'primary');
-  const intermediate = allQuestions.filter((q) => q.questionBank === 'intermediate');
+  const counts = {} as Record<QuestionBank, number>;
+  for (const bank of QUESTION_BANKS) {
+    loadQuestionBank(bank, byBank[bank]);
+    counts[bank] = byBank[bank].length;
+  }
 
-  loadQuestionBank('primary', primary);
-  loadQuestionBank('intermediate', intermediate);
-
-  console.log('題庫載入完成:', {
-    primary: primary.length,
-    intermediate: intermediate.length,
-  });
+  console.log('題庫載入完成:', counts);
+  return counts;
 }
 
 export { loadAllQuestionBanks };

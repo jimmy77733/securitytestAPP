@@ -49,11 +49,11 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  background: var(--color-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--color-on-primary);
   margin-bottom: var(--spacing-sm);
 }
 
@@ -101,12 +101,12 @@
 
 .icon-btn:hover {
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-on-primary);
 }
 
 .icon-btn-danger:hover {
   background-color: var(--color-error);
-  color: white;
+  color: var(--color-on-error);
 }
 
 .user-card-add-btn {
@@ -124,7 +124,7 @@
 .user-card-add-btn:hover {
   border-color: var(--color-primary);
   color: var(--color-primary);
-  background-color: rgba(52, 152, 219, 0.05);
+  background-color: var(--color-selected-bg);
 }
 
 .user-card-add {
