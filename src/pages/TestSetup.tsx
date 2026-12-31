@@ -163,7 +163,8 @@ export const TestSetup: React.FC = () => {
             {meta
               ? `${meta.description}・模考規格 ${meta.examQuestions} 題／${meta.examMinutes} 分鐘・${PASS_SCORE} 分及格・${meta.sourceNote}`
               : `自訂題庫・${PASS_SCORE} 分及格`}
-            {bank === 'primary' && '（初級模考以 50 題／75 分鐘計時）'}
+            {(bank === 'primary' || bank === 'ai_primary1' || bank === 'ai_primary2') &&
+              '（初級模考以 50 題／75 分鐘計時）'}
           </p>
 
           {setupMessage && (

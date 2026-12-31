@@ -1,8 +1,9 @@
 /**
- * 題庫載入：從 src/data/banks/*.json 分檔載入四個內建題庫
- * （primary 資安初級、intermediate 資安中級、ai1 AI 科目 1、ai3 AI 科目 3）。
+ * 題庫載入：從 src/data/banks/*.json 分檔載入六個內建題庫
+ * （primary 資安初級、intermediate 資安中級、ai_primary1 AI 初級科目 1、
+ * ai_primary2 AI 初級科目 2、ai1 AI 中級科目 1、ai3 AI 中級科目 3）。
  * 支援格式：陣列 Question[] 或 { description?, questions: Question[], questionGroups?: QuestionGroupContent[] }
- * 題目依 questionBank 欄位分庫；不屬於四庫的題目不載入（自訂題庫走匯入流程）。
+ * 題目依 questionBank 欄位分庫；不屬於六庫的題目不載入（自訂題庫走匯入流程）。
  */
 
 import { loadQuestionBank } from '@/utils/questionLoader';
@@ -26,6 +27,8 @@ function loadAllQuestionBanks(): Record<QuestionBank, number> {
   const byBank: Record<QuestionBank, Question[]> = {
     primary: [],
     intermediate: [],
+    ai_primary1: [],
+    ai_primary2: [],
     ai1: [],
     ai3: [],
   };
@@ -45,7 +48,7 @@ function loadAllQuestionBanks(): Record<QuestionBank, number> {
       if (isQuestionBank(question.questionBank)) {
         byBank[question.questionBank].push(question);
       } else {
-        console.warn(`題目 ${question.id} 的 questionBank「${question.questionBank}」不在四庫內，已略過`);
+        console.warn(`題目 ${question.id} 的 questionBank「${question.questionBank}」不在六庫內，已略過`);
       }
     }
   }

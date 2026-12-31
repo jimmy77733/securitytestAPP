@@ -670,7 +670,7 @@ export const ImportExportPanel: React.FC<ImportExportPanelProps> = ({
               <p><strong>必填欄位：</strong></p>
               <ul>
                 <li><code>id</code>：題目唯一識別碼（建議含題庫、年份等，例：q_primary_108-2_1）</li>
-                <li><code>questionBank</code>：題庫類型，四個內建題庫為 <code>primary</code>（資安初級）/ <code>intermediate</code>（資安中級）/ <code>ai1</code>（AI 中級科目 1）/ <code>ai3</code>（AI 中級科目 3），或自訂題庫代碼；匯入時須與目前選取的目標題庫一致，不一致會被擋下並提示切換</li>
+                <li><code>questionBank</code>：題庫類型，六個內建題庫為 <code>primary</code>（資安初級）/ <code>intermediate</code>（資安中級）/ <code>ai_primary1</code>（AI 初級科目 1）/ <code>ai_primary2</code>（AI 初級科目 2）/ <code>ai1</code>（AI 中級科目 1）/ <code>ai3</code>（AI 中級科目 3），或自訂題庫代碼；匯入時須與目前選取的目標題庫一致，不一致會被擋下並提示切換</li>
                 <li><code>type</code>：題型（single 單選 / multiple 複選）</li>
                 <li><code>question</code>、<code>options</code>、<code>correctAnswers</code></li>
               </ul>
@@ -691,6 +691,7 @@ export const ImportExportPanel: React.FC<ImportExportPanelProps> = ({
                 <li><strong>題組題：</strong>中級題目可設 <code>questionGroupId</code>（例：<code>&quot;1&quot;</code> 表示題組 1）；同一題庫、科目、年份的題組需在該題庫 JSON 內提供 <code>questionGroups</code> 陣列，每筆含 <code>groupKey</code>（格式為 questionBank_科目_梯次_題組編號，例：<code>intermediate_資訊安全防護實務_108_1</code>）、<code>contentText</code>（選填）、<code>imageIds</code>（題組圖片 ID 清單）。題組圖片檔名為 <code>{"{imageId}"}.png</code>，置於 <code>public/question-images/</code>，作答時會顯示「顯示題組題目」按鈕並可依序查看題組圖片。中級題庫可採「單一物件」格式：<code>{'{"description":"（選填）","questionGroups":[...],"questions":[...]}'}</code>，同一檔案內僅能有一組 <code>description</code>／<code>questionGroups</code>／<code>questions</code>，多科目時請合併 <code>questionGroups</code> 與 <code>questions</code> 陣列（參考 <code>src/data/banks/q_intermediate_108-1.json</code>）</li>
                 <li><strong>初階題目 ID 區分科目：</strong>為避免題目圖片錯用，初階題目若 <code>category</code> 為「資訊安全管理概論」請在 id 尾號前加 <code>_m_</code>（例：<code>q_primary_114-1_m_5</code>），若為「資訊安全技術概論」請加 <code>_s_</code>（例：<code>q_primary_113-2_s_1</code>）</li>
                 <li><strong>中級題目 ID 區分科目：</strong>中級題目若 <code>category</code> 為「資訊安全防護實務」請在 id 尾號前加 <code>_p_</code>（例：<code>q_intermediate_108-1_p_1</code>），若為「資訊安全規劃實務」請加 <code>_o_</code>（例：<code>q_intermediate_108-1_o_1</code>）</li>
+                <li><strong>AI 初級題目 ID：</strong>科目 1 用 <code>q_ai_primary1_梯次_題號</code>（例：<code>q_ai_primary1_115-1_1</code>），科目 2 用 <code>q_ai_primary2_梯次_題號</code>（例：<code>q_ai_primary2_115-1_1</code>）</li>
                 <li><strong>AI 中級題目 ID：</strong>科目 1 用 <code>q_ai1_梯次_題號</code>（例：<code>q_ai1_115-1_1</code>），科目 3 用 <code>q_ai3_梯次_題號</code>（例：<code>q_ai3_115-1_1</code>）</li>
               </ul>
             </div>

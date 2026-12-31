@@ -17,7 +17,7 @@
   --redpen: #d9381e; --redpen-soft: #fbe3dc;
   --stamp-pass: #0e7c5b; --stamp-pass-soft: #ddf0e6;
   --margin-line: #e8a49a; --code-bg: #17202b; --code-ink: #e8edf2;
-  --subj-security: #0f766e; --subj-ai1: #c2610c; --subj-ai3: #9d2c5a; --subj-basic: #5a6472;
+  --subj-security: #0f766e; --subj-ai-p1: #2563eb; --subj-ai-p2: #7c3aed; --subj-ai1: #c2610c; --subj-ai3: #9d2c5a; --subj-basic: #5a6472;
   --dock-bg: rgb(43 29 14 / 0.93); --dock-ink: #f6ecd8;
   --glass-bg: rgb(250 240 220 / 0.88);
   --noise-opacity: 0.028;
@@ -52,7 +52,7 @@
   --redpen: #ff7a5c; --redpen-soft: #47241b;
   --stamp-pass: #4cc79a; --stamp-pass-soft: #1d3a2c;
   --margin-line: #7a453c; --code-bg: #17110c; --code-ink: #e8edf2;
-  --subj-security: #2dd4bf; --subj-ai1: #f59e0b; --subj-ai3: #f472b6; --subj-basic: #d3bd9f;
+  --subj-security: #2dd4bf; --subj-ai-p1: #60a5fa; --subj-ai-p2: #a78bfa; --subj-ai1: #f59e0b; --subj-ai3: #f472b6; --subj-basic: #d3bd9f;
   --dock-bg: rgb(20 13 8 / 0.9); --dock-ink: #f3e6cf;
   --glass-bg: rgb(42 28 16 / 0.84);
   --noise-opacity: 0.04;

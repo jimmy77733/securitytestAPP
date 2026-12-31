@@ -66,8 +66,8 @@ export const Home: React.FC = () => {
 
   const selectedBank = getBankById(selectedBankId);
   const bankValue = selectedBank?.value || selectedBankId;
-  const primaryMeta = BANK_META.primary;
-  const primaryLatest = latestByBank.get('primary') ?? null;
+  // 附件清單的非目標場次題庫入口：資安初級與 AI 初級兩科
+  const attachBanks: QuestionBank[] = ['primary', 'ai_primary1', 'ai_primary2'];
 
   // 今日建議：優先尚未測驗的場次，否則最近分數最低者（主結論＋一個主行動）
   const suggested: ExamSession =
@@ -100,7 +100,7 @@ export const Home: React.FC = () => {
         <div className="home-topline">
           <div>
             <p className="label-tag">IPAS Mock Exam・答題卡工作桌</p>
-            <h1 className="page-title">題庫練習</h1>
+            <h1 className="page-title">塗卡練習室</h1>
           </div>
           <div className="home-user-actions">
             <span className="home-user-chip">
@@ -148,7 +148,7 @@ export const Home: React.FC = () => {
           <button type="button" className="home-attach-row" onClick={() => navigate('/reading')}>
             <span className="home-attach-main">
               <span className="home-attach-name">閱讀模式</span>
-              <span className="home-attach-desc">瀏覽四個題庫的題目、解析與收藏，正解以螢光劃記標示</span>
+              <span className="home-attach-desc">瀏覽六個題庫的題目、解析與收藏，正解以螢光劃記標示</span>
             </span>
             <ArrowRight size={19} aria-hidden="true" />
           </button>
@@ -159,24 +159,38 @@ export const Home: React.FC = () => {
             </span>
             <ArrowRight size={19} aria-hidden="true" />
           </button>
-          <button type="button" className="home-attach-row" onClick={() => startBank('primary')}>
-            <span className="home-attach-main">
-              <span className="home-attach-name">
-                <span className="home-attach-tab" style={{ background: SUBJECT_COLOR.primary }}>
-                  {primaryMeta.shortName}
+          {attachBanks.map((bank) => {
+            const meta = BANK_META[bank];
+            const latest = latestByBank.get(bank) ?? null;
+            return (
+              <button
+                key={bank}
+                type="button"
+                className="home-attach-row"
+                onClick={() => startBank(bank)}
+              >
+                <span className="home-attach-main">
+                  <span className="home-attach-name">
+                    <span
+                      className="home-attach-tab"
+                      style={{ background: SUBJECT_COLOR[bank] }}
+                    >
+                      {meta.shortName}
+                    </span>
+                    {meta.name}
+                  </span>
+                  <span className="home-attach-desc mono">
+                    {meta.description}・題庫共 {(questionBanks[bank] ?? []).length} 題・模考{' '}
+                    {meta.examQuestions} 題／{meta.examMinutes} 分鐘・
+                    {latest
+                      ? `最近一次 ${latest.score} 分（${latest.passed ? '及格' : '未及格'}）・${formatDate(latest.completedAt)}`
+                      : '尚未測驗'}
+                  </span>
                 </span>
-                {primaryMeta.name}
-              </span>
-              <span className="home-attach-desc mono">
-                {primaryMeta.description}・題庫共 {(questionBanks.primary ?? []).length} 題・模考{' '}
-                {primaryMeta.examQuestions} 題／{primaryMeta.examMinutes} 分鐘・
-                {primaryLatest
-                  ? `最近一次 ${primaryLatest.score} 分（${primaryLatest.passed ? '及格' : '未及格'}）・${formatDate(primaryLatest.completedAt)}`
-                  : '尚未測驗'}
-              </span>
-            </span>
-            <ArrowRight size={19} aria-hidden="true" />
-          </button>
+                <ArrowRight size={19} aria-hidden="true" />
+              </button>
+            );
+          })}
         </PaperSheet>
 
         <PaperSheet className="home-manage" ariaLabel="題庫管理">

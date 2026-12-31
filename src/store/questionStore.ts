@@ -13,6 +13,8 @@ interface QuestionState {
   questionBanks: {
     primary: Question[];
     intermediate: Question[];
+    ai_primary1: Question[];
+    ai_primary2: Question[];
     ai1: Question[];
     ai3: Question[];
     [key: string]: Question[]; // 支援自定義題庫
@@ -38,12 +40,12 @@ interface QuestionState {
 }
 
 function emptyBanks(): QuestionState['questionBanks'] {
-  return { primary: [], intermediate: [], ai1: [], ai3: [] };
+  return { primary: [], intermediate: [], ai_primary1: [], ai_primary2: [], ai1: [], ai3: [] };
 }
 
 /**
- * 舊版 localStorage 只有 primary / intermediate 兩庫：
- * 合併時補上 ai1 / ai3 空陣列（之後由題庫載入填入），
+ * 舊版 localStorage 可能只有部分內建庫（primary / intermediate，或再加 ai1 / ai3）：
+ * 合併時補上缺少的內建庫空陣列（ai_primary1 / ai_primary2 等，之後由題庫載入填入），
  * 自訂題庫與既有兩庫內容原樣保留。
  */
 function mergePersistedBanks(
@@ -148,7 +150,7 @@ export const useQuestionStore = create<QuestionState>()(
     }),
     {
       name: 'question-storage',
-      version: 2,
+      version: 3,
       partialize: (state) => ({ questionBanks: state.questionBanks }),
       migrate: (persistedState) => {
         const state = (persistedState ?? {}) as { questionBanks?: Record<string, Question[]> };
