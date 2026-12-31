@@ -1,0 +1,159 @@
+import type { OrderMode, QuestionBank, TestMode } from '@/types';
+
+/** iPAS 及格門檻（分） */
+export const PASS_SCORE = 70;
+
+export interface BankMeta {
+  id: QuestionBank;
+  name: string;
+  shortName: string;
+  description: string;
+  /** 模考規格：題數 */
+  examQuestions: number;
+  /** 模考規格：分鐘數 */
+  examMinutes: number;
+  /**
+   * 科目（category）選項；null 表示題庫本身即單一科目，不需選科目。
+   * 篩選值以題目 category 欄位為準，這裡是已知科目的顯示順序與短標籤。
+   */
+  subjects: Array<{ category: string; shortLabel: string }> | null;
+  sourceNote: string;
+}
+
+export const BANK_META: Record<QuestionBank, BankMeta> = {
+  primary: {
+    id: 'primary',
+    name: '資訊安全工程師初級',
+    shortName: '資安初級',
+    description: '資訊安全管理概論、資訊安全技術概論',
+    examQuestions: 50,
+    examMinutes: 75,
+    subjects: [
+      { category: '資訊安全管理概論', shortLabel: '管理概論' },
+      { category: '資訊安全技術概論', shortLabel: '技術概論' },
+    ],
+    sourceNote: 'iPAS 官方公告試題，108-2～115-2',
+  },
+  intermediate: {
+    id: 'intermediate',
+    name: '資訊安全工程師中級',
+    shortName: '資安中級',
+    description: '資訊安全規劃實務、資訊安全防護實務',
+    examQuestions: 40,
+    examMinutes: 90,
+    subjects: [
+      { category: '資訊安全規劃實務', shortLabel: '規劃實務' },
+      { category: '資訊安全防護實務', shortLabel: '防護實務' },
+    ],
+    sourceNote: 'iPAS 官方公告試題，108-1～115-2',
+  },
+  ai1: {
+    id: 'ai1',
+    name: 'AI 應用規劃師中級科目 1 人工智慧技術應用與規劃',
+    shortName: 'AI 科目 1',
+    description: '人工智慧技術應用與規劃',
+    examQuestions: 50,
+    examMinutes: 90,
+    subjects: null,
+    sourceNote: 'iPAS 官方公告試題，114-2～115-2',
+  },
+  ai3: {
+    id: 'ai3',
+    name: 'AI 應用規劃師中級科目 3 機器學習技術與應用',
+    shortName: 'AI 科目 3',
+    description: '機器學習技術與應用',
+    examQuestions: 50,
+    examMinutes: 90,
+    subjects: null,
+    sourceNote: 'iPAS 官方公告試題，114-2～115-2',
+  },
+};
+
+/** 四個內建題庫，顯示順序固定 */
+export const QUESTION_BANKS: QuestionBank[] = ['primary', 'intermediate', 'ai1', 'ai3'];
+
+export function isQuestionBank(value: unknown): value is QuestionBank {
+  return value === 'primary' || value === 'intermediate' || value === 'ai1' || value === 'ai3';
+}
+
+/** 題庫顯示名稱；自訂題庫或舊資料未知值直接回傳原值，確保舊紀錄照常顯示 */
+export function bankLabel(bank: string): string {
+  return isQuestionBank(bank) ? BANK_META[bank].shortName : bank;
+}
+
+export function bankFullName(bank: string): string {
+  return isQuestionBank(bank) ? BANK_META[bank].name : bank;
+}
+
+/** 模考規格文字，例：「40 題／90 分鐘」；自訂題庫回傳 null */
+export function examSpecLabel(bank: string): string | null {
+  if (!isQuestionBank(bank)) return null;
+  const meta = BANK_META[bank];
+  return `${meta.examQuestions} 題／${meta.examMinutes} 分鐘`;
+}
+
+/**
+ * 目標考試場次（首頁倒數卡片）。
+ * 資安中級只考規劃實務一科（2027-04-24 上午場），
+ * 因此卡片對應 intermediate 題庫並預選規劃實務科目。
+ */
+export interface ExamSession {
+  id: string;
+  title: string;
+  bank: QuestionBank;
+  category?: string;
+  dateTime: Date;
+  timeLabel: string;
+}
+
+export const EXAM_SESSIONS: ExamSession[] = [
+  {
+    id: 'security-planning',
+    title: '資安中級・資訊安全規劃實務',
+    bank: 'intermediate',
+    category: '資訊安全規劃實務',
+    dateTime: new Date(2027, 3, 24, 9, 0),
+    timeLabel: '2027-04-24 09:00',
+  },
+  {
+    id: 'ai1-session',
+    title: 'AI 應用規劃師中級・科目 1',
+    bank: 'ai1',
+    dateTime: new Date(2027, 3, 24, 13, 30),
+    timeLabel: '2027-04-24 13:30',
+  },
+  {
+    id: 'ai3-session',
+    title: 'AI 應用規劃師中級・科目 3',
+    bank: 'ai3',
+    dateTime: new Date(2027, 3, 24, 15, 30),
+    timeLabel: '2027-04-24 15:30',
+  },
+];
+
+/** 距考試日的天數（以本地日期計算，考試當天為 0，過後為負數） */
+export function daysUntilExam(dateTime: Date, now: Date = new Date()): number {
+  const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  return Math.round((startOfDay(dateTime) - startOfDay(now)) / 86400000);
+}
+
+
+/**
+ * 計時規則：
+ * - 模擬考試（exam）：倒數計時，時間到自動交卷。
+ *   整卷用官方規格分鐘數；隨機練習依題數比例換算（無條件進位，至少 1 分鐘）。
+ * - 即時檢誤（training）：不倒數、不自動交卷，只顯示已用時間。
+ * - 自訂題庫無官方規格，不倒數。
+ */
+export function computeTimeLimitSec(
+  bank: string,
+  mode: TestMode,
+  orderMode: OrderMode,
+  questionCount: number
+): number | null {
+  if (mode !== 'exam' || !isQuestionBank(bank)) return null;
+  const meta = BANK_META[bank];
+  if (orderMode === 'full') return meta.examMinutes * 60;
+  const minutes = Math.max(1, Math.ceil((meta.examMinutes * questionCount) / meta.examQuestions));
+  return minutes * 60;
+}

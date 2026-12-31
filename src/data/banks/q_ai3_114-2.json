@@ -1,0 +1,1515 @@
+{
+  "description": "114年度第2梯次中級AI應用規劃師能力鑑定試題 - 科目3:機器學習技術與應用",
+  "questionGroups": [
+    {
+      "groupKey": "ai3_機器學習技術與應用_114-2_1",
+      "contentText": "鐵達尼號 MLP 題組（第 48~50 題共用）：以 Keras Sequential 建立多層感知機預測鐵達尼號乘客存活，前導程式載入 titanic_train.csv 與 titanic_test.csv 並做特徵標準化。\n```python\nimport numpy as np\nimport pandas as pd\nfrom keras import Sequential\nfrom keras.layers import Input, Dense\n\nnp.random.seed(123)\ndf_train = pd.read_csv(\"titanic_train.csv\")\ndf_test = pd.read_csv(\"titanic_test.csv\")\n```",
+      "imageIds": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_ai3_114-2_1",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某零售企業建立一個銷售預測模型，希望評估該模型在不同月份的新資料上，是否仍能維持穩定的預測表現。資料科學團隊計畫利用統計方法檢驗模型對未觀察資料的適應能力與泛化效果。下列哪一種方法最適合用於此目的？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "F 檢定（F-test）"
+        },
+        {
+          "id": "opt_b",
+          "text": "交叉驗證（Cross-Validation）"
+        },
+        {
+          "id": "opt_c",
+          "text": "配對樣本 t 檢定（Paired-sample t-test）"
+        },
+        {
+          "id": "opt_d",
+          "text": "卡方檢定（Chi-square Test）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "交叉驗證把資料輪流切成訓練與驗證子集，讓模型在未參與訓練的資料上被評估，能估計面對新月份資料時的泛化表現與穩定度。F 檢定、t 檢定與卡方檢定是假設檢定工具，不直接衡量預測模型對未觀察資料的表現。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_2",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "在建立迴歸或分類模型時，若希望避免模型過度擬合（Overfitting），可透過加入正則化項以限制模型的複雜度。其中，L1 正則化（Lasso）的主要效果為何？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "增加模型參數的數量，以提升表現靈活度"
+        },
+        {
+          "id": "opt_b",
+          "text": "強化梯度穩定性，避免參數更新過度震盪"
+        },
+        {
+          "id": "opt_c",
+          "text": "產生稀疏模型（Sparse Model），使部分參數權重收斂為零"
+        },
+        {
+          "id": "opt_d",
+          "text": "提高學習率（Learning Rate），加速模型收斂速度"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "L1 正則化懲罰權重絕對值之和 λΣ|wᵢ|，其幾何限制帶有尖角，最優解容易落在座標軸上，使部分權重恰好為 0，形成稀疏模型並兼具特徵選擇效果。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_3",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "在訓練非線性模型時，若目標函數為非凸函數（Non-convex Function），演算法在參數更新過程中可能出現多個極值點，導致最佳化結果不穩定。請問此時最可能發生下列哪一種情況？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "梯度消失"
+        },
+        {
+          "id": "opt_b",
+          "text": "資料過少"
+        },
+        {
+          "id": "opt_c",
+          "text": "局部最優解"
+        },
+        {
+          "id": "opt_d",
+          "text": "過擬合"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "非凸函數有多個局部極小值與鞍點，梯度下降從不同起點出發可能停在不同的局部最優解，結果因此不穩定。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_4",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "在執行 DBSCAN（Density-Based Spatial Clustering of Applications with Noise）群集分析時，若某資料點鄰域內的樣本數不足以形成核心點（Core Point），且該點未被任何核心點的鄰域所包含，也未與其他群集形成密度可達關係（Density Reachability），此資料點最終將被歸類為哪一種類型？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "鄰近點（Neighbor Point）"
+        },
+        {
+          "id": "opt_b",
+          "text": "雜訊點（Noise Point）"
+        },
+        {
+          "id": "opt_c",
+          "text": "邊界點（Border Point）"
+        },
+        {
+          "id": "opt_d",
+          "text": "潛在點（Potential Point）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "DBSCAN 中，鄰域樣本數不足 MinPts 者不是核心點；若又不落在任何核心點的 ε 鄰域內（非密度可達），就被歸為雜訊點（離群點）。落在核心點鄰域內但自身鄰域不足者才是邊界點。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_5",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某智慧製造公司開發一套影像辨識系統，用於自動檢測生產線上的瑕疵產品。系統採用卷積神經網路（Convolutional Neural Network, CNN）作為主要模型架構，其中第一層卷積層（Convolutional Layer）主要負責的功能為下列何者？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "自動提取輸入影像中的局部特徵"
+        },
+        {
+          "id": "opt_b",
+          "text": "降低影像維度以加速運算效率"
+        },
+        {
+          "id": "opt_c",
+          "text": "增加神經元與參數數量以提升模型容量"
+        },
+        {
+          "id": "opt_d",
+          "text": "整合所有特徵並輸出最終分類結果"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "第一層卷積層以卷積核在影像上滑動，擷取邊緣、線條、紋理等局部特徵；降維是池化層的工作，整合特徵輸出分類則是全連接層。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_6",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某智慧城市團隊開發一套交通監控系統，用於即時辨識路口監視器影像中的車輛與行人。團隊比較後發現，卷積神經網路（Convolutional Neural Network, CNN）在訓練與推論效率上，明顯優於傳統的全連接神經網路（Fully Connected Neural Network, FCNN）。請問下列何者為主要原因？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "CNN 能自動學習影像的旋轉與比例不變性"
+        },
+        {
+          "id": "opt_b",
+          "text": "CNN 可直接跳過人工特徵提取步驟進行分類"
+        },
+        {
+          "id": "opt_c",
+          "text": "CNN 透過區域感知（Local Receptive Field）與參數共享（Parameter Sharing）機制，降低模型參數量與運算複雜度"
+        },
+        {
+          "id": "opt_d",
+          "text": "CNN 捨棄激勵函數（Activation Function），以加快運算速度"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "CNN 的局部感受野只連接小區域、參數共享讓同一卷積核在整張圖重複使用，參數量與運算量遠低於全連接網路，訓練與推論因此更有效率。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_7",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "下列哪一種應用最適合採用長短期記憶網路（Long Short-Term Memory, LSTM）模型？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "預測未來七天的電力需求變化趨勢"
+        },
+        {
+          "id": "opt_b",
+          "text": "辨識監視影像中不同類別的物件"
+        },
+        {
+          "id": "opt_c",
+          "text": "將大量顧客資料依相似特徵自動分群"
+        },
+        {
+          "id": "opt_d",
+          "text": "將高維度的感測器資料壓縮成低維表示"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "電力需求是時間序列，未來值依賴過去的趨勢與週期；LSTM 的記憶單元與閘門能保留長期依賴，適合這類序列預測。影像辨識適合 CNN，分群與降維則屬非監督學習範疇。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_8",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "資訊增益（Information Gain）常用於衡量特徵對分類結果的不確定性貢獻程度，並據以進行特徵選擇。此方法主要應用於下列哪一類模型架構中？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "使用 L1 正則化進行特徵篩選的線性模型"
+        },
+        {
+          "id": "opt_b",
+          "text": "利用激活函數（Activation Function）進行特徵擷取的深度神經網路"
+        },
+        {
+          "id": "opt_c",
+          "text": "透過核函數（Kernel Function）將特徵映射至高維空間的分類模型"
+        },
+        {
+          "id": "opt_d",
+          "text": "透過遞迴分裂方式建立分類規則的決策樹模型"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "資訊增益衡量以某特徵切分後熵（不確定性）下降的程度，是 ID3 等決策樹遞迴選擇切分特徵的準則。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_9",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "在建構以距離為基礎的機器學習模型（如 KNN、SVM）時，下列哪一項資料前處理方式最為關鍵？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "進行特徵縮放（Feature Scaling），使各特徵變數具有相似的數值範圍"
+        },
+        {
+          "id": "opt_b",
+          "text": "將連續型特徵變數轉換為類別型變數"
+        },
+        {
+          "id": "opt_c",
+          "text": "以平均值或中位數進行缺失值補齊"
+        },
+        {
+          "id": "opt_d",
+          "text": "進行隨機抽樣以平衡資料筆數"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "KNN、SVM 等距離型模型以歐氏距離等計算相似度，量級大的特徵會主導距離；先做特徵縮放讓各特徵範圍相近，距離才有意義。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_10",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "下列哪一種應用情境最適合導入 AutoML，以提升模型開發效率？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "公司已有完整的 MLOps 平台與資深資料科學團隊，模型更新採固定流程"
+        },
+        {
+          "id": "opt_b",
+          "text": "製造部門的生產良率模型已長期穩定運作，只需定期調整參數"
+        },
+        {
+          "id": "opt_c",
+          "text": "行銷部門希望在短時間內比較多種顧客流失預測模型，缺乏專職工程師與時間進行手動建模"
+        },
+        {
+          "id": "opt_d",
+          "text": "財務部門正在開發高度客製化的信用風險評估模型，需要精細控制特徵工程與演算法細節"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "AutoML 自動搜尋模型與超參數，適合缺乏專職工程師、需要快速比較多種模型的情境；高度客製化或已有成熟 MLOps 流程的專案，自動化的效益相對有限。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_11",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "相較於 Grid Search，Random Search 在超參數調整上具備哪一項主要優勢？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "可自動產生模型架構"
+        },
+        {
+          "id": "opt_b",
+          "text": "可使用更大的訓練集"
+        },
+        {
+          "id": "opt_c",
+          "text": "避免模型過擬合"
+        },
+        {
+          "id": "opt_d",
+          "text": "能更有效率搜尋高維參數空間"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "高維超參數空間中，Random Search 以隨機抽樣探索更多不同取值組合，不像 Grid Search 把預算浪費在不重要維度的重複組合上，通常更有效率。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_12",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某智慧製造公司開發一套設備故障預測系統，利用感測器資料訓練深度神經網路（Deep Neural Network, DNN）模型，以提前偵測異常運作跡象。在訓練過程中，團隊發現模型收斂速度不穩定：有時過快導致過擬合，有時又遲遲無法達到最佳準確率。開發團隊可以藉由調整下列哪一項超參數（Hyperparameter）以改善此問題？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "每個神經元的輸出結果"
+        },
+        {
+          "id": "opt_b",
+          "text": "損失函數（Loss Function）在訓練過程中的梯度變化值（Gradient）"
+        },
+        {
+          "id": "opt_c",
+          "text": "學習率（Learning Rate），控制模型權重更新的速度"
+        },
+        {
+          "id": "opt_d",
+          "text": "模型在訓練後產生的權重值"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "學習率決定每次權重更新的步伐大小：太大致震盪或過快擬合雜訊，太小則收斂緩慢；收斂不穩定時優先調整學習率。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_13",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "標籤偏差（Label Bias）通常是因為什麼原因造成？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "訓練資料量過大"
+        },
+        {
+          "id": "opt_b",
+          "text": "標記資料本身帶有主觀偏見"
+        },
+        {
+          "id": "opt_c",
+          "text": "模型結構設計不當"
+        },
+        {
+          "id": "opt_d",
+          "text": "特徵數量設定過多"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "標籤偏差來自標記者的主觀判斷或標註規範本身帶有偏見，使訓練標籤系統性偏離真實情況，模型會學到這些偏見。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_14",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "下列哪一種 AI 應用情境中，模型的可解釋性（Explainability）最為關鍵？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "電商平台利用深度學習模型預測用戶的下一次購買時間，以優化推播行銷策略"
+        },
+        {
+          "id": "opt_b",
+          "text": "新創公司使用機器學習演算法自動調整廣告出價策略，以提升點擊轉換率"
+        },
+        {
+          "id": "opt_c",
+          "text": "醫院導入 AI 模型分析病患影像並給出腫瘤惡性可能性，作為臨床醫師診斷依據"
+        },
+        {
+          "id": "opt_d",
+          "text": "銀行導入 AI 模型預測客戶流失率，並自動推薦留客優惠方案"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "醫療診斷直接影響病患處置，醫師需要理解模型判斷依據才能負責地採用，可解釋性最關鍵；行銷推播、廣告出價等錯誤成本較低，較能接受黑箱模型。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_15",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "在線性迴歸模型中，若 R² 值為 0.85，其意義為何？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "模型準確率為 85%"
+        },
+        {
+          "id": "opt_b",
+          "text": "85% 的變異可被模型解釋"
+        },
+        {
+          "id": "opt_c",
+          "text": "預測誤差為 15%"
+        },
+        {
+          "id": "opt_d",
+          "text": "模型有 85% 的信心水準"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "R² = 1 − SS_res/SS_tot，表示目標變數總變異中被模型解釋的比例；R²=0.85 即 85% 的變異可由模型解釋，不是準確率或信心水準。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_16",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "在二元分類問題中，若精確率（Precision）為 0.8，召回率（Recall）為 0.6，則 F1 分數（F1 Score）為何？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "0.686"
+        },
+        {
+          "id": "opt_b",
+          "text": "0.700"
+        },
+        {
+          "id": "opt_c",
+          "text": "0.720"
+        },
+        {
+          "id": "opt_d",
+          "text": "0.750"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "F1 為精確率與召回率的調和平均：F1 = 2×0.8×0.6/(0.8+0.6) = 0.96/1.4 ≈ 0.686。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_17",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "下列哪一種優化演算法內建動量（Momentum）的設計機制？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "SGD+Momentum"
+        },
+        {
+          "id": "opt_b",
+          "text": "Adam"
+        },
+        {
+          "id": "opt_c",
+          "text": "RMSProp"
+        },
+        {
+          "id": "opt_d",
+          "text": "Adagrad"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "Adam 內建一階動量（梯度的指數移動平均）與二階自適應學習率；RMSProp、Adagrad 只有自適應學習率而無動量。（註：SGD+Momentum 亦含動量，本題依官方公告答案選 Adam。）",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_18",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "下列何者最能同時反映 XGBoost（eXtreme Gradient Boosting）相較於傳統梯度提升決策樹（Gradient Boosting Decision Tree, GBDT）的主要技術改進？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "引入正則化項（Regularization）以抑制過擬合，並支援缺失值自動處理與並行化訓練"
+        },
+        {
+          "id": "opt_b",
+          "text": "改以隨機森林（Random Forest）架構取代樹模型以提升準確率"
+        },
+        {
+          "id": "opt_c",
+          "text": "以類神經網路（Neural Network）取代弱分類器（Weak Learners）"
+        },
+        {
+          "id": "opt_d",
+          "text": "採用批次正規化（Batch Normalization）技術提升模型穩定性"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "XGBoost 在目標函數加入樹複雜度正則化（葉節點數與葉權重 L2 懲罰），並支援缺失值自動尋找最佳切分方向與特徵層級並行化，是相較傳統 GBDT 的主要改進。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_19",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某醫療機構開發疾病早期偵測模型，正樣本（確診病例）僅佔 3%。在模型訓練與評估過程中，下列哪一種作法最不適合用於提升對少數類病例的預測能力？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "使用 SMOTE 過採樣"
+        },
+        {
+          "id": "opt_b",
+          "text": "調整類別權重"
+        },
+        {
+          "id": "opt_c",
+          "text": "使用準確率（Accuracy）作為評估指標"
+        },
+        {
+          "id": "opt_d",
+          "text": "欠採樣多數類（Undersampling the majority class）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "正樣本僅 3% 時，全猜負類 Accuracy 就有 97%，用 Accuracy 評估會掩蓋對少數類的漏診，無法提升少數類預測能力；SMOTE、類別權重、欠採樣才是處理不平衡的手段。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_20",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某電子商務公司為開發商品評論情感分析模型，希望模型能捕捉評論中不同特徵之間的關聯影響，例如「商品價格」與「顧客滿意度」的互動效果。下列哪一種特徵工程設計方式最適合用於建立互動特徵（Interaction Features）？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "將單一特徵取平方"
+        },
+        {
+          "id": "opt_b",
+          "text": "對所有特徵進行對數轉換"
+        },
+        {
+          "id": "opt_c",
+          "text": "將兩個或多個特徵進行乘積或交互組合"
+        },
+        {
+          "id": "opt_d",
+          "text": "對特徵進行標準化"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "互動特徵要捕捉兩個特徵的聯合效應，做法是把特徵相乘或交互組合（如價格×滿意度），讓線性模型也能表達交互作用；平方是單一特徵的非線性轉換，標準化只是尺度調整。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_21",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某語音辨識系統開發團隊採用 Transformer 架構，為了讓模型能同時理解語音片段中的發音特徵、語速變化與語意脈絡等多層次資訊，團隊在設計中導入了多頭注意力（Multi-head Attention）機制。請問下列何者為此機制的主要優點？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "減少模型參數量以降低訓練成本"
+        },
+        {
+          "id": "opt_b",
+          "text": "加速整體注意力計算過程"
+        },
+        {
+          "id": "opt_c",
+          "text": "從不同表示子空間（Representation Subspaces）同時捕捉多樣化關聯資訊"
+        },
+        {
+          "id": "opt_d",
+          "text": "避免梯度消失（Gradient Vanishing）問題"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "多頭注意力讓每個 head 在不同表示子空間中學習不同的關聯模式（如發音、語速、語意），再拼接整合，能同時捕捉多樣化的依賴關係。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_22",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某電商平台希望預測顧客是否會購買特定商品。系統蒐集顧客的瀏覽紀錄、停留時間、商品類別偏好與過去購買行為，並以此推估「在觀察到這些行為特徵的情況下，該顧客會購買的機率」。若模型採用貝氏定理（Bayes’ Theorem）進行推論，下列敘述何者最符合其核心運作機制？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "根據歷史樣本自動分群，找出行為相似的顧客群"
+        },
+        {
+          "id": "opt_b",
+          "text": "以條件機率方式計算顧客屬於「會購買」或「不會購買」的分類機率"
+        },
+        {
+          "id": "opt_c",
+          "text": "以最小平方誤差（Mean Squared Error）為損失函數，預測顧客的購買金額"
+        },
+        {
+          "id": "opt_d",
+          "text": "依據回饋信號（Feedback Signal）透過強化學習（Reinforcement Learning）動態調整推薦策略"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "貝氏定理以 P(類別|特徵) ∝ P(特徵|類別)×P(類別) 計算在觀察到行為特徵下屬於各類別的條件機率，取機率較高者為預測。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_23",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "一家再生能源公司希望預測未來三個月太陽能發電量的波動範圍。由於氣候條件具有高度隨機性，且輸入變數（如日照時數、雲量、溫度）之間存在不確定關係，工程團隊決定以隨機抽樣方式模擬多種可能情境，以估算整體發電量的機率分佈與風險區間。請問此時所採用的技術最符合下列哪一種方法？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "蒙地卡羅方法（Monte Carlo Method）"
+        },
+        {
+          "id": "opt_b",
+          "text": "K-means 聚類（K-means Clustering）"
+        },
+        {
+          "id": "opt_c",
+          "text": "支持向量迴歸（Support Vector Regression, SVR）"
+        },
+        {
+          "id": "opt_d",
+          "text": "特徵選取（Feature Selection）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "以隨機抽樣模擬大量氣候情境、估計發電量分布與風險區間，正是蒙地卡羅方法：用大量隨機樣本近似無法解析求得的機率分布。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_24",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某房地產公司利用多元迴歸模型（Multiple Regression Model）預測房價，並繪製殘差圖（Residual Plot）檢查模型品質。結果顯示部分資料點的殘差極大，且在高價區樣本中出現系統性彎曲分佈現象。根據此觀察，下列何者為最可能的正確解釋？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "模型過度擬合（Overfitting），導致在訓練資料上表現過好、泛化能力不足"
+        },
+        {
+          "id": "opt_b",
+          "text": "模型特徵數量不足，導致欠擬合（Underfitting）"
+        },
+        {
+          "id": "opt_c",
+          "text": "模型存在異常值（Outlier）或非線性關係，違反迴歸假設"
+        },
+        {
+          "id": "opt_d",
+          "text": "殘差圖呈現隨機分佈，表示模型已完全符合所有假設"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "殘差極大且呈系統性彎曲，代表存在異常值或特徵與目標的非線性關係未被線性模型捕捉，違反迴歸的線性與同質變異假設；隨機散布才是符合假設的樣子。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_25",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某金融機構正在建立傳統信用評分卡模型，採用邏輯迴歸（Logistic Regression）作為建模方法，並依循監理機關建議的標準化流程進行模型開發。下列哪一項不是傳統信用評分卡模型開發流程中的常見步驟？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "使用生成式模型進行特徵學習"
+        },
+        {
+          "id": "opt_b",
+          "text": "進行特徵選擇與多重共線性（Multicollinearity）分析"
+        },
+        {
+          "id": "opt_c",
+          "text": "進行分箱（Binning）與資訊值（Information Value, IV）檢定"
+        },
+        {
+          "id": "opt_d",
+          "text": "使用樣本穩定性指標（Population Stability Index, PSI）檢驗模型穩定性"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "傳統信用評分卡流程包含分箱、IV 檢定、特徵選擇與共線性分析、PSI 穩定性監控等可解釋的標準步驟；以生成式模型做特徵學習不屬於此流程。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_26",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "在防止監督式學習模型過擬合（Overfitting）時，下列哪一種策略不屬於降低模型複雜度或限制學習能力的作法？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "採用 L1 或 L2 正則化"
+        },
+        {
+          "id": "opt_b",
+          "text": "在訓練過程中使用 Dropout 技術"
+        },
+        {
+          "id": "opt_c",
+          "text": "採取早期停止（Early Stopping）機制"
+        },
+        {
+          "id": "opt_d",
+          "text": "擴增輸入特徵變數以提升模型表達能力"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "L1/L2 正則化、Dropout、Early Stopping 都是限制模型複雜度或學習能力的防過擬合手段；擴增特徵反而提高表達能力、增加過擬合風險，不屬於此類。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_27",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某智慧製造團隊在開發瑕疵影像檢測模型時，發現使用線性激活函數（Activation Function）後，模型的訓練準確率長期停滯，懷疑模型無法學習到足夠複雜的特徵表達。若要改善此問題，下列哪一項調整方案最為合適？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "增加卷積層（Convolutional Layer）數量，使網路更深以強化特徵提取"
+        },
+        {
+          "id": "opt_b",
+          "text": "將輸入影像先進行灰階化處理，降低運算量"
+        },
+        {
+          "id": "opt_c",
+          "text": "使用 Sigmoid 激活函數，以將輸出壓縮至 [0, 1] 範圍"
+        },
+        {
+          "id": "opt_d",
+          "text": "改用 ReLU（Rectified Linear Unit）激活函數，以引入非線性並提升模型表達能力"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "全用線性激活時多層網路等價於單一線性變換，無法表達複雜特徵；改用 ReLU 引入非線性，模型才能學習複雜的決策邊界。加深層數若仍是線性激活也沒用。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_28",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "一家零售電商公司希望建立顧客流失預測模型，用以判斷哪些會員可能在三個月內不再消費。團隊以去年會員資料進行訓練，並僅採用「曾經購買三次以上」的活躍顧客紀錄作為樣本。模型上線後，對整體會員進行預測時，發現模型對於新註冊會員與低消費會員的預測準確率明顯偏低。下列何者為造成此現象最可能的原因？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "特徵設計未排除與會員忠誠度高度相關的變數，導致特徵偏差（Feature Bias）"
+        },
+        {
+          "id": "opt_b",
+          "text": "標記（Label）由人工標註，導致標籤偏差（Label Bias）"
+        },
+        {
+          "id": "opt_c",
+          "text": "訓練樣本僅涵蓋高活躍顧客，造成取樣偏差（Sampling Bias）"
+        },
+        {
+          "id": "opt_d",
+          "text": "模型未進行超參數調整，導致過擬合（Overfitting）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "訓練樣本只含購買三次以上的高活躍顧客，與上線時面對的整體會員分布不同，屬取樣偏差；模型沒見過新註冊與低消費會員的型態，預測自然不準。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_29",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "在工業設備故障預測專案中，模型訓練與超參數調整均依賴於一段歷史數據作為驗證集。然而，隨著設備運行環境與工況條件的變化，原有驗證集已無法充分反映現況，導致模型在實際部署後的預測準確率逐漸下降。下列哪一種策略最能有效提升模型在長期運行環境中的穩健性與泛化能力？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "固定驗證集內容，並透過模型正則化技巧（如 L2 正則化）強化模型泛化"
+        },
+        {
+          "id": "opt_b",
+          "text": "將全部歷史資料納入訓練，不使用驗證集，依靠早期停止（Early Stopping）控制訓練"
+        },
+        {
+          "id": "opt_c",
+          "text": "簡化模型架構，減少模型參數數量以降低過擬合風險"
+        },
+        {
+          "id": "opt_d",
+          "text": "採用時間序列交叉驗證（Time Series Cross Validation）或滑動視窗驗證（Rolling Window Validation）方法，動態更新驗證資料以適應時間演進"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "環境與工況隨時間演進時，驗證方式也要跟著時間走：時間序列交叉驗證或滑動視窗驗證以過去訓練、未來驗證並動態更新，才能反映部署後的真實表現。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_30",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某情感分析模型在英文資料集上取得 macro F1-score = 0.91。當該模型部署於西班牙文資料集時，F1-score 驟降至 0.58。下列哪一項解釋最合理，且與 F1-score 變化相關？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "macro F1-score 本身波動性高，建議改用 micro-average F1-score 評估"
+        },
+        {
+          "id": "opt_b",
+          "text": "模型在西班牙文語料上過度擬合，導致評估結果偏高"
+        },
+        {
+          "id": "opt_c",
+          "text": "語言轉移造成召回率（Recall）下降，模型無法正確辨識關鍵情緒詞彙"
+        },
+        {
+          "id": "opt_d",
+          "text": "以均方誤差（MSE）取代 F1-score 評估可獲得更準確的結果"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "語言轉移後詞彙與表達方式改變，模型辨識不到西班牙文關鍵情緒詞，召回率下降使 F1 從 0.91 掉到 0.58；這是領域/語言分布偏移，不是評估指標本身的問題。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_31",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某能源公司利用歷史氣象與用電資料，開發長期電力需求預測模型，採用深度神經網路架構進行訓練。在訓練過程中，模型在訓練集上的損失值持續下降，但在驗證集上，損失在第 80 輪後開始波動，呈現週期性上升與下降。團隊懷疑模型受到季節性資料波動與隨機噪音影響，導致驗證損失難以穩定收斂。若要在此情境下合理運用早期停止法（Early Stopping）以確保模型具最佳泛化能力，下列哪一項策略最為適當？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "直接根據訓練集損失最低點停止訓練，以確保模型充分擬合所有樣本"
+        },
+        {
+          "id": "opt_b",
+          "text": "監控驗證集損失並設定適度的耐心值（Patience），在連續多輪未改善後再停止訓練"
+        },
+        {
+          "id": "opt_c",
+          "text": "改以測試集損失作為早停依據，以提升模型最終評估一致性"
+        },
+        {
+          "id": "opt_d",
+          "text": "將所有資料重新合併後訓練至收斂，避免因資料分割導致評估波動"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "驗證損失有季節波動與噪音時，Early Stopping 應監控驗證集損失並設適度 patience，連續多輪未改善才停止，避免被單輪波動誤觸發；不可用測試集決定停止時機。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_32",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某電信公司開發客戶流失預測模型，使用大量顧客行為特徵，例如通話時長、上網頻率、帳單金額、客服聯絡次數等。在訓練過程中，團隊發現部分特徵彼此高度相關，但同時也懷疑有些特徵對流失預測的貢獻度有限。若希望模型在避免過擬合（Overfitting）的同時，能自動篩選出較具代表性的特徵，採用下列哪一種方法最為合適？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "使用早期停止法（Early Stopping）控制訓練回合數，避免過擬合（Overfitting）"
+        },
+        {
+          "id": "opt_b",
+          "text": "同時移除多重共線性特徵並採用 L2 正則化（Ridge），以確保模型穩定收斂"
+        },
+        {
+          "id": "opt_c",
+          "text": "僅使用 L2 正則化（Ridge），抑制所有權重幅度但保留全部特徵"
+        },
+        {
+          "id": "opt_d",
+          "text": "採用 L1 正則化（Lasso），透過懲罰項使部分特徵係數縮為 0"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "L1 正則化（Lasso）以絕對值懲罰使不重要特徵係數歸零，兼具防過擬合與自動特徵篩選；L2 只縮小係數不歸零，無法篩選特徵。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_33",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某資料科學團隊正在開發一個客戶相似度比對系統，用於計算所有客戶之間的相似度分數。若系統需逐一比對每一位客戶與其他所有客戶的資料組合，此時演算法的時間複雜度最可能為哪一種？其代表意義為何？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "O(n) — 執行時間與資料量成線性關係"
+        },
+        {
+          "id": "opt_b",
+          "text": "O(n²) — 執行時間與資料量平方成正比"
+        },
+        {
+          "id": "opt_c",
+          "text": "O(1) — 執行時間固定不變"
+        },
+        {
+          "id": "opt_d",
+          "text": "O(log n) — 執行時間與資料量呈對數成長關係"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "逐一比對每一對客戶共有約 n(n−1)/2 組配對，工作量與 n² 成正比，時間複雜度為 O(n²)。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_34",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某醫療人工智慧團隊正在開發心臟病風險預測模型，資料量僅有 150 筆，其中陽性個案不到 8%。由於樣本數稀少且類別分布極不平衡，團隊希望在有限資料下，仍能準確評估模型在不同資料上的表現穩定性，同時避免訓練資料被過度切分而影響模型效能。若團隊希望在有限樣本下，同時兼顧資料的利用率與各類別在驗證折中的比例一致性，最適合採用下列哪一種交叉驗證方法？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "5-Fold 交叉驗證（5-Fold Cross Validation）"
+        },
+        {
+          "id": "opt_b",
+          "text": "留一法交叉驗證（Leave-One-Out Cross Validation）"
+        },
+        {
+          "id": "opt_c",
+          "text": "隨機交叉驗證（Random Cross Validation）"
+        },
+        {
+          "id": "opt_d",
+          "text": "分層留一法交叉驗證（Stratified Leave-One-Out Cross Validation）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "依官方公告答案選 D：題幹同時要求「資料利用率」與「各類別比例一致」，出題邏輯對應留一法（每折只留 1 筆、訓練利用率最高）加分層。實務上 Stratified LOOCV 並非標準方法（單一樣本無法維持類別比例），一般會用 Stratified K-Fold。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_35",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某公司針對製程感測器資料進行主成分分析（PCA），經標準化與協方差矩陣分解後，得到三個主成分的特徵值如下：λ₁=6.0、λ₂=3.0、λ₃=1.0。若團隊決定僅保留能解釋至少 80% 總變異量的主成分，以進行後續模型建構，下列哪一項敘述最合理且數據解讀正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "前兩個主成分合計解釋 90% 的總變異量，因此可安全降維至二維，且仍保留大部分資訊"
+        },
+        {
+          "id": "opt_b",
+          "text": "第一主成分解釋 60% 的變異量，表示資料結構呈現明顯線性關係，僅保留一維即可避免過擬合"
+        },
+        {
+          "id": "opt_c",
+          "text": "雖然前兩個主成分可解釋超過 80% 變異量，但第二主成分貢獻仍高達 30%，不宜捨棄第三主成分"
+        },
+        {
+          "id": "opt_d",
+          "text": "三個特徵值相差不大，顯示各主成分變異均衡，降維可能導致資訊損失"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "特徵值總和 = 6+3+1 = 10，前兩個主成分解釋 (6+3)/10 = 90% 變異，已超過 80% 門檻，可降維至二維並保留大部分資訊。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_36",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某銀行計畫與多家合作機構共同訓練一個 AI 信用風險預測模型，為避免客戶交易資料在傳輸與運算過程中外洩，技術團隊評估使用同態加密（Homomorphic Encryption）技術。下列何者最能正確描述同態加密在此應用中的關鍵特性？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "系統以隨機雜訊（Noise）干擾輸出，確保統計結果不洩漏個資"
+        },
+        {
+          "id": "opt_b",
+          "text": "各參與銀行透過安全通道交換私鑰，確保模型參數一致"
+        },
+        {
+          "id": "opt_c",
+          "text": "將原始資料壓縮並同時加密，以減少加密後資料量與運算時間"
+        },
+        {
+          "id": "opt_d",
+          "text": "資料在加密狀態下仍可進行數值運算，模型訓練可於未解密資料上完成"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "同態加密允許直接在密文上做加法、乘法等運算，解密後結果等同在明文運算，因此能在不解密的情況下訓練模型；加噪是差分隱私的做法。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_37",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "某跨銀行風控平台希望整合多家銀行的用戶行為資料，用於訓練信用風險預測模型。由於競爭與法規限制，各銀行僅願意提供加密後資料，且資料在任何時間不得被平台解密。同時，平台需建立安全通訊協議以確保資料在傳輸過程未被竄改或重放。下列哪一組技術最能完整對應上述需求？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "對稱加密（Symmetric Encryption）+ 單向雜湊（Hash Function）+ 非對稱加密（Asymmetric Encryption）+ 差分隱私（Differential Privacy）"
+        },
+        {
+          "id": "opt_b",
+          "text": "同態加密（Homomorphic Encryption）+ 非對稱加密（Asymmetric Encryption）+ 單向雜湊（One-way Hash Function）+ 對稱加密（Symmetric Encryption）"
+        },
+        {
+          "id": "opt_c",
+          "text": "差分隱私（Differential Privacy）+ 對稱加密（Symmetric Encryption）+ 同態加密（Homomorphic Encryption）+ 數位簽章（Digital Signature）"
+        },
+        {
+          "id": "opt_d",
+          "text": "同態加密（Homomorphic Encryption）+ 安全多方計算（Secure Multi-party Computation, MPC）+ 雜湊函數（Hash Function）+ 對稱加密（Symmetric Encryption）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "需求包含「加密狀態下運算」（同態加密）、「傳輸防竄改/重放與身分驗證」（非對稱加密、雜湊）與「傳輸加密效率」（對稱加密），四者組合 B 最完整對應。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_38",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "下列程式碼所計算的是哪一類型的評估指標？\n```python\ndef metric(y_true, y_pred):\n    return sum((y_true - y_pred) ** 2) / len(y_true)\n```",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "MAE"
+        },
+        {
+          "id": "opt_b",
+          "text": "MSE"
+        },
+        {
+          "id": "opt_c",
+          "text": "RMSE"
+        },
+        {
+          "id": "opt_d",
+          "text": "R²"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "程式計算 sum((y_true − y_pred)²)/len(y_true)，即誤差平方的平均，正是 MSE（均方誤差）；MAE 用絕對值、RMSE 還要開根號、R² 則與總變異比較。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_39",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "下列程式碼實現的是哪一種正則化技術？\n```python\ndef forward(x, p, training=True):\n    if training:\n        mask = np.random.binomial(1, p, size=x.shape)\n        return x * mask / p\n    else:\n        return x\n```",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "L1 正則化"
+        },
+        {
+          "id": "opt_b",
+          "text": "L2 正則化"
+        },
+        {
+          "id": "opt_c",
+          "text": "Dropout"
+        },
+        {
+          "id": "opt_d",
+          "text": "Batch Normalization"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "訓練時以二項分布產生 0/1 mask 隨機丟棄神經元輸出並除以保留機率 p 做尺度補償，推論時直接輸出 x，這是 Dropout 的標準實作。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_40",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "依據下列程式碼進行資料處理，下列何者正確？\n```python\nimport numpy as np\n\nv1 = np.array([1, 2, 3])\nv2 = np.array([4, 5, 6])\nA = np.array([[1, 2], [3, 4]])\n```",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "np.linalg.inv(A) 計算矩陣 A 的行列式"
+        },
+        {
+          "id": "opt_b",
+          "text": "v1 * v2 結果為 array([5, 7, 9])"
+        },
+        {
+          "id": "opt_c",
+          "text": "np.dot(v1, v2) 結果為 np.int64(32)"
+        },
+        {
+          "id": "opt_d",
+          "text": "np.linalg.eig(A) 計算矩陣 A 的反矩陣"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "v1=[1,2,3]、v2=[4,5,6]，np.dot(v1,v2)=1×4+2×5+3×6=32；v1*v2 是逐元素乘積 array([4,10,18])，inv 是反矩陣、eig 是特徵值分解，敘述皆錯。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_41",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "考慮擲出骰子並採用 Monte Carlo 方法估算條件機率，參考下列程式碼。\n事件 A：擲出偶數\n事件 B：擲出大於 3\n```python\nimport numpy as np\n\nnp.random.seed(123)\nn = 100000\ndice_rolls = np.random.randint(1, 7, size=n)\n\nA = (dice_rolls % 2 == 0)\nB = (dice_rolls > 3)\nA_and_B = A & B\n```\n請問下列何者為條件機率 P(A|B) 的正確值？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A_and_B.sum() / (A.sum() * B.sum())"
+        },
+        {
+          "id": "opt_b",
+          "text": "A_and_B.sum() / (A.sum() + B.sum())"
+        },
+        {
+          "id": "opt_c",
+          "text": "A_and_B.sum() / A.sum()"
+        },
+        {
+          "id": "opt_d",
+          "text": "A_and_B.sum() / B.sum()"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "條件機率 P(A|B)=P(A∩B)/P(B)，以模擬次數估計即 A_and_B.sum()/B.sum()：在 B（擲出大於 3）發生的樣本中，A（偶數）同時發生的比例。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_42",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "在深度神經網路中，不同層的參數量（parameter count）差異極大。有些層雖然數量少但計算量大，有些則相反。了解參數分佈情形，有助於模型壓縮與遷移學習設計。請問在 VGG16 中，下列何者的參數量最多？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "卷積層（Conv2d）"
+        },
+        {
+          "id": "opt_b",
+          "text": "全連接層（Linear）"
+        },
+        {
+          "id": "opt_c",
+          "text": "ReLU 激活函數"
+        },
+        {
+          "id": "opt_d",
+          "text": "池化層（MaxPool2d, AdaptiveAvgPool2d）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "VGG16 全連接層（尤其第一層 25088×4096）參數量約 1.2 億，佔總參數絕大部分；卷積層參數約 1,470 萬，ReLU 與池化層無可訓練參數。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_43",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "在神經網路中，了解各層的運算量分佈，有助於模型壓縮與硬體加速的策略設計。請問在 VGG16 中，下列何者運算量（FLOPs）最多？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "卷積層（Conv2d）"
+        },
+        {
+          "id": "opt_b",
+          "text": "全連接層（Linear）"
+        },
+        {
+          "id": "opt_c",
+          "text": "ReLU 激活函數"
+        },
+        {
+          "id": "opt_d",
+          "text": "池化層（MaxPool2d, AdaptiveAvgPool2d）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "卷積層在每個空間位置重複運算，FLOPs 佔 VGG16 總運算量絕大部分；全連接層參數多但只做一次矩陣乘法，運算量相對小。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_44",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "VGG16 層數深且結構規則，由多層卷積、池化及全連接層組成。了解各層的輸入/輸出維度、參數量及記憶體需求，有助於掌握 CNN 模型的組成邏輯與實作技巧。根據 VGG16 的模型架構，下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "AdaptiveAvgPool2d 的輸出會被攤平後傳入第一個全連接層；由於前一層池化輸出空間為 4×4，所以第一個線性層的輸入維度是 512×4×4 = 8192"
+        },
+        {
+          "id": "opt_b",
+          "text": "Linear-33（第一個全連接層）報出的 102,764,544 參數只包含權重，偏差（bias）沒有算在內"
+        },
+        {
+          "id": "opt_c",
+          "text": "根據列出的「Estimated Total Size (MB) = 624.98」，表示訓練此模型只需大約 625 MB 的 GPU 記憶體（包含所有 optimizer state 與梯度），所以一張 1 GB 的 GPU 就足夠訓練"
+        },
+        {
+          "id": "opt_d",
+          "text": "VGG16 包含 13 層卷積層（conv）與 3 層全連接層（FC），總參數數目約為 138,357,544（約 138.36M）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "VGG16 由 13 層卷積層與 3 層全連接層組成，總參數約 138,357,544；其餘敘述在輸入維度、bias 是否計入與訓練記憶體估計上皆有錯誤。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_45",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "假設你要對 VGG16 進行遷移學習（transfer learning），希望凍結卷積層的參數，只訓練最後全連接層（classifier）。下列哪段程式碼寫法正確？\n程式碼 A：\n```python\nimport torch\nimport torchvision.models as models\n\nmodel = models.vgg16(pretrained=True)\nfor param in model.parameters():\n    param.requires_grad = False\nmodel.classifier[6] = torch.nn.Linear(4096, 10)\n```\n程式碼 B：\n```python\nimport torch\nimport torchvision.models as models\n\nmodel = models.vgg16(pretrained=True)\nfor param in model.features.parameters():\n    param.requires_grad = False\nmodel.classifier[6] = torch.nn.Linear(4096, 10)\n```\n程式碼 C：\n```python\nimport torch\nimport torchvision.models as models\n\nmodel = models.vgg16(pretrained=True)\nfor param in model.classifier.parameters():\n    param.requires_grad = False\nmodel.classifier[6] = torch.nn.Linear(4096, 10)\n```\n程式碼 D：\n```python\nimport torch\nimport torchvision.models as models\n\nmodel = models.vgg16(pretrained=True)\nmodel.requires_grad = False\nmodel.classifier[6] = torch.nn.Linear(4096, 10)\n```",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "程式碼 A"
+        },
+        {
+          "id": "opt_b",
+          "text": "程式碼 B"
+        },
+        {
+          "id": "opt_c",
+          "text": "程式碼 C"
+        },
+        {
+          "id": "opt_d",
+          "text": "程式碼 D"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "凍結卷積層只訓練 classifier：應對 model.features 的參數設 requires_grad=False，再替換 classifier[6] 為新的 Linear(4096,10)（新層預設可訓練），即程式碼 B。A 凍結全部參數但新層仍可訓練、卻也凍結了 classifier 其他層；C 凍結的正是要訓練的 classifier；D 對 model 本身設 requires_grad 無效。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_46",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "研究人員使用 PCA 進行手寫數字影像降噪，但執行後影像仍含明顯雜訊。需要修改哪一段程式碼，才能讓 PCA 對 noisy 影像有效去噪？\n```python\nimport numpy as np\nnoisy = np.random.normal(digits.data, 4)\n```\n```python\nfrom sklearn.decomposition import PCA   # 程式碼 A\npca = PCA()                             # 程式碼 B\npca.fit(noisy)                          # 程式碼 C\ncomponents = pca.transform(noisy)       # 程式碼 D\nfiltered = pca.inverse_transform(components)  # 程式碼 E\n```",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "程式碼 A"
+        },
+        {
+          "id": "opt_b",
+          "text": "程式碼 B"
+        },
+        {
+          "id": "opt_c",
+          "text": "程式碼 C"
+        },
+        {
+          "id": "opt_d",
+          "text": "程式碼 D"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "PCA() 未指定 n_components 時保留全部主成分，transform 後 inverse_transform 幾乎完整重建含噪影像，去噪無效；須在程式碼 B 改為 PCA(n_components=較小值) 只保留主要成分，捨棄多為噪聲的小成分。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_47",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "研究人員撰寫四組程式碼進行 KNN + 交叉驗證評估 digits 資料集，哪幾組能正確執行並輸出準確率？\n程式碼 A：\n```python\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = digits.data, digits.target\nmodel = KNeighborsClassifier(n_neighbors=3)\ncv = StratifiedKFold(n_splits=5, shuffle=True)\nscores = cross_val_score(model, X, y, cv=cv, scoring=\"accuracy\")\nprint(scores.mean())\n```\n程式碼 B：\n```python\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = digits.data, digits.target\nmodel = KNeighborsClassifier(n_neighbors=3)\ncv = StratifiedKFold(n_splits=5, shuffle=True)\nscores = cross_val_score(model, X, y, cv=cv, scoring=\"f1\")\nprint(scores.mean())\n```\n程式碼 C：\n```python\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = digits.data, digits.target\nmodel = KNeighborsClassifier(n_neighbors=3)\n\nscores = cross_val_score(model, X, y, cv=5, scoring=\"accuracy\")\nprint(scores.mean())\n```\n程式碼 D：\n```python\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = digits.data, digits.target\nmodel = KNeighborsClassifier(n_neighbors=3)\n\nscores = cross_val_score(model, X, y, cv=5, scoring=\"f1\")\nprint(scores.mean())\n```",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "程式碼 A、程式碼 B、程式碼 C、程式碼 D"
+        },
+        {
+          "id": "opt_b",
+          "text": "程式碼 A、程式碼 C"
+        },
+        {
+          "id": "opt_c",
+          "text": "程式碼 A、程式碼 B"
+        },
+        {
+          "id": "opt_d",
+          "text": "程式碼 C、程式碼 D"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "程式碼 A（StratifiedKFold + accuracy）與 C（cv=5 + accuracy）可正確執行；B、D 使用 scoring=\"f1\"，但 digits 是多類別問題，f1 未指定 average 會報錯，無法輸出準確率。",
+      "year": "114-2",
+      "category": "機器學習技術與應用"
+    },
+    {
+      "id": "q_ai3_114-2_48",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "參考下列鐵達尼號 MLP 程式碼，下列何者正確？\n```python\nX_train -= X_train.mean(axis=0)\nX_train /= X_train.std(axis=0)\nX_test -= X_test.mean(axis=0)\nX_test /= X_test.std(axis=0)\n```\nA：X_train -= X_train.mean(axis=0) 將每個訓練集特徵的平均值調整為 0\nB：X_train /= X_train.std(axis=0) 將每個訓練集特徵的標準差調整為 0\nC：X_train 處理結果會將資料壓縮到 0 和 1 之間\nD：標準化結果防止梯度爆炸或消失\nE：標準化是屬於特徵選擇（Feature Selection）方法\nF：X_train 程式碼應修正為 X_train = X_train.std(axis=0)，X_test 程式碼應修正為 X_test = X_test.std(axis=0)",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "A、B、C、D"
+        },
+        {
+          "id": "opt_b",
+          "text": "A、E"
+        },
+        {
+          "id": "opt_c",
+          "text": "A、D"
+        },
+        {
+          "id": "opt_d",
+          "text": "A、C、F"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "減去平均值使每個特徵平均為 0（描述 A 正確），再除以標準差使標準差變為 1（不是 0，B 錯）；標準化讓各特徵尺度一致，有助梯度穩定、避免爆炸或消失（D 正確）。標準化不是特徵選擇，也不會把資料壓到 0~1。",
+      "year": "114-2",
+      "category": "機器學習技術與應用",
+      "questionGroupId": "1"
+    },
+    {
+      "id": "q_ai3_114-2_49",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "參考下列 MLP（鐵達尼號預測）執行結果，下列何者正確？\n```python\nmodel = Sequential()\nmodel.add(Input(shape=(X_train.shape[1],)))\nmodel.add(Dense(10, activation=\"relu\"))\nmodel.add(Dense(10, activation=\"relu\"))\nmodel.add(Dense(1, activation=\"sigmoid\"))\nmodel.summary()\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\n```\nmodel.summary() 輸出：dense（Dense）輸出形狀 (None, 10)、參數量為空格 1；dense_1（Dense）輸出形狀 (None, 10)、參數量為空格 2；dense_2（Dense）輸出形狀 (None, 1)、參數量為 11。",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "activation=\"relu\" 其數學式為 f(x) = 1/(1+e⁻ˣ)"
+        },
+        {
+          "id": "opt_b",
+          "text": "空格 1 值為 110，空格 2 值為 100"
+        },
+        {
+          "id": "opt_c",
+          "text": "空格 1 值為 100，空格 2 值為 110"
+        },
+        {
+          "id": "opt_d",
+          "text": "activation=\"sigmoid\" 一般用於多類別分類預測模型"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "第二層 Dense(10) 輸入 10 維，參數 = 10×10 權重 + 10 bias = 110（空格 2）；第一層空格 1 為 100（輸入 9 個特徵：9×10+10）。relu 的數學式是 max(0,x)，選項 A 寫的是 sigmoid；sigmoid 用於二元分類而非多類別。",
+      "year": "114-2",
+      "category": "機器學習技術與應用",
+      "questionGroupId": "1"
+    },
+    {
+      "id": "q_ai3_114-2_50",
+      "questionBank": "ai3",
+      "type": "single",
+      "question": "參考下列 MLP 訓練過程繪圖程式碼與執行結果，下列何者正確？\n```python\nimport matplotlib.pyplot as plt\nloss = history.history[\"loss\"]\nepochs = range(1, len(loss)+1)\nval_loss = history.history[\"val_loss\"]\nplt.plot(epochs, loss, 空格1, label=\"Training Loss\")\nplt.plot(epochs, val_loss, 空格2, label=\"Validation Loss\")\nplt.title(\"Training and Validation Loss\")\nplt.xlabel(\"Epochs\")\nplt.ylabel(\"Loss\")\nplt.legend()\nplt.show()\n```\n繪圖結果：Training Loss 為藍色實線，約由 0.66 快速下降至約 0.40；Validation Loss 為紅色虛線，約由 0.62 下降至約 0.45 後趨於平緩。\nA：空格 1 須填入 \"b-\"\nB：空格 2 須填入 \"b--\"\nC：空格 1 須填入 \"r-\"\nD：空格 2 須填入 \"r--\"\nE：驗證損失明顯較訓練損失減少更明顯",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "B、C"
+        },
+        {
+          "id": "opt_b",
+          "text": "A、C、D"
+        },
+        {
+          "id": "opt_c",
+          "text": "A、D"
+        },
+        {
+          "id": "opt_d",
+          "text": "C、D、E"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "圖中 Training Loss 為藍色實線、Validation Loss 為紅色虛線，故空格 1 填 \"b-\"（描述 A）、空格 2 填 \"r--\"（描述 D）；驗證損失下降幅度明顯小於訓練損失，描述 E 錯誤。",
+      "year": "114-2",
+      "category": "機器學習技術與應用",
+      "questionGroupId": "1"
+    }
+  ]
+}

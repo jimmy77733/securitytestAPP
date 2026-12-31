@@ -24,7 +24,7 @@
 
 .selector-dropdown:hover {
   border-color: var(--color-primary);
-  background-color: rgba(52, 152, 219, 0.05);
+  background-color: var(--color-selected-bg);
 }
 
 .selector-label {
@@ -75,7 +75,7 @@
 }
 
 .dropdown-item.selected {
-  background-color: rgba(52, 152, 219, 0.1);
+  background-color: var(--color-selected-bg);
   font-weight: 600;
   color: var(--color-primary);
 }
@@ -111,7 +111,7 @@
 }
 
 .icon-btn-small.icon-btn-danger:hover {
-  background-color: rgba(231, 76, 60, 0.1);
+  background-color: var(--color-wrong-bg);
   color: var(--color-error);
 }
 
@@ -174,7 +174,7 @@
 }
 
 .add-bank-btn:hover {
-  background-color: rgba(52, 152, 219, 0.1);
+  background-color: var(--color-selected-bg);
 }
 
 .start-test-btn {

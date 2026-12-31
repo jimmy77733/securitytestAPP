@@ -13,7 +13,8 @@ import { saveImportedImage, filenameToId } from '@/utils/importedImagesStorage';
 import { useImportedImagesStore } from '@/store/importedImagesStore';
 import { Button } from './Button';
 import { Card } from './Card';
-import type { Question, QuestionBank } from '@/types';
+import { bankFullName } from '@/data/bankMeta';
+import type { Question, QuestionBank, QuestionGroupContent } from '@/types';
 import './ImportExportPanel.css';
 
 interface ImportExportPanelProps {
@@ -25,7 +26,7 @@ type OverwriteChoice = 'skip' | 'overwrite';
 export const ImportExportPanel: React.FC<ImportExportPanelProps> = ({
   selectedBank,
 }) => {
-  const { getQuestions, getAvailableYears, getAvailableCategories, getAllBanks } = useQuestionStore();
+  const { getQuestions, getAvailableYears, getAvailableCategories, getAllBanks, loadQuestionGroups } = useQuestionStore();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [exportYear, setExportYear] = useState<string>('');
   const [exportCategory, setExportCategory] = useState<string>('');
@@ -82,7 +83,18 @@ export const ImportExportPanel: React.FC<ImportExportPanelProps> = ({
 
     try {
       const data = await readJsonFile(file);
-      const raw = Array.isArray(data) ? data : [data];
+      // 支援兩種格式：題目陣列，或 { description?, questionGroups?, questions: [...] }
+      let raw: Question[];
+      if (Array.isArray(data)) {
+        raw = data;
+      } else if (data && Array.isArray(data.questions)) {
+        raw = data.questions;
+        if (Array.isArray(data.questionGroups) && data.questionGroups.length > 0) {
+          loadQuestionGroups(data.questionGroups as QuestionGroupContent[]);
+        }
+      } else {
+        raw = [data];
+      }
       const { validated, errors: validateErrors } = validateQuestions(raw, selectedBank);
 
       if (validated.length === 0) {
@@ -352,7 +364,7 @@ export const ImportExportPanel: React.FC<ImportExportPanelProps> = ({
   return (
     <Card className="import-export-panel">
       <div className="panel-header">
-        <h3 className="panel-title">題庫管理</h3>
+        <h3 className="panel-title">匯入／匯出：{bankFullName(selectedBank)}</h3>
         <div className="question-count">
           目前題數: <strong>{questionCount}</strong>
         </div>
@@ -634,11 +646,31 @@ export const ImportExportPanel: React.FC<ImportExportPanelProps> = ({
 }`}</pre>
             </div>
 
+            <div className="format-example">
+              <h5>AI 中級題目格式（科目 1 / 科目 3，含程式碼）：</h5>
+              <pre>{`{
+  "id": "q_ai1_115-1_1",
+  "questionBank": "ai1",
+  "type": "single",
+  "question": "下列程式輸出為何？\n\`\`\`python\nprint(1 + 2)\n\`\`\`",
+  "options": [
+    { "id": "opt_a", "text": "3" },
+    { "id": "opt_b", "text": "12" },
+    { "id": "opt_c", "text": "錯誤" },
+    { "id": "opt_d", "text": "None" }
+  ],
+  "correctAnswers": ["opt_a"],
+  "explanation": "1 + 2 = 3。",
+  "year": "115-1",
+  "category": "人工智慧技術應用與規劃"
+}`}</pre>
+            </div>
+
             <div className="format-notes">
               <p><strong>必填欄位：</strong></p>
               <ul>
                 <li><code>id</code>：題目唯一識別碼（建議含題庫、年份等，例：q_primary_108-2_1）</li>
-                <li><code>questionBank</code>：題庫類型（primary / intermediate 或自訂）</li>
+                <li><code>questionBank</code>：題庫類型，四個內建題庫為 <code>primary</code>（資安初級）/ <code>intermediate</code>（資安中級）/ <code>ai1</code>（AI 中級科目 1）/ <code>ai3</code>（AI 中級科目 3），或自訂題庫代碼；匯入時須與目前選取的目標題庫一致，不一致會被擋下並提示切換</li>
                 <li><code>type</code>：題型（single 單選 / multiple 複選）</li>
                 <li><code>question</code>、<code>options</code>、<code>correctAnswers</code></li>
               </ul>
@@ -650,14 +682,16 @@ export const ImportExportPanel: React.FC<ImportExportPanelProps> = ({
               </ul>
               <p><strong>注意事項：</strong></p>
               <ul>
-                <li>文件必須是 JSON 格式，題目為陣列 <code>[...]</code></li>
+                <li>文件必須是 JSON 格式，題目為陣列 <code>[...]</code>，或物件格式 <code>{'{"description":"（選填）","questionGroups":[...],"questions":[...]}'}</code>（題組題用）</li>
+                <li>題目／選項／解析中的程式碼請用三個反引號圍欄包住（例：<code>```python</code> 開頭、<code>```</code> 結尾），作答頁會以等寬程式區塊呈現並保留縮排；一般文字換行會保留，以 <code>|</code> 分隔的表格行會以等寬區塊呈現</li>
                 <li>選項 ID 須為 opt_a、opt_b、opt_c、opt_d</li>
                 <li>題目 ID 重複時會提示是否覆蓋，其他題目會繼續匯入</li>
                 <li>匯出可依「年份」「類別」篩選範圍，匯出前會顯示確認與總題數</li>
                 <li><strong>題目圖片：</strong>若題目需搭配圖片，請將圖片放入 <code>public/question-images/</code>，檔名為 <code>{"{題目id}"}.png</code>，並執行 <code>npm run generate-image-manifest</code> 更新清單，作答時會顯示「顯示圖片」按鈕</li>
-                <li><strong>題組題：</strong>中級題目可設 <code>questionGroupId</code>（例：<code>&quot;1&quot;</code> 表示題組 1）；同一題庫、科目、年份的題組需在該題庫 JSON 內提供 <code>questionGroups</code> 陣列，每筆含 <code>groupKey</code>（例：<code>intermediate_資訊安全防護實務_108-1</code>）、<code>contentText</code>（選填）、<code>imageIds</code>（題組圖片 ID 清單）。題組圖片檔名為 <code>{"{imageId}"}.png</code>，置於 <code>public/question-images/</code>，作答時會顯示「顯示題組題目」按鈕並可依序查看題組圖片。中級題庫可採「單一物件」格式：<code>{'{"description":"（選填）","questionGroups":[...],"questions":[...]}'}</code>，同一檔案內僅能有一組 <code>description</code>／<code>questionGroups</code>／<code>questions</code>，多科目時請合併 <code>questionGroups</code> 與 <code>questions</code> 陣列（參考 <code>src/data/banks/q_intermediate_108-1.json</code>）</li>
+                <li><strong>題組題：</strong>中級題目可設 <code>questionGroupId</code>（例：<code>&quot;1&quot;</code> 表示題組 1）；同一題庫、科目、年份的題組需在該題庫 JSON 內提供 <code>questionGroups</code> 陣列，每筆含 <code>groupKey</code>（格式為 questionBank_科目_梯次_題組編號，例：<code>intermediate_資訊安全防護實務_108_1</code>）、<code>contentText</code>（選填）、<code>imageIds</code>（題組圖片 ID 清單）。題組圖片檔名為 <code>{"{imageId}"}.png</code>，置於 <code>public/question-images/</code>，作答時會顯示「顯示題組題目」按鈕並可依序查看題組圖片。中級題庫可採「單一物件」格式：<code>{'{"description":"（選填）","questionGroups":[...],"questions":[...]}'}</code>，同一檔案內僅能有一組 <code>description</code>／<code>questionGroups</code>／<code>questions</code>，多科目時請合併 <code>questionGroups</code> 與 <code>questions</code> 陣列（參考 <code>src/data/banks/q_intermediate_108-1.json</code>）</li>
                 <li><strong>初階題目 ID 區分科目：</strong>為避免題目圖片錯用，初階題目若 <code>category</code> 為「資訊安全管理概論」請在 id 尾號前加 <code>_m_</code>（例：<code>q_primary_114-1_m_5</code>），若為「資訊安全技術概論」請加 <code>_s_</code>（例：<code>q_primary_113-2_s_1</code>）</li>
                 <li><strong>中級題目 ID 區分科目：</strong>中級題目若 <code>category</code> 為「資訊安全防護實務」請在 id 尾號前加 <code>_p_</code>（例：<code>q_intermediate_108-1_p_1</code>），若為「資訊安全規劃實務」請加 <code>_o_</code>（例：<code>q_intermediate_108-1_o_1</code>）</li>
+                <li><strong>AI 中級題目 ID：</strong>科目 1 用 <code>q_ai1_梯次_題號</code>（例：<code>q_ai1_115-1_1</code>），科目 3 用 <code>q_ai3_梯次_題號</code>（例：<code>q_ai3_115-1_1</code>）</li>
               </ul>
             </div>
           </div>

@@ -1,244 +1,89 @@
-.result-page {
-  min-height: 100vh;
-  padding: var(--spacing-xl);
-}
-
+.result-page { min-height: 100vh; }
 .result-container {
-  max-width: 1000px;
-  margin: 0 auto;
+  max-width: 880px; margin: 0 auto;
+  padding: 28px 16px 120px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+@media (min-width: 1024px) { .result-container { padding-top: 104px; padding-bottom: 64px; } }
+
+.result-topline { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
+
+.result-sheet { overflow: visible; animation: sheet-thud 380ms var(--ease-out) 350ms both; }
+.result-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: 6px; }
+.result-confetti span {
+  position: absolute; top: 6px; width: 7px; height: 11px; border-radius: 1px;
+  animation: confetti-fall 1.2s ease-in both;
+}
+@media (prefers-reduced-motion: reduce) { .result-confetti { display: none; } }
+
+.result-score-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 18px; flex-wrap: wrap; margin-top: 14px; margin-bottom: 22px;
+}
+.result-score { display: flex; align-items: baseline; gap: 10px; }
+.result-score-number {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 64px; line-height: 1; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 1024px) { .result-score-number { font-size: 80px; } }
+.result-score-unit { font-size: 15px; color: var(--ink-2); }
+
+.result-stats { font-size: 14.5px; color: var(--ink); margin-top: 16px; overflow-wrap: anywhere; }
+.result-meta { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+.result-handnote { display: block; text-align: right; margin-top: 8px; transform: rotate(-2deg); }
+
+.result-map-legend {
+  display: flex; flex-wrap: wrap; gap: 14px;
+  font-size: 12.5px; color: var(--ink-2); margin-top: 12px;
+}
+.legend-pass { color: var(--stamp-pass); font-weight: 700; }
+.legend-wrong { color: var(--redpen); font-weight: 700; }
+.legend-empty { color: var(--ink-3); font-weight: 700; }
+
+.result-actions { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.result-actions .btn { align-self: flex-start; }
+@media (max-width: 560px) { .result-actions .btn { align-self: stretch; } }
+.result-actions-sub { display: flex; gap: 22px; }
+.result-actions-sub button {
+  min-height: 44px; padding: 0 2px;
+  background: transparent; border: none;
+  color: var(--ink-2); font-size: 15px; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 4px;
 }
 
-.result-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: var(--spacing-xl);
+/* 逐題檢討：紙面頁籤（底線指示） */
+.result-tabs { display: flex; gap: 20px; }
+.result-tabs button {
+  min-height: 44px; padding: 6px 2px;
+  background: transparent; border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--ink-2); font-size: 15px; font-weight: 700;
+  transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
 }
+.result-tabs button.active { color: var(--ink); border-bottom-color: var(--highlighter); }
 
-.result-summary {
-  padding: var(--spacing-2xl);
-  margin-bottom: var(--spacing-xl);
+.result-review-empty { color: var(--stamp-pass); font-weight: 700; padding: 12px 0; }
+.result-answer {
+  position: relative;
+  padding: 22px 0 8px;
+  border-top: 2px dashed var(--sheet-edge);
+  scroll-margin-top: 90px;
+}
+.result-answer:first-of-type { border-top: none; padding-top: 6px; }
+.result-answer-mark {
+  position: absolute;
+  left: calc(var(--sheet-pad-left) * -1);
+  width: var(--margin-col);
   text-align: center;
-}
-
-.score-display {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-xl);
-}
-
-.score-number {
-  font-size: 96px;
-  font-weight: 700;
+  font-family: var(--font-display); font-size: 24px; font-weight: 700;
   line-height: 1;
 }
-
-.score-number.passed {
-  color: var(--color-success);
+.result-answer-mark.pass { color: var(--stamp-pass); }
+.result-answer-mark.fail { color: var(--redpen); }
+.result-answer-question {
+  font-size: 16.5px; font-weight: 500; line-height: 1.75;
+  color: var(--ink); margin: 14px 0 8px; overflow-wrap: anywhere;
 }
 
-.score-number.failed {
-  color: var(--color-error);
-}
-
-.score-label {
-  font-size: 32px;
-  font-weight: 600;
-  color: var(--color-text-light);
-}
-
-.result-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: var(--spacing-lg);
-  margin-bottom: var(--spacing-xl);
-}
-
-.stat-item {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-md);
-  padding: var(--spacing-md);
-  background-color: var(--color-bg);
-  border-radius: var(--radius-md);
-}
-
-.stat-icon {
-  color: var(--color-text-light);
-  flex-shrink: 0;
-}
-
-.stat-icon.correct {
-  color: var(--color-success);
-}
-
-.stat-icon.incorrect {
-  color: var(--color-error);
-}
-
-.stat-icon.passed {
-  color: var(--color-success);
-}
-
-.stat-value {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.stat-value.passed {
-  color: var(--color-success);
-}
-
-.stat-value.failed {
-  color: var(--color-error);
-}
-
-.stat-label {
-  font-size: 14px;
-  color: var(--color-text-light);
-}
-
-.result-meta {
-  padding-top: var(--spacing-lg);
-  border-top: 1px solid var(--color-border);
-  display: flex;
-  justify-content: space-around;
-  color: var(--color-text-light);
-  font-size: 14px;
-}
-
-.result-filters {
-  display: flex;
-  gap: var(--spacing-md);
-  margin-bottom: var(--spacing-xl);
-  flex-wrap: wrap;
-}
-
-.answers-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-lg);
-}
-
-.answer-card {
-  padding: var(--spacing-xl);
-}
-
-.answer-header {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-md);
-  margin-bottom: var(--spacing-md);
-  flex-wrap: wrap;
-}
-
-.answer-number {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--color-text-light);
-}
-
-.answer-status {
-  padding: var(--spacing-xs) var(--spacing-sm);
-  border-radius: var(--radius-sm);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.answer-status.correct {
-  background-color: rgba(39, 174, 96, 0.1);
-  color: var(--color-success);
-}
-
-.answer-status.incorrect {
-  background-color: rgba(231, 76, 60, 0.1);
-  color: var(--color-error);
-}
-
-.answer-status.partial {
-  background-color: rgba(241, 196, 15, 0.1);
-  color: #F39C12;
-}
-
-.answer-status.unanswered {
-  background-color: rgba(149, 165, 166, 0.15);
-  color: #7f8c8d;
-}
-
-.answer-question {
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: var(--spacing-lg);
-  color: var(--color-text);
-  line-height: 1.6;
-}
-
-.answer-options {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-lg);
-}
-
-.answer-option {
-  padding: var(--spacing-md);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-md);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.answer-option.selected {
-  border-color: var(--color-primary);
-  background-color: rgba(52, 152, 219, 0.1);
-}
-
-.answer-option.correct {
-  border-color: var(--color-success);
-  background-color: rgba(39, 174, 96, 0.1);
-  font-weight: 600;
-}
-
-.answer-option.wrong {
-  border-color: var(--color-error);
-  background-color: rgba(231, 76, 60, 0.1);
-}
-
-.option-label {
-  flex: 1;
-}
-
-.correct-badge {
-  background-color: var(--color-success);
-  color: white;
-  padding: var(--spacing-xs) var(--spacing-sm);
-  border-radius: var(--radius-sm);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.answer-explanation {
-  padding: var(--spacing-lg);
-  background-color: var(--color-bg);
-  border-radius: var(--radius-md);
-  border-left: 4px solid var(--color-primary);
-  margin-top: var(--spacing-md);
-}
-
-.answer-explanation h4 {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: var(--spacing-sm);
-  color: var(--color-text);
-}
-
-.answer-explanation p {
-  font-size: 15px;
-  line-height: 1.8;
-  color: var(--color-text);
-}
-
+.result-sheet .label-tag { padding-right: 38px; }

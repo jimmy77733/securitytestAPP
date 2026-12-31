@@ -1,0 +1,80 @@
+.rich-text { display: block; min-width: 0; }
+
+.rich-text-plain {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 程式碼：深墨底（淺深色共用）、行號、右緣漸層捲動提示（規格 §8.4） */
+.rich-text-code-wrap {
+  display: block;
+  margin: 12px 0;
+  border: 1px solid var(--code-bg);
+  border-radius: 6px;
+  background: var(--code-bg);
+  overflow: hidden;
+  max-width: 100%;
+}
+.rich-text-code-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 5px 12px;
+  border-bottom: 1px solid rgb(232 237 242 / 0.16);
+}
+.rich-text-code-lang {
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--highlighter);
+}
+.rich-text-scroll-hint { font-size: 11px; color: rgb(232 237 242 / 0.55); }
+.rich-text-code-scroll { display: block; position: relative; }
+.rich-text-code-scroll::after {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 36px;
+  background: linear-gradient(90deg, transparent, var(--code-bg));
+  pointer-events: none;
+}
+.rich-text-code {
+  margin: 0;
+  padding: 12px 44px 12px 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--code-ink);
+  tab-size: 4;
+  -webkit-overflow-scrolling: touch;
+}
+.rich-text-code-line { display: flex; min-width: max-content; }
+.rich-text-line-no {
+  flex: 0 0 40px;
+  text-align: right;
+  padding-right: 14px;
+  color: rgb(232 237 242 / 0.38);
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+.rich-text-line-text { white-space: pre; }
+
+/* 表格情境：紙面內等寬、髮絲線、可橫捲＋漸層提示 */
+.rich-text-table-wrap { display: block; position: relative; margin: 12px 0; max-width: 100%; }
+.rich-text-table-wrap::after {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 32px;
+  background: linear-gradient(90deg, transparent, var(--sheet-deep));
+  pointer-events: none;
+  border-radius: 0 6px 6px 0;
+}
+.rich-text-table {
+  margin: 0;
+  padding: 12px 40px 12px 14px;
+  overflow-x: auto;
+  border: 1px solid var(--sheet-edge);
+  border-radius: 6px;
+  background: var(--sheet-deep);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  white-space: pre;
+  -webkit-overflow-scrolling: touch;
+}

@@ -11,6 +11,9 @@ import { useQuestionStore } from '@/store/questionStore';
 import { useThemeStore } from '@/store/themeStore';
 import { preloadImageManifest } from '@/utils/questionImages';
 import { useImportedImagesStore } from '@/store/importedImagesStore';
+import { QUESTION_BANKS } from '@/data/bankMeta';
+import { FloatingDock } from '@/components/desk/FloatingDock';
+import { DeskScatter } from '@/components/desk/DeskDecor';
 import '@/styles/globals.css';
 
 function App() {
@@ -21,12 +24,14 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       const { getQuestions } = useQuestionStore.getState();
-      const primary = getQuestions('primary');
-      const intermediate = getQuestions('intermediate');
-      if (primary.length === 0 && intermediate.length === 0) {
-        import('@/data/questionBanks').then((m) => {
-          if (m.loadAllQuestionBanks) m.loadAllQuestionBanks();
-        }).catch(() => {});
+      // 任一內建題庫為空就重新載入（涵蓋舊使用者只有 primary / intermediate 的情況）
+      const hasEmptyBank = QUESTION_BANKS.some((bank) => getQuestions(bank).length === 0);
+      if (hasEmptyBank) {
+        import('@/data/questionBanks')
+          .then((m) => {
+            if (m.loadAllQuestionBanks) m.loadAllQuestionBanks();
+          })
+          .catch(() => {});
       }
     }, 100);
     return () => clearTimeout(timer);
@@ -40,6 +45,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <DeskScatter />
       <Routes>
         <Route path="/" element={<UserSelection />} />
         <Route path="/home" element={<Home />} />
@@ -50,9 +56,9 @@ function App() {
         <Route path="/records" element={<Records />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <FloatingDock />
     </BrowserRouter>
   );
 }
 
 export default App;
-

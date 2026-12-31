@@ -1,5 +1,6 @@
 import type { Question, QuestionBank } from '@/types';
 import { useQuestionStore } from '@/store/questionStore';
+import { QUESTION_BANKS, isQuestionBank } from '@/data/bankMeta';
 
 /**
  * 從題目 id 取得前贅詞（對應檔案名）
@@ -75,7 +76,8 @@ export interface ImportOptions {
 
 function validateOne(
   question: Question,
-  index: number
+  index: number,
+  targetBank?: QuestionBank | string
 ): { ok: true; q: Question } | { ok: false; error: string } {
   if (!question.id) {
     return { ok: false, error: `題目 ${index + 1}: 缺少ID` };
@@ -94,9 +96,30 @@ function validateOne(
   if (invalid.length > 0) {
     return { ok: false, error: `題目 ${index + 1}: 答案 ${invalid.join(', ')} 不在選項中` };
   }
+  // questionBank 驗證：有填就必須是四個內建題庫之一（或與自訂目標題庫相同），
+  // 且不可與匯入目標題庫不同，避免把 AI 科目 1 的題目誤匯進科目 3。
+  const declaredBank = question.questionBank as string | undefined;
+  if (declaredBank) {
+    if (!isQuestionBank(declaredBank) && declaredBank !== targetBank) {
+      return {
+        ok: false,
+        error: `題目 ${index + 1}: questionBank「${declaredBank}」不合法，須為 ${QUESTION_BANKS.join(' / ')} 之一`,
+      };
+    }
+    if (targetBank && declaredBank !== targetBank) {
+      return {
+        ok: false,
+        error: `題目 ${index + 1}: questionBank 為「${declaredBank}」，與匯入目標「${targetBank}」不同，請先切換目標題庫再匯入`,
+      };
+    }
+  }
+  if (question.type && question.type !== 'single' && question.type !== 'multiple') {
+    return { ok: false, error: `題目 ${index + 1}: type「${question.type}」不合法，須為 single 或 multiple` };
+  }
   const validQuestion: Question = {
     ...question,
-    questionBank: question.questionBank ?? 'primary',
+    type: question.type ?? (question.correctAnswers.length === 1 ? 'single' : 'multiple'),
+    questionBank: (declaredBank as QuestionBank) ?? ((targetBank as QuestionBank) ?? 'primary'),
   };
   return { ok: true, q: validQuestion };
 }
@@ -111,7 +134,7 @@ export function validateQuestions(
   const validated: Question[] = [];
   const errors: string[] = [];
   questions.forEach((q, i) => {
-    const v = validateOne(q, i);
+    const v = validateOne(q, i, targetBank);
     if (v.ok) {
       validated.push({ ...v.q, questionBank: targetBank as QuestionBank });
     } else {
@@ -180,7 +203,7 @@ export function importQuestionsByPrefix(
 
   const validated: Question[] = [];
   questions.forEach((q, i) => {
-    const v = validateOne(q, i);
+    const v = validateOne(q, i, targetBank);
     if (v.ok) {
       validated.push({ ...v.q, questionBank: targetBank as QuestionBank });
       result.success++;
@@ -194,7 +217,7 @@ export function importQuestionsByPrefix(
     return result;
   }
 
-  let existing = getQuestions(targetBank as QuestionBank);
+  const existing = getQuestions(targetBank as QuestionBank);
   const existingIds = new Set(existing.map((q) => q.id));
 
   const prefixOrder: string[] = [];
