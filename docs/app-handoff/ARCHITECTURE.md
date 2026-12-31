@@ -16,6 +16,7 @@
 | 擴充 | AI 初級本輪新增，之後淨零碳／營運智慧等持續補充（優先序見 DATA-SCHEMA §8） |
 | 獲利 | 核心全免費＋消耗型贊助 IAP NT$30／150，不鎖功能 |
 | 營運成本 | 零伺服器：題包走 GitHub Releases，清單分享走系統分享傳檔 |
+| 帳號與雲端進度 | 可選 **Sign in with Apple**＋進度同步至使用者 **iCloud 私人資料庫（CloudKit Private Database）**，只同步輕量進度、題包不同步（Jimmy 2026-12-31 17:15 定案，§7）；未登入完整本機模式 |
 
 ## 1. 三邊共用一份資料層
 
@@ -82,13 +83,14 @@ App（SwiftUI, iOS 17+）
 ├─ QuestionStore    已下載題包 → 記憶體題目索引（依 bank/category/year 篩選，對齊網頁版 questionStore）
 ├─ ExamEngine       整卷/隨機/即時檢誤、計時（exam 倒數自動交卷、training 不倒數）、70 分判定
 ├─ SwiftData        TestRecord、Favorite、UserList（清單）、PackState（已下載版本）、設定
+├─ AccountSync      Sign in with Apple（AuthenticationServices）＋CloudKit 私人資料庫同步輕量進度 DTO（§7）、離線佇列、衝突合併、刪除帳號
 ├─ ListIO           清單匯入/匯出（JSON/CSV，格式見 DATA-SCHEMA §6）、schema 驗證與逐題錯誤報告
 ├─ RichText         題幹/解析渲染：程式碼圍欄、表格行、附圖（對齊網頁版 src/utils/richText.ts 行為）
 └─ StoreKit         贊助 IAP 消耗型兩檔 NT$30/150，不鎖任何功能
 ```
 
-- **離線優先**：題包下載完後作答、紀錄、收藏、清單全部離線；連網只用於抓 manifest／下載題包／IAP。
-- **無帳號**：網頁版有多使用者切換（`src/store/userStore.ts`、UserSelection 頁），App 版**不做**——單機單使用者，紀錄直接歸本機（iCloud 同步列 P1，見 APP-PLAN）。
+- **離線優先**：題包下載完後作答、紀錄、收藏、清單全部離線；連網只用於抓 manifest／下載題包／IAP／背景同步進度（§7，同步失敗不擋作答）。
+- **帳號可選**：網頁版有多使用者切換（`src/store/userStore.ts`、UserSelection 頁），App 版**不做多使用者切換**——單機單使用者；可選 Sign in with Apple 把進度同步到自己的 iCloud（§7），未登入即純本機。
 - **檔案落地**：題包 JSON 與圖片存 `Application Support/Packs/<packId>/`，SwiftData 只存索引與使用者資料；刪題包＝刪目錄＋索引，不動紀錄／收藏（紀錄內含題目快照，刪包後仍可檢討，對齊網頁版 TestRecord 內嵌 questions 的設計）。
 
 ## 4. 題包下載／更新／刪除流程
@@ -119,12 +121,33 @@ App（SwiftUI, iOS 17+）
 
 ## 6. 隱私
 
-- **不收集資料、不需帳號、無追蹤、無分析 SDK**。隱私標籤填「不收集資料」。
-- 連網請求只有：抓 GitHub Releases manifest／題包／圖片、StoreKit IAP。請求不帶使用者識別資訊。
-- 紀錄、收藏、清單、作答答案只存本機（SwiftData）；刪除 App 即刪除（iCloud 同步若做，列 P1 並在隱私說明揭露）。
+- **不收集資料、無追蹤、無分析 SDK**；帳號可選（§7），未登入全功能可用。隱私標籤目標填「不收集資料」，申報評估見 APP-PLAN §5.10.7。
+- 連網請求只有：抓 GitHub Releases manifest／題包／圖片、StoreKit IAP、Sign in with Apple、CloudKit 同步（使用者自己的 iCloud 私人資料庫）。開發者無伺服器、無法存取使用者進度。
+- 紀錄、收藏、清單、作答答案存本機（SwiftData）；登入後輕量進度另同步至 iCloud 私人資料庫（§7）。刪除 App 只刪本機；雲端資料以 App 內「刪除帳號」清除（APP-PLAN §5.10.6）。
 - 匯入清單檔案只在本機解析，不上傳。
 
-## 7. 貢獻與合併流程（公開庫）
+## 7. Sign in with Apple＋雲端進度同步（Jimmy 2026-12-31 17:15 定案，排 M3）
+
+需求：「可以登入 APPLE，然後會用儲存考試進度，但不會太佔容量」。詳細設計（載體評估、容量估算、衝突規則、刪除帳號、隱私申報）見 APP-PLAN §5.10，本節記架構層決策：
+
+```
+未登入：本機 SwiftData（完整功能）
+   │  Sign in with Apple（AuthenticationServices，userID 存 Keychain，無自有伺服器）
+   ▼
+AccountSync ── 輕量進度 DTO ──► CloudKit Private Database（使用者 iCloud，開發者不可見）
+   │                              ▲
+   └─ 離線佇列／背景推送          └─ 另一台裝置同 Apple ID 自動拉回
+題包 JSON＋附圖：永遠不同步，各裝置自行從 GitHub Releases 下載
+```
+
+- **載體**：CloudKit Private Database（建議自寫 CKRecord 同步層，同步 DTO 與 SwiftData 實體解耦）；不用 NSUbiquitousKeyValueStore 存進度本體（總量上限 1 MB、整包覆寫易衝突，評估表見 APP-PLAN §5.10.2）。
+- **同步範圍**：作答紀錄摘要、每題計數、錯題／收藏、連續天數、讀書計畫、設定、清單 metadata；**題包與圖片不同步**，紀錄題目快照不同步（以 questionId 回題包重建）。重度使用者雲端總量約 1–2 MB，遠低於免費 iCloud 配額。
+- **離線優先**：作答先寫本機、同步背景搬運；紀錄 append-only 聯集合併、計數取大、其餘 last-write-wins、刪除走 tombstone（APP-PLAN §5.10.5）。
+- **身分注意**：Sign in with Apple 身分與 iCloud 帳號分工不同，同步前檢查 iCloud 帳號狀態、帳號切換時停同步防串帳（APP-PLAN §5.10.1）。
+- **刪除**：App 內刪除帳號清雲端 zone＋本機憑證，世代號防舊裝置回傳復活（APP-PLAN §5.10.6，審查準則 5.1.1(v)）。
+- 前置設定（Jimmy 本人，M3 時）：App ID 啟用 Sign in with Apple＋iCloud（CloudKit）capability、CloudKit container 與 schema 部署至 Production。
+
+## 8. 貢獻與合併流程（公開庫）
 
 - 接受外部 PR：新梯次轉錄、解析修正、答案勘誤。合併前必跑 `npm run validate-banks`（exit 0）＋人工核對官方答案表（SOP 見 DATA-SCHEMA §7.2）。
 - 解析品質門檻：自寫、白話、程式題講邏輯、計算題給公式步驟；不抄第三方解析。
