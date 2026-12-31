@@ -350,6 +350,7 @@ export const Reading: React.FC = () => {
                 <PaperSheet
                   key={currentQuestion.id}
                   className="reading-detail-sheet"
+                  watermark="模擬考"
                   tab={{
                     label: bankLabel(currentQuestion.questionBank),
                     color: SUBJECT_COLOR[currentQuestion.questionBank] ?? 'var(--subj-basic)',

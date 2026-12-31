@@ -13,6 +13,7 @@ import { preloadImageManifest } from '@/utils/questionImages';
 import { useImportedImagesStore } from '@/store/importedImagesStore';
 import { QUESTION_BANKS } from '@/data/bankMeta';
 import { FloatingDock } from '@/components/desk/FloatingDock';
+import { DeskScatter } from '@/components/desk/DeskDecor';
 import '@/styles/globals.css';
 
 function App() {
@@ -44,6 +45,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <DeskScatter />
       <Routes>
         <Route path="/" element={<UserSelection />} />
         <Route path="/home" element={<Home />} />

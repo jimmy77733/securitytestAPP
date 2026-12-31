@@ -16,7 +16,7 @@
 .home-user-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .home-user-chip {
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 14px; font-weight: 700; color: var(--ink);
+  font-size: 14px; font-weight: 700; color: var(--desk-ink);
   padding: 6px 4px;
 }
 /* BuildSyncButton 沿用此 class */
@@ -24,9 +24,10 @@
   width: 44px; height: 44px;
   display: grid; place-items: center;
   background: transparent; border: none; border-radius: 50%;
-  color: var(--ink-2);
+  color: var(--desk-ink-2);
 }
-.theme-toggle:hover:not(:disabled) { background: var(--sheet-deep); color: var(--ink); }
+.theme-toggle:hover:not(:disabled) { background: rgb(255 248 230 / 0.3); color: var(--desk-ink); }
+[data-theme='dark'] .theme-toggle:hover:not(:disabled) { background: rgb(255 230 190 / 0.12); }
 .theme-toggle:disabled { opacity: 0.5; }
 
 .home-cover { padding-top: 26px; }
@@ -43,7 +44,17 @@
 }
 
 /* 三科試卷：手機疊放、桌面三欄（高度依內容、不等高拉齊） */
-.home-exams { display: flex; flex-direction: column; gap: 18px; }
+.home-exams { display: flex; flex-direction: column; gap: 22px; }
+/* 三科試卷微傾斜疊放（±0.4° 內），hover 回正（desk.css .dk-sheet-clickable:hover） */
+.home-exams > *:nth-child(1) { transform: rotate(-0.35deg); }
+.home-exams > *:nth-child(2) { transform: rotate(0.3deg); }
+.home-exams > *:nth-child(3) { transform: rotate(-0.25deg); }
+/* 膠帶位置交錯，避免三張同一個樣子 */
+.home-exams > *:nth-child(2) .dk-tape { right: auto; left: 34px; transform: rotate(-6deg); }
+.home-exams > *:nth-child(3) .dk-tape { right: 64px; transform: rotate(3deg); }
+@media (prefers-reduced-motion: reduce) {
+  .home-exams > * { transform: none; }
+}
 @media (min-width: 1024px) {
   .home-exams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
 }

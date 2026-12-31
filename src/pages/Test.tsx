@@ -323,7 +323,7 @@ export const Test: React.FC = () => {
 
       <div className="test-layout">
         <main className="test-main">
-          <PaperSheet className="test-sheet" ariaLabel={`第 ${currentIndex + 1} 題`}>
+          <PaperSheet className="test-sheet" watermark="模擬考" ariaLabel={`第 ${currentIndex + 1} 題`}>
             {/* 邊欄：題號／標記／收藏 */}
             <div className="test-margin" aria-hidden="false">
               <span className="test-margin-number mono">{currentIndex + 1}</span>

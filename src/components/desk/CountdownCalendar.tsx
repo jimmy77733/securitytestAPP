@@ -1,5 +1,6 @@
 import React from 'react';
 import { daysUntilExam } from '@/data/bankMeta';
+import { HandNote, TapeStrip } from './DeskDecor';
 import './desk.css';
 
 interface CountdownCalendarProps {
@@ -21,6 +22,7 @@ export const CountdownCalendar: React.FC<CountdownCalendarProps> = ({ examDate, 
 
   return (
     <div className="dk-countdown" aria-label={days > 0 ? `距離考試還有 ${days} 天` : unit}>
+      <TapeStrip />
       <div className="dk-countdown-main">
         <span className="dk-countdown-days">{headline}</span>
         <span className="dk-countdown-caption">{unit}</span>
@@ -30,6 +32,7 @@ export const CountdownCalendar: React.FC<CountdownCalendarProps> = ({ examDate, 
           <span key={i} className={i < solidTicks ? 'solid' : 'faded'} />
         ))}
       </div>
+      <HandNote>加油，穩住！</HandNote>
     </div>
   );
 };

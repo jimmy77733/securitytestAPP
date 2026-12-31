@@ -1,4 +1,5 @@
 import React from 'react';
+import { BindingHoles, StampWatermark, TapeStrip } from './DeskDecor';
 import './desk.css';
 
 interface PaperSheetProps {
@@ -8,18 +9,36 @@ interface PaperSheetProps {
   tab?: { label: string; color: string };
   onClick?: () => void;
   ariaLabel?: string;
+  /** 紙面背景印章水印字（如科目簡稱／「模擬考」），極低透明度 */
+  watermark?: string;
+  /** 紙膠帶貼角位置 */
+  tape?: 'tl' | 'tr';
+  /** 左緣裝訂孔（預設開） */
+  binding?: boolean;
 }
 
 /**
  * 試卷紙面：一張連續紙＋左紅邊欄＋硬影（規格 §4、§5）。
  * 題號／批改符號住在邊欄，內文在線右。
  */
-export const PaperSheet: React.FC<PaperSheetProps> = ({ children, className = '', tab, onClick, ariaLabel }) => (
+export const PaperSheet: React.FC<PaperSheetProps> = ({
+  children,
+  className = '',
+  tab,
+  onClick,
+  ariaLabel,
+  watermark,
+  tape,
+  binding = true,
+}) => (
   <section
     className={`dk-sheet ${onClick ? 'dk-sheet-clickable' : ''} ${className}`.trim()}
     onClick={onClick}
     aria-label={ariaLabel}
   >
+    {binding && <BindingHoles />}
+    {watermark && <StampWatermark text={watermark} />}
+    {tape && <TapeStrip className={tape === 'tl' ? 'dk-tape-corner-tl' : 'dk-tape-corner-tr'} />}
     {tab && (
       <span className="dk-index-tab dk-index-tab-side" style={{ background: tab.color }} aria-hidden="true">
         {tab.label}

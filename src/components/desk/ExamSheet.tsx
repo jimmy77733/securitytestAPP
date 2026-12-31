@@ -37,6 +37,8 @@ export const ExamSheet: React.FC<ExamSheetProps> = ({
   return (
     <PaperSheet
       className="dk-exam-sheet"
+      watermark={meta.shortName}
+      tape="tr"
       tab={{ label: meta.shortName, color }}
       onClick={onStart}
       ariaLabel={session.title}

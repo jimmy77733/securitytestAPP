@@ -8,6 +8,7 @@ import { SUBJECT_COLOR } from '@/components/desk/subjectColor';
 import { BubbleOption, type BubbleState } from '@/components/desk/BubbleOption';
 import { AnswerSheetDots, type DotState } from '@/components/desk/AnswerSheetDots';
 import { StampBadge } from '@/components/desk/StampBadge';
+import { HandNote } from '@/components/desk/DeskDecor';
 import { ScoreRuler } from '@/components/desk/ScoreRuler';
 import { AttachmentPaper, MarginNote } from '@/components/desk/AttachmentPaper';
 import { formatDuration, formatDate } from '@/utils/questionUtils';
@@ -128,7 +129,12 @@ export const Result: React.FC = () => {
           </Button>
         </div>
 
-        <PaperSheet className="result-sheet" tab={{ label: bankLabel(record.questionBank), color: subjectColor }}>
+        <PaperSheet
+          className="result-sheet"
+          watermark="模擬考"
+          tape="tl"
+          tab={{ label: bankLabel(record.questionBank), color: subjectColor }}
+        >
           {record.passed && (
             <span className="result-confetti" aria-hidden="true">
               {Array.from({ length: 22 }, (_, i) => (
@@ -171,6 +177,9 @@ export const Result: React.FC = () => {
             {record.timedOut ? '・時間到自動交卷' : ''}
           </p>
           <p className="result-meta mono">完成時間 {formatDate(record.completedAt)}</p>
+          <HandNote className="result-handnote">
+            {record.passed ? '穩住，繼續保持！' : '錯題重刷，再來一次'}
+          </HandNote>
 
           <Perforation label="塗卡成績地圖" />
           <AnswerSheetDots

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { ChevronDown, Paperclip } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { useQuestionStore } from '@/store/questionStore';
 import { useImportedImagesStore } from '@/store/importedImagesStore';
 import { RichText } from '../RichText';
+import { PaperClipDecor } from './DeskDecor';
 import './desk.css';
 
 const GroupImage: React.FC<{ imageId: string; index: number }> = ({ imageId, index }) => {
@@ -37,8 +38,8 @@ export const AttachmentPaper: React.FC<AttachmentPaperProps> = ({ groupKey, rang
   if (!content || (!content.contentText && content.imageIds.length === 0)) {
     return (
       <div className="dk-attachment dk-attachment-empty">
+        <PaperClipDecor />
         <span className="dk-attachment-clip" style={{ background: subjectColor }}>
-          <Paperclip size={13} aria-hidden="true" />
           附件・{rangeLabel}
         </span>
         <p>此題組尚無內容，請確認題庫已正確載入題組資料。</p>
@@ -48,6 +49,7 @@ export const AttachmentPaper: React.FC<AttachmentPaperProps> = ({ groupKey, rang
 
   return (
     <div className="dk-attachment">
+      <PaperClipDecor />
       <button
         type="button"
         className="dk-attachment-head"
@@ -55,7 +57,6 @@ export const AttachmentPaper: React.FC<AttachmentPaperProps> = ({ groupKey, rang
         aria-expanded={!collapsed}
       >
         <span className="dk-attachment-clip" style={{ background: subjectColor }}>
-          <Paperclip size={13} aria-hidden="true" />
           附件・{rangeLabel}
         </span>
         <span className="dk-attachment-toggle">
