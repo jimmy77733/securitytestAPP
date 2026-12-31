@@ -172,7 +172,7 @@ NotebookSheet 分節（SectionHead）：外觀／作答／通知／題包管理�
 
 ## 6. App 圖示方向（Jimmy 2026-12-31 定）
 
-記事本紙面＋2B 鉛筆塗卡泡泡：米白活頁紙面（左緣裝訂孔＋紅邊欄線）為底，一支 2B 鉛筆斜放、筆尖正塗滿一個泡泡（石墨填墨），旁邊 2–3 個未塗泡泡與一格紅筆勾；牛皮紙色 `#c8a165` 作外框或桌面露出。1024 母圖、無文字（或只放「2B」鉛筆標示）、小尺寸下泡泡＋鉛筆仍可辨識。深色模式圖示變體用夜讀牛皮紙色。候選已產出（`~/workspace/your_files/ipas-app-icon-20261231/` icon-a/b/c.png＋preview.png），**待 Jimmy 審核選定**，未選定前不寫入 App 資產定版（Jimmy 2026-12-31 15:41 定）。
+記事本紙面＋2B 鉛筆塗卡泡泡：米白活頁紙面（左緣裝訂孔＋紅邊欄線）為底，一支 2B 鉛筆斜放、筆尖正塗滿一個泡泡（石墨填墨），旁邊 2–3 個未塗泡泡與一格紅筆勾；牛皮紙色 `#c8a165` 作外框或桌面露出。1024 母圖、無文字（或只放「2B」鉛筆標示）、小尺寸下泡泡＋鉛筆仍可辨識。深色模式圖示變體用夜讀牛皮紙色。**Jimmy 2026-12-31 17:06 選定 A 記事本＋鉛筆**，並指出筆尖座標偏左下需調整；已修正筆尖落在右下已塗黑泡泡中心（泡泡中心約 (680,691)／1024，筆尖同高、左偏約 15px），定版母圖 `icon-a-final.png`、小尺寸預覽 `preview-a-final.png`（180/120/60px 檢查通過），同目錄 `~/workspace/your_files/ipas-app-icon-20261231/`。修正版待 Jimmy 再次審核確認後寫入 App 資產；深色變體待做。
 
 ## 7. 載入動畫規格（Jimmy 2026-12-31 補充）
 
@@ -181,7 +181,7 @@ NotebookSheet 分節（SectionHead）：外觀／作答／通知／題包管理�
 - **緩動**：填墨 ease-out（cubic-bezier(0.22,1,0.36,1)）、鉛筆移動 ease-spring 輕微 overshoot。
 - **Reduced Motion**：靜態畫面（鉛筆＋已塗泡泡）＋淡入，不逐格動。
 - **SwiftUI 實作**：`Canvas` 或 Shape 組合＋`withAnimation` 逐格驅動；鉛筆以 SF Symbol 自訂路徑或向量圖形繪製（不引外部素材）；Launch Screen 用靜態首格畫面銜接，避免白閃。
-- **原型檔**：`~/workspace/your_files/ipas-app-icon-20261231/loading-prototype.html`（原型已產出，**待 Jimmy 審核**；審核通過後以原型時序為準回填本節，截圖證據待補）。
+- **原型檔**：`~/workspace/your_files/ipas-app-icon-20261231/loading-prototype.html`（2x2 泡泡版，1.6s 循環）。**筆尖座標已修正（2026-12-31）**：原 CSS keyframes 假設筆尖在 SVG 左下角，實際筆尖在 viewBox (29.0,121.0)/150＝(19.33%,80.67%)，導致筆尖偏左下；改為 JS 量測每格泡泡中心、以 transform-origin 釘住筆尖逐格定位，headless Chromium 渲染截圖驗證四格筆尖與泡泡中心誤差 ≤0.1px（截圖 `loading-freeze-0/0.28/0.52/0.76.png`、`loading-reduced.png` 同目錄）。SwiftUI 移植時同理：以泡泡中心座標驅動鉛筆 offset、錨點設在筆尖。原型待 Jimmy 審核。
 
 ## 8. 音效設計（Jimmy 2026-12-31 補充）
 
