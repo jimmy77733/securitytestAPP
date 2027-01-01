@@ -1,0 +1,1515 @@
+{
+  "description": "115 年第2次營運智慧分析師初級能力鑑定公告試題：營運智慧概論",
+  "questionGroups": [
+    {
+      "groupKey": "bi_primary1_營運智慧概論_115-2_1",
+      "contentText": "（附圖）",
+      "imageIds": [
+        "q_bi_primary1_115-2_47"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_bi_primary1_115-2_1",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "某電子商務平台在雙 11 購物節活動期間，系統偵測到「購物車結帳失敗率在過去 5 分鐘內飆升 20%」，系統立刻自動發出警報給運維團隊並彈性擴展伺服器。請問這屬於下列哪一種營運智慧的應用？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "長天期銷售策略規劃"
+        },
+        {
+          "id": "opt_b",
+          "text": "即時監控與動態響應"
+        },
+        {
+          "id": "opt_c",
+          "text": "年度資產負債結算"
+        },
+        {
+          "id": "opt_d",
+          "text": "客戶滿意度調查"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "即時偵測異常、警報並自動擴展資源，是營運智慧的即時監控與動態響應應用。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_2",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "傳統 BI 商業智慧的報表大多需要業務部門提出需求，再由資訊部門或資料工程師耗時數週編寫開發；現代企業為了提升決策效率，大力推廣「自助式 BI（Self-Service BI）」。下列何者是自助式 BI 「最」核心的技術價值？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "規定所有業務人員必須自己去學程式設計語言，自行開發資料庫"
+        },
+        {
+          "id": "opt_b",
+          "text": "透過直覺的拖拉式介面（Drag-and-Drop）與預建語意層，讓不具備程式背景的業務分析師能自行探索數據、建立報表"
+        },
+        {
+          "id": "opt_c",
+          "text": "完全取消資料安全權限控管，允許任何人隨意刪除公司所有的原始客戶資料"
+        },
+        {
+          "id": "opt_d",
+          "text": "移除企業內所有的電腦硬體，改用人工決定公司的季度銷售目標"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "自助式 BI 的核心是拖拉介面加預建語意層，讓業務人員不必寫程式也能自行探索資料、做報表。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_3",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "當企業尚未導入完善的商業智慧（BI）系統時，常會出現「生產部門有一套自己的試算表、行銷部門有一套自己的資料庫」的窘境。這種各部門資料相互隔離、定義不一致的現象，在管理學與資料科學中被稱為下列哪一項？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "數據迴路（Data Loop）"
+        },
+        {
+          "id": "opt_b",
+          "text": "數據鏡像（Data Mirroring）"
+        },
+        {
+          "id": "opt_c",
+          "text": "數據孤島（Data Silo）"
+        },
+        {
+          "id": "opt_d",
+          "text": "數據共鳴（Data Resonance）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "各部門資料隔離、定義不一致稱為數據孤島（Data Silo）。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_4",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "決策支援系統含有一些工具，可幫助管理者模擬活動事件，進而預測未來，下列哪一種工具可用來建立多種變數之間的關係模型，使用者可變更一些變數，看其他變數如何受影響？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "目標搜尋"
+        },
+        {
+          "id": "opt_b",
+          "text": "最佳化"
+        },
+        {
+          "id": "opt_c",
+          "text": "預測"
+        },
+        {
+          "id": "opt_d",
+          "text": "假設分析"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "變更變數觀察其他變數如何受影響，是假設分析（What-if）。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_5",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "關於商業智慧（BI）的敘述，下列何者錯誤？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "本質上是一套程序、方法和資訊技術的整合應用"
+        },
+        {
+          "id": "opt_b",
+          "text": "資訊範圍僅涵蓋企業內部營運資訊"
+        },
+        {
+          "id": "opt_c",
+          "text": "有使用權限者可進行資料查詢和分析"
+        },
+        {
+          "id": "opt_d",
+          "text": "目的在匯聚過往經驗，以產生管理目前並規劃未來企業運作的經營智慧"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "BI 資訊範圍也涵蓋企業外部資訊（如市場、競爭者），「僅涵蓋內部」錯誤。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_6",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "資料倉儲學院曾將商業智慧比喻成一個資料煉油廠（Data refinery），下列敘述何者錯誤？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "商業智慧著重於分析技術，跟企業資料無關"
+        },
+        {
+          "id": "opt_b",
+          "text": "垃圾進垃圾出的資料處理原則依然適用"
+        },
+        {
+          "id": "opt_c",
+          "text": "是一種資訊處理的程序"
+        },
+        {
+          "id": "opt_d",
+          "text": "商業智慧的環境是將原始資料處理成許多不同的資訊產品"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "資料煉油廠比喻強調把原始資料加工成資訊產品，BI 與企業資料密切相關，「跟企業資料無關」錯誤。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_7",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "某企業欲結合營運智慧（Operations Intelligence, OI）與客戶關係管理（Customer Relationship Management, CRM），以提升顧客留存率與行銷效益。若管理者希望實現「資料驅動決策（Data-driven Decision Making）」，下列何種應用方式「最」為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "僅使用 CRM 系統的聯絡紀錄作為行銷決策依據"
+        },
+        {
+          "id": "opt_b",
+          "text": "以 OI 平台整合 CRM 資料與顧客消費行為，進行分群分析（Customer Segmentation）與預測流失分析（Churn Prediction）"
+        },
+        {
+          "id": "opt_c",
+          "text": "每月由業務人員手動整理顧客回饋，作為行銷活動主要依據"
+        },
+        {
+          "id": "opt_d",
+          "text": "將 CRM 系統資料全權交由 IT 部門維護，管理部門僅於年度決策時檢視報表"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "整合 CRM 與消費行為做分群與流失預測，才是資料驅動決策的適切應用。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_8",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "企業建構「人力資源智慧系統」時，應用關鍵績效指標（Key Performance Indicators, KPI）進行人力績效衡量，下列何項「不是」屬其具體成效？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "改變資訊蒐集與決策制定在整體時間中所占的比例"
+        },
+        {
+          "id": "opt_b",
+          "text": "建立完善的人力資源管理制度"
+        },
+        {
+          "id": "opt_c",
+          "text": "提供多元角度檢視組織人力資源的運用狀態"
+        },
+        {
+          "id": "opt_d",
+          "text": "有效衡量人力資源運用的良窳"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "KPI 衡量能改變資訊蒐集與決策時間比例、多角度檢視並衡量人力運用；建立完善人事制度不是其直接成效。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_9",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "企業導入企業資源規劃系統（Enterprise Resource Planning, ERP）的財務與會計模組後，關於其所能產生的效用，下列敘述何者「最」為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "僅能提供資訊給企業內部的管理者參考"
+        },
+        {
+          "id": "opt_b",
+          "text": "會增加會計處理程序的複雜度與人工成本"
+        },
+        {
+          "id": "opt_c",
+          "text": "能即時提供整合性資料並進行更精細的財務分析"
+        },
+        {
+          "id": "opt_d",
+          "text": "系統將自動取代會計人員所有的帳務處理工作"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "ERP 財務會計模組整合各部門資料，可即時提供整合性資料並做更精細財務分析。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_10",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "在企業銷售與配銷的功能分析中，下列哪一項資訊系統主要用以銷售預測、配銷網路規劃與產品存貨規劃？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "企業資源規劃系統（Enterprise Resource Planning System, ERP）"
+        },
+        {
+          "id": "opt_b",
+          "text": "顧客關係管理系統（Customer Relationship Management System, CRM）"
+        },
+        {
+          "id": "opt_c",
+          "text": "供應鏈管理系統（Supply Chain Management System, SCM）"
+        },
+        {
+          "id": "opt_d",
+          "text": "產品生命週期管理系統（Product Life-cycle Management System, PLM）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "銷售預測、配銷網路與存貨規劃屬供應鏈管理系統（SCM）功能。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_11",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "營運智慧應用於「生產規劃與控制」的主要目的，除了瞭解產品的數量與時間規劃外，下列何項「最」為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "儲存詳細的顧客屬性與通路相關資料"
+        },
+        {
+          "id": "opt_b",
+          "text": "擬定不同產品的行銷策略與定價依據"
+        },
+        {
+          "id": "opt_c",
+          "text": "執行後規劃與實際執行狀況間的差異分析"
+        },
+        {
+          "id": "opt_d",
+          "text": "記錄與表達企業所擁有的各項經濟資源使用成果"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "生產規劃與控制除了數量與時間規劃，還要做規劃與實際執行狀況的差異分析。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_12",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "某企業透過營運智慧（Operations Intelligence, OI）分析過去一年的銷售資料，發現特定區域產品銷量下滑。若管理者希望運用 OI 系統提出改善策略，下列何種應用方式「最」為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "直接增加該區域的行銷預算，不需進一步分析原因"
+        },
+        {
+          "id": "opt_b",
+          "text": "利用營運智慧進行區域銷售趨勢與顧客行為分析，以找出銷量下滑的關鍵因素"
+        },
+        {
+          "id": "opt_c",
+          "text": "將所有區域的銷售策略統一化，以簡化管理流程"
+        },
+        {
+          "id": "opt_d",
+          "text": "只依據主管經驗判斷是否需要更換行銷通路"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "應先以 OI 分析區域銷售趨勢與顧客行為找出下滑關鍵因素，再談對策。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_13",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "在商業智慧中，關於可解釋人工智慧（Explainable AI），下列哪一項是「最」主要探討的議題？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "演算法運算速度過慢"
+        },
+        {
+          "id": "opt_b",
+          "text": "資料倉儲成本過高"
+        },
+        {
+          "id": "opt_c",
+          "text": "報表產生無法自動化"
+        },
+        {
+          "id": "opt_d",
+          "text": "類神經網路模型缺乏透明度與可解釋性"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "可解釋 AI 主要探討類神經網路等模型缺乏透明度與可解釋性的問題。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_14",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "針對常見的線上分析處理動作敘述，下列何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "複雜事件處理（Complex Event Processing, CEP）"
+        },
+        {
+          "id": "opt_b",
+          "text": "傳統關聯式資料庫的定期批量索引（Batch Indexing）優化"
+        },
+        {
+          "id": "opt_c",
+          "text": "每月一次的 ETL（Extract, Transform, Load）資料轉換流程"
+        },
+        {
+          "id": "opt_d",
+          "text": "線上分析處理（Online Analytical Processing, OLAP）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "官方答案為 A；題幹敘述簡略，CEP（複雜事件處理）是即時偵測事件模式的線上處理技術。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_15",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "在資料視覺化（Data Visualization）的表現形式上，營運智慧（OI）的儀表板（Dashboard）通常呈現什麼樣的動態特徵？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "畫面是完全固定的報表內容，並且每半年才會重新更新一次"
+        },
+        {
+          "id": "opt_b",
+          "text": "數據會隨著即時事件自動更新、推播，並常伴隨顏色進行提示（如紅燈閃爍）"
+        },
+        {
+          "id": "opt_c",
+          "text": "大量未經整理的原始交易資料"
+        },
+        {
+          "id": "opt_d",
+          "text": "只顯示圖表，不允許出現任何文字敘述"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "OI 儀表板強調即時更新、推播與顏色警示（如紅燈閃爍）的動態特徵。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_16",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "某百貨公司在電扶梯上加裝了震動感測器，利用資訊系統持續監控。當系統發現「A 電扶梯的馬達軸承震動頻率連續 10 分鐘偏離正常範疇，雖然尚未故障，但預估 48 小時內有高機率損壞」，系統自動派發維修單給巡檢工程師。這種應用在營運管理中稱為下列哪一項？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "事後故障報修（Reactive Maintenance）"
+        },
+        {
+          "id": "opt_b",
+          "text": "預測性維護（Predictive Maintenance）"
+        },
+        {
+          "id": "opt_c",
+          "text": "定期徹底檢修（Routine Overhaul）"
+        },
+        {
+          "id": "opt_d",
+          "text": "緊急搶修（Emergency Repair）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "在故障前依感測數據預估損壞並派工，是預測性維護。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_17",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "訪客每一次點擊廣告進入廣告主網站，廣告主需要花費的金額，是指下列何種電子商務指標？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "CPC（Cost-per-Click）"
+        },
+        {
+          "id": "opt_b",
+          "text": "CTR（Click through rate）"
+        },
+        {
+          "id": "opt_c",
+          "text": "CPM（Cost Per 1000 impression）"
+        },
+        {
+          "id": "opt_d",
+          "text": "Conversion rate"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "每次點擊廣告需付費的指標是 CPC（Cost-per-Click）。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_18",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "商業智慧系統對於企業的成效，下列敘述何者錯誤？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "量測商業智慧系統的成功，要依其終端使用者與間接受用者的角度為主"
+        },
+        {
+          "id": "opt_b",
+          "text": "產品顧客不屬於商業智慧系統的間接受用者"
+        },
+        {
+          "id": "opt_c",
+          "text": "商業智慧系統所帶來的效益也會有長鞭效應"
+        },
+        {
+          "id": "opt_d",
+          "text": "商業智慧系統所帶來的效益也需要長期關注"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "產品顧客是 BI 系統的間接受用者之一，「不屬於」錯誤。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_19",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "在企業進行營運智慧（Operations Intelligence, OI）規劃時，若欲確保分析結果具可靠性與決策價值，管理者應優先評估下列哪一項資料品質（Data Quality）指標「最」為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "資料呈現的美觀性（Aesthetic of Data Presentation）"
+        },
+        {
+          "id": "opt_b",
+          "text": "資料的完整性（Completeness）與一致性（Consistency）"
+        },
+        {
+          "id": "opt_c",
+          "text": "資料的檔案格式多樣性（File Format Variety）"
+        },
+        {
+          "id": "opt_d",
+          "text": "資料的儲存容量大小（Storage Capacity）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "分析可靠性優先看資料完整性與一致性等資料品質指標。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_20",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "在 CRM 客戶關係管理中，企業常透過 RFM 模型（Recency、Frequency、Monetary）進行客戶價值分群。其中，「Recency」的意義最接近下列哪一項敘述？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "客戶在特定期間內的平均消費金額"
+        },
+        {
+          "id": "opt_b",
+          "text": "客戶最近一次交易距今的時間長短"
+        },
+        {
+          "id": "opt_c",
+          "text": "客戶在特定期間內的交易次數"
+        },
+        {
+          "id": "opt_d",
+          "text": "客戶對企業產品的整體滿意度"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "RFM 的 Recency 指最近一次交易距今的時間長短。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_21",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "企業在評估營運智慧專案的「技術面基礎設施」時，評估項目通常包含硬體平台、中介軟體平台以及下列哪一項？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "功能部門的運作（Operational of Function Departments）"
+        },
+        {
+          "id": "opt_b",
+          "text": "營運活動的作業流程（Operational Process）"
+        },
+        {
+          "id": "opt_c",
+          "text": "詮釋資料資料庫（Metadata Repository）"
+        },
+        {
+          "id": "opt_d",
+          "text": "資料庫管理系統平台（Database Management System Platform, DBMS Platform）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "技術面基礎設施含硬體、中介軟體與資料庫管理系統平台（DBMS Platform）。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_22",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "專案經理在規劃營運智慧專案時，若需考慮任務間的「先行關係」與「相依關係」，且在不確定完成任務所需時間的情況下獲取較準確的估計，通常會建議採用下列何種方法？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "甘特圖（Gantt Chart）"
+        },
+        {
+          "id": "opt_b",
+          "text": "計畫評核技術（Program Evaluation and Review Technique, PERT）"
+        },
+        {
+          "id": "opt_c",
+          "text": "數位儀表板（Digital Dashboard）"
+        },
+        {
+          "id": "opt_d",
+          "text": "知識管理系統（Knowledge Management System, KMS）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "PERT 以先行/相依關係與不確定工時估計，適合不確定完成時間的專案估計。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_23",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "「任何企業對顧客都有存在的價值，這個價值決定顧客的期望」，此敘述是屬於顧客關係管理策略發展循環「PEPSI」（Position and Value Proposition、experience of customer、prefer process、segmentation、information）模式的哪一步驟？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "企業的定位和價值主張"
+        },
+        {
+          "id": "opt_b",
+          "text": "了解顧客的經驗"
+        },
+        {
+          "id": "opt_c",
+          "text": "選擇最適流程"
+        },
+        {
+          "id": "opt_d",
+          "text": "歸類"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "「企業對顧客的價值決定顧客期望」屬 PEPSI 的定位與價值主張步驟。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_24",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "企業基礎設施評估中的「非技術面基礎設施」，針對營運所產生的資料以及儲存於資料庫中的資料，評估其欄位、名稱、儲存位置與資料型態是否有明確定義的項目為下列哪一項？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "營運活動的作業流程（Operational Process）"
+        },
+        {
+          "id": "opt_b",
+          "text": "企業應用系統（Corporate Application Systems）"
+        },
+        {
+          "id": "opt_c",
+          "text": "詮釋資料資料庫（Metadata Repository）"
+        },
+        {
+          "id": "opt_d",
+          "text": "企業營運資料（Corporate Operational Data）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "欄位、名稱、儲存位置與型態的定義管理屬詮釋資料資料庫（Metadata Repository）。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_25",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "針對商業智慧（BI）專案規劃執行步驟之敘述，下列何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "工作分解結構（WBS）可用來表達專案中各項任務及開始、結束及執行所需時間"
+        },
+        {
+          "id": "opt_b",
+          "text": "關鍵路徑法（CPM）決定計畫可完成的最短時間"
+        },
+        {
+          "id": "opt_c",
+          "text": "計畫評核術（PERT）是將整個專案分解成數個任務及其下所包含的活動"
+        },
+        {
+          "id": "opt_d",
+          "text": "甘特圖（Gaannt chart）一種使用樂觀、悲觀與實際時間來計算特定任務預期時間"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "CPM 關鍵路徑決定計畫可完成的最短時間；WBS 是任務分解、PERT 用三時估計、甘特圖呈現時程。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_26",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "某零售企業已建置資料倉儲，並利用 OLAP（Online Analytical Processing）分析近五年的銷售資料。分析人員希望比較不同年度、不同地區及不同產品類別的銷售績效，並可依需求快速切換分析角度，以找出影響營收變化的主要因素。依據上述情境，下列何項「最」為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "OLAP 主要透過即時更新交易資料，提高訂單新增與修改效率，因此適合作為日常交易系統"
+        },
+        {
+          "id": "opt_b",
+          "text": "OLAP 可利用多維度資料模型，從不同分析主題與角度進行交叉分析，以支援決策分析"
+        },
+        {
+          "id": "opt_c",
+          "text": "OLAP 主要功能是建立資料倉儲，因此分析前不需先完成資料整合與轉換"
+        },
+        {
+          "id": "opt_d",
+          "text": "OLAP 為降低儲存空間需求，通常不會預先計算資料彙總結果，而是於查詢時重新計算所有資料"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "OLAP 以多維度模型交叉分析不同年度/地區/產品類別，支援決策分析。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_27",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "關於關聯式資料庫中「資料表（Table）」、「屬性（Attribute）」與「紀錄（Record）」三者的關係，下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "一個資料表由多個紀錄組成，每筆紀錄包含多個屬性"
+        },
+        {
+          "id": "opt_b",
+          "text": "一個屬性可包含多個資料表，一筆紀錄可包含多個資料庫"
+        },
+        {
+          "id": "opt_c",
+          "text": "一個資料表只能有一筆紀錄，但可有多個屬性"
+        },
+        {
+          "id": "opt_d",
+          "text": "一筆紀錄可同時存在於不同資料表中，因此不需建立任何關聯"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "資料表由多筆紀錄組成，每筆紀錄含多個屬性。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_28",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "某零售企業在台北、新竹、台中及台南皆設有獨立的交易資料庫。總公司希望整合各分公司的歷史交易資料，以分析全國銷售趨勢、會員消費行為及商品績效，因此建置資料倉儲（Data Warehouse）。根據上述情境，下列何項「最」為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "資料倉儲主要用於即時處理交易資料，以提升交易處理效率"
+        },
+        {
+          "id": "opt_b",
+          "text": "資料倉儲將不同來源的資料整合、轉換後集中儲存，主要支援查詢、分析及決策"
+        },
+        {
+          "id": "opt_c",
+          "text": "建立資料倉儲後，即可完全取代各分公司的交易資料庫"
+        },
+        {
+          "id": "opt_d",
+          "text": "資料倉儲中的資料通常不需經過整理與轉換，即可直接進行分析"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "資料倉儲整合轉換不同來源歷史資料集中儲存，支援查詢、分析與決策，不取代交易系統。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_29",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "關於關聯式資料庫（Relational Database）的敘述，下列何項正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "每一筆紀錄（Record）可同時代表多個實體（Object）"
+        },
+        {
+          "id": "opt_b",
+          "text": "關聯式資料庫主要利用實體－關係模型（Entity-Relationship Model）描述資料之間的關聯"
+        },
+        {
+          "id": "opt_c",
+          "text": "關聯式資料庫中的每一個資料表只能包含一種資料型態"
+        },
+        {
+          "id": "opt_d",
+          "text": "SQL（Structured Query Language）的主要用途是建立作業系統與資料庫之間的連線"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "關聯式資料庫以實體－關係模型描述資料關聯；SQL 是查詢語言。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_30",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "關於資料品質檢查方法之敘述，下列何者錯誤？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "欄位檢查：就單筆資料確保由來源系統輸入的資料包含目標系統期望的資料"
+        },
+        {
+          "id": "opt_b",
+          "text": "結構檢查：專注於單一欄位之正確性"
+        },
+        {
+          "id": "opt_c",
+          "text": "資料檢查：對單筆資料做業務規則檢查"
+        },
+        {
+          "id": "opt_d",
+          "text": "值檢查：在資料規則上做合理的延伸，如彙總計算後進行分析判斷"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "結構檢查關注資料結構/格式整體而非單一欄位正確性，故 B 錯誤。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_31",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "某零售企業的資料倉儲存放大量會員個人資料與交易紀錄，供各部門進行營運分析。就資料防護的角度而言，下列做法何者最「不」恰當？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "依使用者角色設定資料表的存取權限，僅開放業務所需的欄位"
+        },
+        {
+          "id": "opt_b",
+          "text": "將資料倉儲的備份媒體一併納入安全管理，避免備份資料外流"
+        },
+        {
+          "id": "opt_c",
+          "text": "為方便分析人員取用，將含完整個人資料的資料表匯出，並置於公用雲端資料夾共享"
+        },
+        {
+          "id": "opt_d",
+          "text": "提供資料給外部廠商分析前，先將姓名、身分證統一編號等可直接識別個人的欄位去識別化"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "將完整個資匯出放公用雲端共享違反最小權限與個資防護，最不恰當。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_32",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "有效的資料倉儲核心在於能自動加入高品質資料至資料倉儲中的流程，下列何者「不」包括此流程？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "提取（Extract）"
+        },
+        {
+          "id": "opt_b",
+          "text": "轉換（Transform）"
+        },
+        {
+          "id": "opt_c",
+          "text": "分析（Analyze）"
+        },
+        {
+          "id": "opt_d",
+          "text": "載入（Load）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "ETL 流程為提取、轉換、載入，不含分析（Analyze）。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_33",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "某影音串流平台希望分析使用者觀看影片、留言內容、按讚紀錄及觀看時間，以建立個人化推薦系統。由於資料型態多元且持續快速增加，因此規劃採用適合的大數據儲存架構。依據上述情境，下列何項「最」為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "將所有資料轉換為 Excel 檔，再以關聯式資料庫集中管理"
+        },
+        {
+          "id": "opt_b",
+          "text": "採用 NoSQL 資料庫儲存大量且多樣化資料，再搭配分析工具進行資料探勘"
+        },
+        {
+          "id": "opt_c",
+          "text": "將影片與留言全部拆解成固定欄位後，再以交易資料庫即時分析"
+        },
+        {
+          "id": "opt_d",
+          "text": "因影片屬非結構化資料，因此無法納入推薦系統分析"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "官方答案為 A；惟依題意，多元快速增長資料通常以 NoSQL 搭配分析工具較適切（B），本題答案存疑，入庫依官方答案。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_34",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "某企業整合多個通路的會員資料，發現部分會員資料含有「電話」欄位、部分含有「地址」欄位，並非每筆資料都具備相同欄位，且未來仍可能依行銷需求增加新欄位。依資料性質，下列敘述何者最適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "結構化資料欄位固定且先有結構再有資料，最能彈性因應欄位的增減"
+        },
+        {
+          "id": "opt_b",
+          "text": "非結構化資料沒有固定欄位，因此最便於依欄位進行查詢"
+        },
+        {
+          "id": "opt_c",
+          "text": "只要將各通路資料統一轉存為相同的表格檔案，即可解決欄位不一致的問題"
+        },
+        {
+          "id": "opt_d",
+          "text": "半結構化資料同時具備欄位概念與欄位可拓展性，可依需求增減欄位，較符合此需求"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "欄位不固定、可依需求增減，屬半結構化資料特性。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_35",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "某電信公司將客服通話錄音轉為文字，再從中擷取「抱怨類別」與「情緒分數」等欄位，使原本無法直接計算的資料能進行量化分析。此一將非數字資料轉換為可量化分析資料的過程，稱為下列哪一項？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "特徵工程（Feature Engineering）"
+        },
+        {
+          "id": "opt_b",
+          "text": "資料稽核（Data Auditing）"
+        },
+        {
+          "id": "opt_c",
+          "text": "資料視覺化（Data Visualization）"
+        },
+        {
+          "id": "opt_d",
+          "text": "資料庫正規化（Database Normalization）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "把錄音轉文字再擷取抱怨類別與情緒分數等可量化欄位，是特徵工程。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_36",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "某電商公司同時蒐集下列五種資料。(1) 顧客基本資料（會員編號、姓名、生日）； (2) 商品交易紀錄（訂單、金額、日期）；(3) 商品評論文字；(4) 商品展示影片；(5) 智慧物流車 GPS 與溫度感測資料。公司希望兼顧交易管理與大數據分析，因此規劃資料儲存架構。依據各類資料特性與資料庫應用，下列哪一項「最」為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "將 (1) (3) 存放於關聯式資料庫，(2) (4) (5) 則可依需求採用 NoSQL 等適合的大數據儲存方式"
+        },
+        {
+          "id": "opt_b",
+          "text": "將 (1) (2) 存放於關聯式資料庫，(3) (4) (5) 則可依需求採用 NoSQL 等適合的大數據儲存方式"
+        },
+        {
+          "id": "opt_c",
+          "text": "將 (4) (5) 存放於關聯式資料庫，(1) (2) (3) 則可依需求採用 NoSQL 等適合的大數據儲存方式"
+        },
+        {
+          "id": "opt_d",
+          "text": "將 (3) (5) 存放於關聯式資料庫，(1) (2) (4) 則可依需求採用 NoSQL 等適合的大數據儲存方式"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "顧客基本資料與交易紀錄屬結構化資料放關聯式資料庫；評論、影片、感測資料以 NoSQL 等大數據儲存較適合。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_37",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "大數據時代常常有網路的資料交換格式（例如：JSON），請問這種資料格式是下列哪種型態？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "非結構化"
+        },
+        {
+          "id": "opt_b",
+          "text": "半結構化"
+        },
+        {
+          "id": "opt_c",
+          "text": "結構化"
+        },
+        {
+          "id": "opt_d",
+          "text": "混合結構化"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "JSON 有標籤欄位但結構可彈性擴充，屬半結構化資料。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_38",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "企業蒐集的類別資料中，有些類別彼此之間沒有大小或先後順序之分。下列何者屬於此類「沒有順序」的資料？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "顧客所購買車款的顏色（白色、灰色、黑色）"
+        },
+        {
+          "id": "opt_b",
+          "text": "會員等級（普卡、金卡、白金卡）"
+        },
+        {
+          "id": "opt_c",
+          "text": "顧客滿意度（非常不滿意、不滿意、普通、滿意、非常滿意）"
+        },
+        {
+          "id": "opt_d",
+          "text": "顧客年齡層（20 歲以下、21 ～ 30 歲、31 ～ 40 歲）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "車款顏色無大小順序，屬名目（無順序）類別資料；等級、滿意度、年齡層皆有順序。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_39",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "下列何種「不」屬於非結構化資料的形式？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "表格"
+        },
+        {
+          "id": "opt_b",
+          "text": "圖片"
+        },
+        {
+          "id": "opt_c",
+          "text": "影片"
+        },
+        {
+          "id": "opt_d",
+          "text": "文字"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "表格是結構化資料形式；圖片、影片、文字屬非結構化。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_40",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "量化資料可分為連續型與離散型。下列哪一項資料屬於離散型（Discrete）資料？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "冷藏物流車的車廂溫度"
+        },
+        {
+          "id": "opt_b",
+          "text": "門市每日的來客人數"
+        },
+        {
+          "id": "opt_c",
+          "text": "宅配包裹的重量"
+        },
+        {
+          "id": "opt_d",
+          "text": "顧客在網站上的停留時間"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "來客人數是可數的整數，屬離散型資料；溫度、重量、停留時間為連續型。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_41",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "不符合原制定規則的資料須調查其原因，並研擬改善計畫，此動作為維護資料品質的哪一步驟？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "資料概述（Data Overview）"
+        },
+        {
+          "id": "opt_b",
+          "text": "資料清理（Data Cleansing）"
+        },
+        {
+          "id": "opt_c",
+          "text": "資料監控（Data Monitoring）"
+        },
+        {
+          "id": "opt_d",
+          "text": "資料稽核（Data Audit）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "調查不符合規則資料的原因並研擬改善計畫，屬資料稽核步驟。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_42",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "關於資料品質檢查之敘述，下列何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "正確性（Correct）檢查：檢查資料的值及其描述是否只有一個意思或解釋"
+        },
+        {
+          "id": "opt_b",
+          "text": "明確性（Unambiguous）檢查：檢查欄位資料的值是否完全，以及資料合計筆數是否正確"
+        },
+        {
+          "id": "opt_c",
+          "text": "一致性（Consistent）檢查：檢查資料的值及其描述是否統一的採用固定的方式來表示"
+        },
+        {
+          "id": "opt_d",
+          "text": "完全性（Complete）檢查：檢查資料的值及其描述是否真實反映客觀事實"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "一致性檢查是確認資料值與描述以統一固定方式表示。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_43",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "分析人員以箱型圖（Box Plot）檢查門市每日退貨件數，已知第一四分位數 Q1 = 20、第三四分位數 Q3 = 40。若以「低於 Q1 − 1.5 × IQR 或高於 Q3 + 1.5 × IQR」作為判定離群值的標準，下列哪一筆資料會被視為離群值？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "5"
+        },
+        {
+          "id": "opt_b",
+          "text": "38"
+        },
+        {
+          "id": "opt_c",
+          "text": "65"
+        },
+        {
+          "id": "opt_d",
+          "text": "85"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "IQR=40-20=20，上界=40+1.5×20=70，下界=20-30=-10；85 超過上界為離群值。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_44",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "長條圖（Bar Chart）與直方圖（Histogram）為常見的資料圖示法，關於兩者之間的差異，下列何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "兩者皆用於類別型資料"
+        },
+        {
+          "id": "opt_b",
+          "text": "兩者皆用於數值型資料"
+        },
+        {
+          "id": "opt_c",
+          "text": "長條圖用於類別型資料，直方圖用於數值型資料"
+        },
+        {
+          "id": "opt_d",
+          "text": "直方圖用於類別型資料，長條圖用於數值型資料"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "長條圖用於類別型資料，直方圖用於數值型資料的次數分配。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_45",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "實務上處理缺漏值有不同作法，請問何者作法最「不」恰當？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "將缺漏值填補為零"
+        },
+        {
+          "id": "opt_b",
+          "text": "填上缺漏值變數的平均值"
+        },
+        {
+          "id": "opt_c",
+          "text": "透過數學上插補法補值"
+        },
+        {
+          "id": "opt_d",
+          "text": "透過統計方法如迴歸模型補值"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "把缺漏值直接填零會扭曲分布與統計結果，最不恰當。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_46",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "行銷人員欲以 K-means（K 平均法）依顧客的「年收入（元）」與「年齡（歲）」進行分群。由於兩個變數的數值尺度差異很大，若直接計算距離，分群結果將幾乎由年收入主導。進行分群前，最適合先執行下列哪一項資料前處理？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "以年收入的平均數填補所有顧客的年齡缺漏值"
+        },
+        {
+          "id": "opt_b",
+          "text": "將年收入轉換為「高、中、低」三類後刪除原始數值"
+        },
+        {
+          "id": "opt_c",
+          "text": "刪除年齡欄位，僅以年收入進行分群"
+        },
+        {
+          "id": "opt_d",
+          "text": "將各變數標準化（例如轉換為 Z 分數），使其尺度一致"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "K-means 以距離分群，尺度差異大須先標準化（如 Z 分數）使尺度一致。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_47",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "在蒐集完某購物平台顧客每次登入瀏覽時間的資料後，分析人員將瀏覽時間的次數分配，經平滑處理後的圖形表示如附圖，試問從此資訊可得知瀏覽時間相關統計值符合下列何者關係？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "眾數 > 中位數 > 平均數"
+        },
+        {
+          "id": "opt_b",
+          "text": "眾數 > 平均數 > 中位數"
+        },
+        {
+          "id": "opt_c",
+          "text": "中位數 > 眾數 > 平均數"
+        },
+        {
+          "id": "opt_d",
+          "text": "平均數 > 中位數 > 眾數"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "附圖為右偏（正偏）分布，長尾在右，平均數>中位數>眾數。",
+      "year": "115-2",
+      "category": "營運智慧概論",
+      "questionGroupId": "1"
+    },
+    {
+      "id": "q_bi_primary1_115-2_48",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "某零售業主管希望根據客戶的過去購買記錄、瀏覽行為與人口統計資料，建立模型來預測客戶在未來 30 天內是否會流失（即不再購買）。下列何種機器學習（Machine Learning）的學習方式最適合此需求？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "監督式學習（Supervised Learning），使用有標記的歷史流失數據進行訓練"
+        },
+        {
+          "id": "opt_b",
+          "text": "非監督式學習（Unsupervised Learning），自動從無標記數據中找出客戶集群"
+        },
+        {
+          "id": "opt_c",
+          "text": "強化學習（Reinforcement Learning），透過試誤學習找出最佳行銷策略"
+        },
+        {
+          "id": "opt_d",
+          "text": "半監督式學習（Semi-supervised Learning），訓練數據中所有樣本皆無標記"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "有歷史流失標記可訓練分類模型預測未來流失，屬監督式學習。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_49",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "某製造業使用機器學習模型預測設備故障，訓練完成後發現模型在訓練數據集上的準確率達 99%，但在測試數據集上的準確率僅有 63%。下列何項最能描述此模型所面臨的問題？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "配適不足（Underfitting），模型過於簡單，無法學習訓練數據中的規律"
+        },
+        {
+          "id": "opt_b",
+          "text": "過度配適（Overfitting），模型過度記憶訓練數據的細節與雜訊，導致泛化能力不足"
+        },
+        {
+          "id": "opt_c",
+          "text": "數據不平衡（Data Imbalance），故障樣本數量遠少於正常樣本導致偏差"
+        },
+        {
+          "id": "opt_d",
+          "text": "特徵工程不足（Insufficient Feature Engineering），輸入變數與設備故障無相關性"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "訓練準確率 99%、測試僅 63%，是過度配適、泛化能力不足。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    },
+    {
+      "id": "q_bi_primary1_115-2_50",
+      "questionBank": "bi_primary1",
+      "type": "single",
+      "question": "某企業產銷協調會議中，資料科學家說明：「本月我們運用深度學習（Deep Learning）中的卷積神經網路（Convolutional Neural Network, CNN），分析生產線上的產品影像，自動偵測瑕疵品，準確率達 97%。」下列何項最能說明卷積神經網路（CNN）在此案例中適合影像分析的核心原因？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "CNN 採用遞迴結構，能記憶時間序列中的長期依賴關係，適合分析銷售趨勢"
+        },
+        {
+          "id": "opt_b",
+          "text": "CNN 透過卷積層（Convolutional Layer）自動從影像中萃取局部空間特徵（如邊緣、紋理），適合影像辨識與分類"
+        },
+        {
+          "id": "opt_c",
+          "text": "CNN 透過注意力機制（Attention Mechanism）對文字評論進行語意分析，判斷客戶情感"
+        },
+        {
+          "id": "opt_d",
+          "text": "CNN 透過強化學習對生產排程進行最佳化，以最大化整體產線效率"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "CNN 以卷積層萃取邊緣、紋理等局部空間特徵，適合影像辨識與分類。",
+      "year": "115-2",
+      "category": "營運智慧概論"
+    }
+  ]
+}

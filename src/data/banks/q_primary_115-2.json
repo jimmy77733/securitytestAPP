@@ -1,0 +1,3002 @@
+[
+  {
+    "id": "q_primary_115-2_s_1",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "在設定防火牆時，若想確保內部網路的 IP 位址不被外部直接看到，通常會啟用哪項功能？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "DHCP（Dynamic Host Configuration Protocol）"
+      },
+      {
+        "id": "opt_b",
+        "text": "ARP Proxy（Address Resolution Protocol Proxy）"
+      },
+      {
+        "id": "opt_c",
+        "text": "IDS（Intrusion-detection system）"
+      },
+      {
+        "id": "opt_d",
+        "text": "NAT（Network Address Translation）"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "NAT 將內部私有 IP 轉換為公開 IP 對外通訊，使外部無法直接看到內部網路位址。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_2",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "關於微分段（Microsegmentation）與虛擬區域網路分段（VLAN Segmentation）的差異，下列何項說明最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "兩者在雲端環境中的功能完全相同，僅名稱不同"
+      },
+      {
+        "id": "opt_b",
+        "text": "虛擬區域網路分段可針對單一工作負載進行細粒度的存取控制，而微分段僅能以網路層為單位進行隔離"
+      },
+      {
+        "id": "opt_c",
+        "text": "微分段可針對個別工作負載或虛擬機器進行細粒度的存取控制，而虛擬區域網路分段通常以網路層為單位進行隔離"
+      },
+      {
+        "id": "opt_d",
+        "text": "微分段僅適用於實體網路設備，無法應用於雲端基礎架構"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "微分段可對個別工作負載/VM 做細粒度存取控制；VLAN 分段以網路（子網）為單位，粒度較粗。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_3",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "攻擊者發動邊界閘道器協定劫持（BGP Hijacking）時，最主要的操控目標為下列何項資源？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "目標網域的網域名稱系統（Domain Name System, DNS）解析記錄"
+      },
+      {
+        "id": "opt_b",
+        "text": "目標網路的 IP 位址前綴（IP Prefix）路由宣告"
+      },
+      {
+        "id": "opt_c",
+        "text": "目標設備的媒體存取控制位址（Media Access Control Address, MAC Address）"
+      },
+      {
+        "id": "opt_d",
+        "text": "目標主機的動態主機設定協定（Dynamic Host Configuration Protocol, DHCP）租約"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "BGP Hijacking 操控的是 IP 前綴（Prefix）的路由宣告，將流量導向攻擊者控制的路徑。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_4",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某企業部署次世代防火牆（NGFW），並設定以下檢查條件：「1. 依來源與目的 IP 位址限制跨網段流量。2. 依 TCP／UDP 通訊埠及連線狀態允許特定服務。3. 識別實際應用程式，並依 URL 類別及應用程式行為進行管制。」上述功能主要分別對應 OSI 模型的哪些層級？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "第 2 層資料連結層、第 3 層網路層及第 4 層傳輸層"
+      },
+      {
+        "id": "opt_b",
+        "text": "第 3 層網路層、第 4 層傳輸層及第 7 層應用層"
+      },
+      {
+        "id": "opt_c",
+        "text": "第 3 層網路層、第 5 層會議層及第 6 層表達層"
+      },
+      {
+        "id": "opt_d",
+        "text": "第 4 層傳輸層、第 6 層表達層及第 7 層應用層"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "依 IP 限制屬第 3 層、依埠與連線狀態屬第 4 層、識別應用程式與 URL 類別屬第 7 層。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_5",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "在區域網路（LAN）環境中，攻擊者持續發送偽造的回應封包，將目標閘道器的 IP 位址與自己的 MAC 位址綁定，攔截受害者的流量。這種攻擊手法稱為下列何項？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "BGP Hijacking"
+      },
+      {
+        "id": "opt_b",
+        "text": "DHCP Starvation"
+      },
+      {
+        "id": "opt_c",
+        "text": "DNS Poisoning"
+      },
+      {
+        "id": "opt_d",
+        "text": "ARP Spoofing"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "偽造 ARP 回應將閘道器 IP 綁定攻擊者 MAC 以攔截流量，屬 ARP Spoofing。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_6",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公司發現使用者可能收到遭偽造的 DNS 解析結果，因此希望解析端能驗證收到的 DNS 紀錄是否經權威區域數位簽署，且資料未遭竄改。下列何項機制最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "DNSSEC"
+      },
+      {
+        "id": "opt_b",
+        "text": "DNS Zone Transfer"
+      },
+      {
+        "id": "opt_c",
+        "text": "mDNS"
+      },
+      {
+        "id": "opt_d",
+        "text": "DoH"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "DNSSEC 以數位簽章驗證 DNS 紀錄來源與完整性；DoH 加密傳輸但不驗證權威簽署，Zone Transfer 是區域傳送。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_7",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "在網路管理與監控中，若要將交換機（Switch）特定埠（Port）的流量完整複製一份並發送到指定的安全檢測設備（如 NIDS），應設定交換機的下列何種功能？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "Link Aggregation"
+      },
+      {
+        "id": "opt_b",
+        "text": "連接埠鏡像（Port Mirroring）"
+      },
+      {
+        "id": "opt_c",
+        "text": "VLAN Trunking"
+      },
+      {
+        "id": "opt_d",
+        "text": "Port Security"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "連接埠鏡像（Port Mirroring/SPAN）將特定埠流量複製一份送至 NIDS 等檢測設備。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_8",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某企業希望降低員工在外部網路查詢網域名稱時，查詢內容遭同網段攻擊者竊聽的風險，同時也關注 DNS 回應遭偽造的問題。關於 DNS 安全擴充（DNSSEC）與 DNS over HTTPS（DoH）的特性，下列敘述何者最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "DNSSEC 以數位簽章驗證 DNS 回應的來源與完整性，但不加密查詢內容；DoH 加密用戶端與解析器之間的查詢"
+      },
+      {
+        "id": "opt_b",
+        "text": "DNSSEC 以對稱加密保護用戶端 DNS 查詢內容的機密性；DoH 以數位簽章驗證權威名稱伺服器回應的真實性"
+      },
+      {
+        "id": "opt_c",
+        "text": "DNSSEC 與 DoH 皆會加密用戶端至權威名稱伺服器之間的完整查詢路徑，兩者功能相近可擇一導入"
+      },
+      {
+        "id": "opt_d",
+        "text": "DoH 透過 UDP 53 埠傳送加密查詢以相容既有防火牆規則；DNSSEC 則改以 TCP 853 埠傳送簽章紀錄"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "DNSSEC 驗證來源與完整性但不加密查詢；DoH 加密用戶端與解析器間查詢。DoH 走 HTTPS 443 埠，非 UDP 53/TCP 853（853 為 DoT）。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_9",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "關於 NTLM 協定的安全性，下列何項攻擊手法最能直接利用 NTLM 協定的驗證機制弱點？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "位址解析協定網域伺服器欺騙（ARP Spoofing）"
+      },
+      {
+        "id": "opt_b",
+        "text": "NTLM 中繼攻擊（NTLM Relay Attack）"
+      },
+      {
+        "id": "opt_c",
+        "text": "SQL 資料隱碼攻擊（SQL Injection）"
+      },
+      {
+        "id": "opt_d",
+        "text": "網域名稱伺服系統快取汙染（DNS Cache Poisoning）"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "NTLM Relay 將受害者的 NTLM 驗證轉送至其他伺服器冒用身分，直接利用 NTLM 挑戰-回應機制弱點。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_10",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某企業內部稽核發現，其網站目前採用以 RSA 進行金鑰傳輸（RSA Key Transport）的 TLS 1.2 加密套件。稽核人員指出，若伺服器私鑰日後外洩，攻擊者可解密過去側錄的加密流量。資安團隊評估改善方向時，下列何項調整「最」能降低此風險？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "將伺服器憑證的 RSA 金鑰長度由 2048 位元提升至 4096 位元，增加私鑰遭破解的難度"
+      },
+      {
+        "id": "opt_b",
+        "text": "將對稱加密演算法由 AES-128-CBC 改為 AES-256-CBC，提升每筆傳輸資料的加密強度"
+      },
+      {
+        "id": "opt_c",
+        "text": "改用以臨時性橢圓曲線 Diffie-Hellman（ECDHE）交換金鑰的加密套件，使各工作階段金鑰相互獨立"
+      },
+      {
+        "id": "opt_d",
+        "text": "縮短伺服器憑證有效期限並啟用 OCSP 裝訂（OCSP Stapling），加速憑證撤銷狀態的查驗與更新確認"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "ECDHE 具前向保密（Forward Secrecy），各工作階段金鑰獨立，伺服器私鑰外洩也無法解密過去流量；加長 RSA 金鑰或換 AES 強度都無法解決此問題。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_11",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某電子商務網站已全面提供 HTTPS 服務，但使用者在公共 Wi-Fi 環境下於瀏覽器網址列直接輸入網域名稱（未輸入 https://）時，首次請求仍以 HTTP 送出，存在遭中間人攔截並維持明文連線（SSL Stripping）的風險。下列何項措施最能直接降低此風險？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "於 HTTP 80 埠設定 301 永久重新導向至 HTTPS 網址，使收到 HTTP 請求後自動轉換為加密連線"
+      },
+      {
+        "id": "opt_b",
+        "text": "於 HTTPS 回應加入 HTTP 嚴格傳輸安全（HSTS）標頭，並將網域申請列入瀏覽器 HSTS 預載清單"
+      },
+      {
+        "id": "opt_c",
+        "text": "將網站憑證更換為延伸驗證（Extended Validation, EV）憑證，並透過憑證驗證提升網站身分辨識能力"
+      },
+      {
+        "id": "opt_d",
+        "text": "於伺服器停用 TLS 1.0 與 TLS 1.1，並將 TLS 1.2 設為可接受的最低協定版本以提升連線強度"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "HSTS 強制瀏覽器以 HTTPS 連線，預載清單更可保護首次造訪，防 SSL Stripping；301 導向的首次 HTTP 請求仍可被攔截。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_12",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某企業開發的行動應用程式（App）以 HTTPS 與後端 API 通訊。滲透測試人員於測試手機安裝自行產生的根憑證並設定代理伺服器後，即可解讀 App 的 API 流量內容。若開發團隊希望提高此類流量攔截的難度，下列何項作法最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "將 App 與後端 API 的通訊協定由 TLS 1.2 升級為 TLS 1.3，以較新的握手流程建立連線"
+      },
+      {
+        "id": "opt_b",
+        "text": "將 API 請求與回應內容以 Base64 編碼後再傳送，避免敏感欄位直接出現在網路封包中"
+      },
+      {
+        "id": "opt_c",
+        "text": "於 App 加入 Root 與越獄（Jailbreak）環境偵測，偵測到異常執行環境時提示使用者"
+      },
+      {
+        "id": "opt_d",
+        "text": "於 App 實作憑證綁定（Certificate Pinning），比對伺服器憑證或公鑰是否符合預期值"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "憑證綁定（Certificate Pinning）使 App 只信任預期的伺服器憑證/公鑰，即使安裝自簽根憑證也無法攔截。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_13",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公司總部與海外分公司之間需透過網際網路建立站對站（Site-to-Site）IPsec 連線。資安需求為：需提供傳輸資料的機密性，且外部觀察者不應從封包得知內部主機的原始 IP 位址。下列何種 IPsec 組態最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "採用封裝安全酬載（ESP）協定，搭配通道模式（Tunnel Mode）"
+      },
+      {
+        "id": "opt_b",
+        "text": "採用鑑別標頭（AH）協定，搭配傳輸模式（Transport Mode）"
+      },
+      {
+        "id": "opt_c",
+        "text": "採用封裝安全酬載（ESP）協定，搭配傳輸模式（Transport Mode）"
+      },
+      {
+        "id": "opt_d",
+        "text": "採用鑑別標頭（AH）協定，搭配通道模式（Tunnel Mode）"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "ESP 提供機密性（加密），通道模式封裝原始 IP 標頭、隱藏內部主機位址；AH 不加密，傳輸模式不隱藏原始 IP。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_14",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某銀行行動 App 以簡訊一次性密碼（SMS OTP）作為轉帳交易的驗證方式。近期發生多起攻擊者以社交工程向電信業者申辦 SIM 卡置換（SIM Swapping），接管受害者門號後完成轉帳的案例。下列何項改善方向最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "將簡訊 OTP 有效時間由 5 分鐘縮短為 1 分鐘，並將 OTP 位數由 6 位數增加為 8 位數"
+      },
+      {
+        "id": "opt_b",
+        "text": "改採與裝置綁定的驗證機制，例如以裝置安全硬體保存私鑰的 FIDO2 或 App 推播簽章確認"
+      },
+      {
+        "id": "opt_c",
+        "text": "要求使用者每 90 天變更一次登入密碼，並提高密碼長度與字元複雜度的要求，以強化帳號登入安全"
+      },
+      {
+        "id": "opt_d",
+        "text": "將簡訊 OTP 改以語音電話播報方式傳送，避免簡訊內容遭手機上的惡意 App 讀取"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "SIM Swapping 使簡訊 OTP 落入攻擊者手中，應改採裝置綁定的 FIDO2/App 簽章等抗釣魚機制；縮短有效時間或改語音都無法解決門號被接管。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_15",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某機構要求所有 Linux 伺服器啟用「唯讀檔案系統（Read-Only）」以防範惡意程式竄改。下列何種風險最有可能因此增加？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "系統效能降低"
+      },
+      {
+        "id": "opt_b",
+        "text": "系統更新與維護受阻"
+      },
+      {
+        "id": "opt_c",
+        "text": "使用者認證失敗率增加"
+      },
+      {
+        "id": "opt_d",
+        "text": "系統更容易遭受 Rootkit 攻擊"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "唯讀檔案系統使修補、更新與設定變更受阻，增加系統更新與維護困難。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_16",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "關於 Linux 檔案權限設定，若檔案權限標示為 -rwxr-xr--，則下列敘述何者正確？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "所有人（Others）具有寫入權限"
+      },
+      {
+        "id": "opt_b",
+        "text": "群組（Group）具有執行權限"
+      },
+      {
+        "id": "opt_c",
+        "text": "擁有者（Owner）無法寫入該檔案"
+      },
+      {
+        "id": "opt_d",
+        "text": "此權限以數字表示為 764"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "-rwxr-xr--：擁有者 rwx、群組 r-x（有執行權）、其他人 r--；數字表示為 754，非 764。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_17",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公司分批為正式環境伺服器安裝作業系統安全更新。第一批伺服器更新完成後可正常啟動，監控亦未出現服務中斷，但應用系統開始偶發交易逾時，且同一批未更新伺服器未出現相同情況。此時下列何項處理方式最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "暫停後續更新，確認交易逾時與此次修補的關聯，再依既定回復條件決定是否還原"
+      },
+      {
+        "id": "opt_b",
+        "text": "維持目前更新狀態，增加應用服務監控頻率，再依後續異常發生情形決定是否調整"
+      },
+      {
+        "id": "opt_c",
+        "text": "將下一批伺服器套用相同更新，比較不同主機的執行結果，再確認是否屬於修補問題"
+      },
+      {
+        "id": "opt_d",
+        "text": "調整應用服務的逾時參數，降低交易失敗的發生比例，再持續觀察更新後的運作狀態"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "分批更新出現異常應暫停後續批次，確認與修補的關聯並依回復條件決定是否還原，避免擴大影響。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_18",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "有一種用來防範主記憶體損壞漏洞的技術，它會在每次程式啟動時，隨機改變行程（Process）中關鍵資料區域的記憶體位址（如堆疊、堆積、程式碼區段及共用函式庫等），請問這種技術叫做什麼？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "ASLR"
+      },
+      {
+        "id": "opt_b",
+        "text": "DEP"
+      },
+      {
+        "id": "opt_c",
+        "text": "CFG"
+      },
+      {
+        "id": "opt_d",
+        "text": "SEHOP"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "隨機改變堆疊、堆積、程式碼等記憶體位址的技術是 ASLR；DEP 防執行資料區，CFG 防控制流劫持。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_19",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公司在 Linux 伺服器提供 SFTP 服務，供外部維護廠商每日上傳設備報表，檔案後續由內部程式自動處理。管理人員需規劃廠商帳號及其系統存取方式，下列何項設定較符合資安需求？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "建立一般登入帳號，設定報表目錄帳號群組存取權限，並由檔案權限限制其他系統資料"
+      },
+      {
+        "id": "opt_b",
+        "text": "建立共用維護帳號，限制可登入的來源網段，並定期更新帳號驗證資訊"
+      },
+      {
+        "id": "opt_c",
+        "text": "建立專用傳輸帳號，限制可操作的檔案目錄，並停用非必要的互動式登入功能"
+      },
+      {
+        "id": "opt_d",
+        "text": "建立具管理權限帳號，限制可登入的來源網段，並完整記錄檔案傳輸活動"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "SFTP 廠商帳號應為專用傳輸帳號、限制目錄（chroot）並停用互動式 shell 登入，符合最小權限。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_20",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "駭客取得一台 Linux 伺服器的低權限帳號後，發現系統中存在 SUID 權限設定錯誤的程式，進而利用該程式取得 root 權限。這種攻擊屬於哪一種類型？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "水平權限提升（Horizontal Privilege Escalation）"
+      },
+      {
+        "id": "opt_b",
+        "text": "垂直權限提升（Vertical Privilege Escalation）"
+      },
+      {
+        "id": "opt_c",
+        "text": "憑證填充攻擊（Credential Stuffing）"
+      },
+      {
+        "id": "opt_d",
+        "text": "緩衝區溢位（Buffer Overflow）"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "由低權限帳號利用 SUID 程式取得 root，屬垂直權限提升（低權限→高權限）。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_21",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "關於「網頁快取投毒（Web Cache Poisoning）」攻擊的核心概念，下列何項說明最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "攻擊者透過暴力破解（Brute Force）方式猜測使用者的工作階段識別碼（Session ID），進而劫持合法使用者的工作階段"
+      },
+      {
+        "id": "opt_b",
+        "text": "攻擊者利用 SQL 注入（SQL Injection）手法，將惡意程式碼寫入後端資料庫中"
+      },
+      {
+        "id": "opt_c",
+        "text": "攻擊者透過篡改 DNS 伺服器的解析記錄，將使用者重新導向至惡意網站"
+      },
+      {
+        "id": "opt_d",
+        "text": "攻擊者透過操控未被納入快取鍵（Cache Key）的 HTTP 輸入，使快取伺服器儲存含有惡意內容的回應，並將其提供給其他使用者"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "網頁快取投毒操控未納入快取鍵的輸入，使快取儲存惡意回應並提供給其他使用者。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_22",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某 Java Web 應用程式將使用者的購物車物件序列化（Serialization）後存放於瀏覽器 Cookie 中，每次收到請求時，伺服器再將 Cookie 內容直接反序列化（Deserialization）還原為物件使用。資安顧問指出此設計存在高風險。關於此風險與改善方向，下列何項說明最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "攻擊者可讀取 Cookie 中的購物車內容，應將 Cookie 設定 Secure 屬性以防止內容於傳輸時外洩"
+      },
+      {
+        "id": "opt_b",
+        "text": "攻擊者可竄改序列化資料，使伺服器還原時觸發非預期的物件行為，應限制反序列化不可信任的資料"
+      },
+      {
+        "id": "opt_c",
+        "text": "攻擊者可重送舊的 Cookie 還原先前購物車，應於 Cookie 內加入時間戳記以防止重送攻擊"
+      },
+      {
+        "id": "opt_d",
+        "text": "反序列化大量物件會拖慢回應速度，應縮短 Cookie 有效期限以減少伺服器端的反序列化次數"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "反序列化不可信任資料可觸發非預期物件行為（gadget chain），應避免反序列化外部輸入或加以簽章驗證；Secure 屬性與時間戳記都無法解決。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_23",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某購物網站的會員訂單查詢 API 以網址參數中的訂單編號取得訂單資料。測試人員以帳號甲登入後，將參數中的訂單編號改為帳號乙的訂單編號，仍可取得帳號乙的完整訂單明細。上述描述符合下列何項弱點？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "跨網站請求偽造（CSRF）"
+      },
+      {
+        "id": "opt_b",
+        "text": "伺服器端請求偽造（SSRF）"
+      },
+      {
+        "id": "opt_c",
+        "text": "不安全的直接物件參考（IDOR）"
+      },
+      {
+        "id": "opt_d",
+        "text": "工作階段固定（Session Fixation）"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "改訂單編號即可讀取他人訂單、未做授權檢查，屬不安全的直接物件參考（IDOR/BOLA）。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_24",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某網站提供「下載報表」功能，以網址參數指定伺服器報表目錄中的檔案名稱，再由程式讀取該檔案回傳。弱點掃描發現，攻擊者可在參數中加入上層目錄的路徑符號，讀取報表目錄以外的系統設定檔（路徑穿越，Path Traversal）。下列何項改善作法最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "將參數值進行 URL 編碼後再傳入檔案讀取函式，避免路徑中的特殊字元被伺服器解讀"
+      },
+      {
+        "id": "opt_b",
+        "text": "將報表目錄的檔案權限設為唯讀，並關閉 Web 伺服器的目錄瀏覽（Directory Listing）功能"
+      },
+      {
+        "id": "opt_c",
+        "text": "於伺服器端將參數中出現的上層目錄符號替換為空字串後，再組合路徑並讀取檔案"
+      },
+      {
+        "id": "opt_d",
+        "text": "改以檔案識別碼對應伺服器端清單，或確認正規化後的完整路徑位於報表目錄內再讀取"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "防路徑穿越應以識別碼對應清單，或正規化後確認完整路徑仍在允許目錄內；URL 編碼、唯讀權限、字串替換都可被繞過。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_25",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "為了防止 SQL 注入（SQL Injection）攻擊，開發人員最應採取的防禦措施為下列何項？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "強制對資料庫連線進行 TLS 加密"
+      },
+      {
+        "id": "opt_b",
+        "text": "使用參數化查詢（Parameterized Queries）或預處理語句"
+      },
+      {
+        "id": "opt_c",
+        "text": "在前端使用 JavaScript 檢查並過濾輸入字元"
+      },
+      {
+        "id": "opt_d",
+        "text": "定期更改資料庫的管理員密碼"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "參數化查詢/預處理語句將指令與資料分離，是防 SQL Injection 的根本措施；前端過濾可被繞過。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_26",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某網站的前端網頁以 script 標籤引入 CDN 上的 JavaScript 函式庫，為了避免 CDN 遭入侵或檔案內容遭替換，導致網站直接載入並執行被竄改的程式碼，就此風險的緩解，下列何項作法「最」為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "於標籤中加入該檔案內容的雜湊值（SHA256），由瀏覽器在執行前比對，不符者不予載入"
+      },
+      {
+        "id": "opt_b",
+        "text": "於標籤中指定該函式庫的明確版本號，避免 CDN 供應者變更所提供的版本"
+      },
+      {
+        "id": "opt_c",
+        "text": "改以 HTTPS 載入該檔案，確保傳輸過程中內容不會遭到中途竄改"
+      },
+      {
+        "id": "opt_d",
+        "text": "於網站設定內容安全政策（CSP），限制可載入指令碼的來源網域清單"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "子資源完整性（SRI）：在 script 標籤加入雜湊值，瀏覽器執行前比對，不符即不載入，可防 CDN 檔案被替換。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_27",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某留言板會將使用者填寫的暱稱與留言內容顯示於網頁上，近期發現有人在留言中嵌入指令碼（Script），導致其他瀏覽者的頁面被操控。就此類問題的處理，下列何者「最」為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "在資料寫入資料庫前移除內容中的 script 標籤與常見事件屬性"
+      },
+      {
+        "id": "opt_b",
+        "text": "在資料寫入資料庫時改以參數化查詢，避免使用者輸入被當成指令執行"
+      },
+      {
+        "id": "opt_c",
+        "text": "在資料輸出至網頁時，依據該內容所在的位置採用對應的編碼處理"
+      },
+      {
+        "id": "opt_d",
+        "text": "將留言內容限制為純文字並設定長度上限，超出者於送出時截斷"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "防 XSS 應在輸出至網頁時依上下文（HTML、屬性、JavaScript 等）做對應編碼；寫入前移除標籤易被繞過，參數化查詢防的是 SQLi。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_28",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "當網頁程式未對使用者輸入進行過濾，導致攻擊者可注入惡意指令稿並在其他使用者的瀏覽器執行時，此漏洞稱為下列何者？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "跨站請求偽造（CSRF）"
+      },
+      {
+        "id": "opt_b",
+        "text": "跨站腳本攻擊（XSS）"
+      },
+      {
+        "id": "opt_c",
+        "text": "遠端代碼執行（RCE）"
+      },
+      {
+        "id": "opt_d",
+        "text": "暴力破解（Brute Force）"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "注入惡意指令稿在其他使用者瀏覽器執行，屬跨站腳本攻擊（XSS）；CSRF 是借用身分送請求。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_29",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某團隊希望在程式尚未部署至測試環境前，就能找出源碼中可能存在的漏洞寫法。下列何種測試方式最符合此一需求？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "靜態應用程式安全測試（SAST）"
+      },
+      {
+        "id": "opt_b",
+        "text": "動態應用程式安全測試（DAST）"
+      },
+      {
+        "id": "opt_c",
+        "text": "互動式應用程式安全測試（IAST）"
+      },
+      {
+        "id": "opt_d",
+        "text": "軟體組成分析（SCA）"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "部署前檢測源碼漏洞寫法屬靜態應用程式安全測試（SAST）；DAST 需執行中的應用程式，SCA 檢視第三方元件。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_30",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公司希望提升端點對未知惡意程式的偵測能力，以降低惡意程式在大量影響使用者檔案前才被發現的情況。下列何項作法較為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "分析端點程序、檔案與系統活動的異常行為，並依風險條件觸發告警或限制措施"
+      },
+      {
+        "id": "opt_b",
+        "text": "分析端點與外部網路之間的連線紀錄，並依異常目的位址與傳輸量進行告警處理"
+      },
+      {
+        "id": "opt_c",
+        "text": "分析使用者帳號的登入來源與失敗紀錄，並依異常登入模式調整驗證與存取限制"
+      },
+      {
+        "id": "opt_d",
+        "text": "分析系統弱點掃描與修補紀錄，並依未完成修補項目的風險程度調整處理順序"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "未知惡意程式無特徵碼可比對，需以端點程序、檔案與系統活動的行為分析（EDR）偵測並告警/限制。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_31",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "資安團隊發現某系統存在 CVSS 9.0 的弱點，但該系統位於完全隔離的內網；同時另一 CVSS 6.5 的弱點已有攻擊者於產業中實際利用的情資。若只能優先處理一項，最符合風險導向管理原則的決策為何？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "優先修補 CVSS 分數較高者"
+      },
+      {
+        "id": "opt_b",
+        "text": "優先修補已有攻擊利用證據者"
+      },
+      {
+        "id": "opt_c",
+        "text": "兩者同時延後，等待下次停機"
+      },
+      {
+        "id": "opt_d",
+        "text": "僅依弱點發布時間先後排序"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "風險導向管理應綜合考量可利用性與暴露面：已有實際利用證據者優先於隔離內網的高分弱點。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_32",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "主管要求「每台電腦都有安裝傳統防毒軟體（Signature-based Antivirus）」，視為惡意程式防護完成。此觀念最主要忽略了哪一層風險？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "授權是否過期"
+      },
+      {
+        "id": "opt_b",
+        "text": "惡意程式不一定以檔案形式存在"
+      },
+      {
+        "id": "opt_c",
+        "text": "防毒軟體是否影響效能"
+      },
+      {
+        "id": "opt_d",
+        "text": "使用者是否會關閉防毒"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "傳統特徵碼防毒以檔案為主，忽略無檔案（Fileless）惡意程式利用 PowerShell、WMI 等合法工具在記憶體中執行的風險。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_33",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某企業內網有多台未安裝安全性更新的伺服器，在無人開啟檔案或點擊連結的情況下陸續被感染。事後分析發現該程式會主動掃描鄰近網段，並利用服務漏洞將自身複製至其他主機。此惡意程式最符合下列何種類型？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "巨集病毒（Macro Virus）"
+      },
+      {
+        "id": "opt_b",
+        "text": "特洛伊木馬（Trojan Horse）"
+      },
+      {
+        "id": "opt_c",
+        "text": "間諜軟體（Spyware）"
+      },
+      {
+        "id": "opt_d",
+        "text": "蠕蟲（Worm）"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "主動掃描並利用服務漏洞自我複製擴散、無需使用者互動，屬蠕蟲（Worm）。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_34",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "資安人員以漏洞掃描工具對內部主機進行掃描，報告中出現大量標示為可能存在的項目，經人工抽查後發現部分主機實際上已完成修補。為提升掃描結果的準確度，下列作法何者最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "於掃描時提供受測主機的登入憑證，使工具能直接讀取套件版本與修補安裝狀態"
+      },
+      {
+        "id": "opt_b",
+        "text": "提高掃描的並行連線數與回應逾時時間，使工具能取得較完整且穩定的服務回應"
+      },
+      {
+        "id": "opt_c",
+        "text": "改以網路流量側錄的方式蒐集主機資訊，避免掃描流量本身影響後續的判斷結果"
+      },
+      {
+        "id": "opt_d",
+        "text": "將掃描排程調整至離峰時段執行，減少主機負載過高所造成的掃描判斷誤差"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "提供登入憑證的認證式掃描可直接讀取套件版本與修補狀態，大幅降低誤報、提升準確度。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_35",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公司為降低勒索軟體造成的營運衝擊，正檢討現行備份規劃。下列調整方向何者最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "提高備份執行頻率並縮短備份間隔，使可還原的資料時間點更接近事故發生時"
+      },
+      {
+        "id": "opt_b",
+        "text": "保留多份備份並使其中至少一份與正式環境處於隔離狀態，且定期執行還原演練"
+      },
+      {
+        "id": "opt_c",
+        "text": "將備份存放於另一台檔案伺服器，並以獨立帳號長期掛載供備份程式讀取與寫入"
+      },
+      {
+        "id": "opt_d",
+        "text": "對備份檔案進行加密與壓縮處理，避免備份內容於外洩時被直接讀取"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "多份備份、至少一份與正式環境隔離（離線/不可變）並定期還原演練，才能抵禦勒索軟體連備份一併加密；僅提高頻率或加密壓縮不足。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_36",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "針對「高等級」資通系統之資料儲存安全，下列哪一項控制措施是符合防護基準的要求？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "所有資料應儲存於公有雲端平台"
+      },
+      {
+        "id": "opt_b",
+        "text": "加密金鑰必須與加密資料存放在同一資料庫"
+      },
+      {
+        "id": "opt_c",
+        "text": "重要組態設定檔案及其他具保護需求之資訊應加密或以其他適當方式儲存"
+      },
+      {
+        "id": "opt_d",
+        "text": "機密資料於資料庫中應以 Base64 進行編碼儲存，以充分確保資料之機密性"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "高等級資通系統防護基準要求重要組態設定檔及其他具保護需求資訊應加密或以適當方式儲存；Base64 只是編碼非加密，金鑰不可與資料同庫存放。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_37",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某系統每週日晚上 11 點執行一次完整備份，週一至週六每日晚上 10 點執行一次差異備份。若系統於週五下午 3 點發生故障需要還原，最少需使用下列何組備份檔案？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "週日的完整備份，以及週四的差異備份"
+      },
+      {
+        "id": "opt_b",
+        "text": "週日的完整備份，以及週一至週四的全部差異備份"
+      },
+      {
+        "id": "opt_c",
+        "text": "週日的完整備份，以及週四、週五的差異備份"
+      },
+      {
+        "id": "opt_d",
+        "text": "週四的差異備份即可，因其已包含至該時點的全部資料"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "差異備份備份自上次完整備份以來的所有異動，還原只需週日完整備份加週四（最新）差異備份。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_38",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某內部系統的登入頁面以 HTTP 傳輸，開發人員為避免密碼於網路上以明文出現，改為在瀏覽器端先將密碼雜湊後再送出，伺服器則直接比對該雜湊值。關於此作法，下列敘述何者最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "此作法已使密碼不以明文傳輸，若再為每位使用者加入鹽值即可達到足夠保護"
+      },
+      {
+        "id": "opt_b",
+        "text": "主要問題在於瀏覽器端的雜湊演算法可被使用者檢視，應改用未公開的自訂演算法"
+      },
+      {
+        "id": "opt_c",
+        "text": "主要問題在於伺服器端未再次雜湊，應於接收後重新雜湊一次後再行儲存與比對"
+      },
+      {
+        "id": "opt_d",
+        "text": "攔截者取得該雜湊值後即可直接用於登入，仍應以 HSTS 等機制保護整個連線"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "前端雜湊後送出，雜湊值本身即成為可重送的登入憑證（Pass-the-Hash），攔截者可直接登入；應以 HTTPS/HSTS 保護整個連線。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_39",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "為了強化密碼雜湊安全性，系統在雜湊前加入一個隨機且唯一的字串，使相同的密碼也會產生不同的雜湊結果，藉此大幅增加攻擊者「比對預測」的難度，下列哪一項是此種技術？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "數位簽章（Digital Signature）"
+      },
+      {
+        "id": "opt_b",
+        "text": "鹽值（Salt）"
+      },
+      {
+        "id": "opt_c",
+        "text": "數位憑證（Certificate）"
+      },
+      {
+        "id": "opt_d",
+        "text": "彩虹表（Rainbow Table）"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "加入隨機唯一字串再雜湊稱為鹽值（Salt），使相同密碼雜湊不同、防彩虹表預運算比對。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_40",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某組織規定所有關鍵系統日誌須保存 2 年，但實務上發現大量日誌從未被查閱。資安主管希望在「不」降低鑑識能力的前提下優化日誌策略，下列哪一項調整最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "將所有日誌保存期限統一縮短為 6 個月"
+      },
+      {
+        "id": "opt_b",
+        "text": "僅保留資安事件發生後的相關日誌"
+      },
+      {
+        "id": "opt_c",
+        "text": "對日誌進行分層保存與差異化存取"
+      },
+      {
+        "id": "opt_d",
+        "text": "將日誌全數轉為摘要格式以節省空間"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "分層保存與差異化存取（熱/溫/冷資料分級）可在不降低鑑識能力下優化成本；統一縮短期限或只留事件後日誌會喪失鑑識證據。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_41",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某系統的日誌檔存放於該主機本機目錄，管理員帳號具備該目錄的寫入與刪除權限。安全評估指出此配置在主機遭入侵時存在明顯不足。就日誌管理的改善，下列作法何項最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "將日誌即時轉送至獨立伺服器保存，並限制來源主機修改已轉送紀錄的權限"
+      },
+      {
+        "id": "opt_b",
+        "text": "對本機日誌檔設定唯讀屬性，並於每次寫入前由日誌服務暫時解除該項限制"
+      },
+      {
+        "id": "opt_c",
+        "text": "提高本機日誌的保留期間與輪替份數，使被刪除的紀錄仍有較早版本可供查閱"
+      },
+      {
+        "id": "opt_d",
+        "text": "對本機日誌檔定期計算雜湊值並加以留存，於事後比對以確認紀錄是否遭到變更"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "將日誌即時轉送至獨立伺服器並限制來源主機修改權限，主機被入侵也無法刪除已轉送紀錄。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_42",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公司於調查一起跨系統的資安事件時，發現防火牆、應用系統與資料庫三方日誌所記錄的事件時間彼此存在數分鐘至數十分鐘的落差，導致事件先後順序難以判定。若要建立較可信的事件時間軸，下列作法何項最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "於日誌集中平台匯入時，依觀察到的時間差直接套用固定偏移量修正各原始紀錄"
+      },
+      {
+        "id": "opt_b",
+        "text": "改以各系統接收事件的序號作為排序依據，避免使用存在偏差的時間戳記"
+      },
+      {
+        "id": "opt_c",
+        "text": "保留各系統原始日誌，查證其時鐘偏差，並於分析副本中標註校正依據與調整結果"
+      },
+      {
+        "id": "opt_d",
+        "text": "提高日誌分析平台的時間解析度，將各來源紀錄統一轉換為毫秒等級後重新排序"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "應保留原始日誌、查證各系統時鐘偏差，於分析副本標註校正依據；直接套偏移量或改用序號會破壞證據可信度。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_43",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某系統為便於排查登入問題，在登入失敗時將使用者輸入的帳號與密碼一併寫入應用程式日誌。就日誌記錄內容的調整，下列作法何項「最」為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "移除密碼欄位，改記錄該次輸入值的雜湊結果，以便比對是否為重複的錯誤輸入"
+      },
+      {
+        "id": "opt_b",
+        "text": "移除密碼欄位，改記錄帳號、時間、來源位址與失敗原因代碼，以支援後續排查"
+      },
+      {
+        "id": "opt_c",
+        "text": "保留密碼欄位，顯示前後各一碼並遮蔽其餘內容，並將該類日誌的保留期間縮短"
+      },
+      {
+        "id": "opt_d",
+        "text": "保留密碼欄位但將該類日誌另存於獨立路徑，並將存取權限限縮至系統管理人員"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "日誌不應記錄密碼（含雜湊或部分遮蔽仍有風險），應改記錄帳號、時間、來源位址與失敗原因代碼。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_44",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公司日誌平台顯示，過去 24 小時內同一來源位址對 200 多個不同帳號各嘗試登入 2 至 3 次，失敗原因均為密碼錯誤，各帳號的失敗次數皆未達現行鎖定門檻，其中 2 個帳號出現登入成功紀錄。就此一情形的研判與處理，下列敘述何項最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "各帳號的嘗試次數均在合理範圍內，較可能為使用者於長假後集中發生的密碼遺忘情形"
+      },
+      {
+        "id": "opt_b",
+        "text": "應調降帳號鎖定門檻，使同類嘗試在累積至現行門檻之前即可由鎖定機制加以攔截"
+      },
+      {
+        "id": "opt_c",
+        "text": "符合對大量帳號嘗試常見密碼的攻擊特徵，應以來源位址進行跨帳號的行為彙總與偵測"
+      },
+      {
+        "id": "opt_d",
+        "text": "應以單一帳號的失敗次數設定告警門檻，並先針對已成功登入的兩個帳號執行密碼重設"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "同一來源對大量帳號各試 2-3 次常見密碼，屬密碼噴灑（Password Spraying），應以來源位址跨帳號彙總偵測；已有成功登入更須優先處置。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_45",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "軟體物料清單（Software Bill of Materials, SBOM）在現代軟體供應鏈安全中扮演重要角色。其核心功能為下列何項？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "自動生成原始程式碼以縮短開發時程"
+      },
+      {
+        "id": "opt_b",
+        "text": "詳細列出軟體所包含的所有組件與函式庫，協助快速識別已知漏洞（CVE）"
+      },
+      {
+        "id": "opt_c",
+        "text": "防止使用者非法複製或盜版軟體"
+      },
+      {
+        "id": "opt_d",
+        "text": "取代 Web 應用程式防火牆（WAF）以阻擋攻擊"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "SBOM 詳細列出軟體組件與函式庫及版本，協助快速識別受已知漏洞（CVE）影響的軟體。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_46",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "AI SOC Agent 使用機器學習模型進行異常偵測時，下列哪一項「最」可能對上述描述造成安全威脅？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "封包遺失（Packet Loss）"
+      },
+      {
+        "id": "opt_b",
+        "text": "模型中毒（Model Poisoning）"
+      },
+      {
+        "id": "opt_c",
+        "text": "DNS 隱藏通道"
+      },
+      {
+        "id": "opt_d",
+        "text": "提詞注入攻擊（Prompt Injection）"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "模型中毒（Model Poisoning）污染訓練資料或模型本身，直接威脅 ML 異常偵測模型的可信度。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_47",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某企業使用大型語言模型（LLM）協助彙整外部網頁與 PDF 文件內容。模型讀取其中一份文件後，未經使用者另外下達指令，卻開始依文件內隱藏的文字要求執行非預期操作。此情況最可能屬於下列何種攻擊？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "Model Inversion Attack"
+      },
+      {
+        "id": "opt_b",
+        "text": "Membership Inference"
+      },
+      {
+        "id": "opt_c",
+        "text": "Indirect Prompt Injection"
+      },
+      {
+        "id": "opt_d",
+        "text": "AI Hallucination"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "文件內隱藏指令誘使 LLM 執行非預期操作，屬間接提示注入（Indirect Prompt Injection）。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_48",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公司在 Kubernetes 環境中執行多個高敏感度微服務，希望各工作負載具備比一般容器更強的隔離邊界，並降低單一容器遭突破後影響宿主機的風險。下列何項機制最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "啟用獨立網路命名空間並強化容器間的網路隔離"
+      },
+      {
+        "id": "opt_b",
+        "text": "採用 Kata Containers，以輕量虛擬機建立額外隔離邊界"
+      },
+      {
+        "id": "opt_c",
+        "text": "限制容器可掛載的宿主機路徑，降低檔案系統暴露範圍"
+      },
+      {
+        "id": "opt_d",
+        "text": "使用非特權容器執行工作負載，並移除不必要的 Linux Capabilities"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "Kata Containers 以輕量虛擬機隔離每個容器，提供比一般容器更強的隔離邊界，降低突破影響宿主機的風險。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_49",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "區塊鏈（Blockchain）與智慧合約（Smart Contract）開發中，若合約在更新內部狀態（Balance）前即調用外部未知的合約地址並轉帳，可能導致下列何種著名的重大資安漏洞？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "Sybil Attack"
+      },
+      {
+        "id": "opt_b",
+        "text": "Reentrancy Attack"
+      },
+      {
+        "id": "opt_c",
+        "text": "Front-running Attack"
+      },
+      {
+        "id": "opt_d",
+        "text": "51% Attack"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "先轉帳呼叫外部合約、後更新餘額狀態，攻擊者可在回呼中重複提領，屬重入攻擊（Reentrancy）。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_s_50",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某企業的核心交換器目前使用 SSH／TLS 進行管理與自動化，交換器之間則使用 MACsec（AES-256）保護資料傳輸。企業擔心攻擊者側錄管理流量，待量子電腦成熟後再解密，因此準備導入支援後量子密碼的交換器。考量「先蒐集、後解密」風險及現有系統的互通性，下列哪一項遷移規劃最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "保留目前以 ECDH 建立工作階段金鑰的方式，優先將設備身分憑證改為 ML-DSA，並確認管理平台能驗證新的憑證與簽章格式"
+      },
+      {
+        "id": "opt_b",
+        "text": "保留現有的 RSA 憑證及管理協定，將 RSA 金鑰長度提高至 4096 位元，並縮短憑證與工作階段金鑰的更新週期"
+      },
+      {
+        "id": "opt_c",
+        "text": "盤點 SSH、TLS 與 PKI 使用的公鑰演算法，測試傳統演算法與 ML-KEM 的混合式金鑰建立，並保留符合需求的 MACsec 對稱加密"
+      },
+      {
+        "id": "opt_d",
+        "text": "維持現有的 SSH／TLS 金鑰交換方式，將交換器間的 MACsec 金鑰改由 ML-KEM 協商，並優先測試資料平面的傳輸效能"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "防「先蒐集、後解密」應盤點公鑰演算法使用處，導入 ML-KEM 混合式金鑰建立保護金鑰交換；MACsec 對稱加密（AES-256）抗量子能力足夠可保留，僅換簽章憑證或加長 RSA 無法保護已側錄流量的機密性。",
+    "year": "115-2",
+    "category": "資訊安全技術概論"
+  },
+  {
+    "id": "q_primary_115-2_m_1",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某製造公司準備導入 ISO/IEC 27001。資訊主管認為公司應先購買安全性資訊與事件管理（SIEM）、端點偵測與回應系統（EDR）、防火牆等設備，再依已有設備撰寫資訊安全政策。若依資訊安全管理系統的精神，下列何者是較適當的作法？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "先依現有資安設備與技術控制盤點結果決定 ISMS 範圍，再據以規劃後續管理措施"
+      },
+      {
+        "id": "opt_b",
+        "text": "先參考同產業組織的政策架構與管理作法，再依組織需求調整後作為 ISMS 規劃依據"
+      },
+      {
+        "id": "opt_c",
+        "text": "先了解組織環境、利害關係人需求及 ISMS 範圍，再進行風險評鑑及控制規劃"
+      },
+      {
+        "id": "opt_d",
+        "text": "先依既有技術控制與弱點掃描結果完成改善，再據以進行後續風險評鑑與控制規劃"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "ISMS 精神是先了解組織環境、利害關係人需求與範圍（條款 4），再做風險評鑑與控制規劃，而非先買設備再湊政策。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_2",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "公司會明定將其訂定的《資通安全政策》傳達給所有員工與公司業務往來的外部人員（如合約廠商）知悉。關於此項宣達措施，下列何者與其目的最「不」相符？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "滿足國際資安標準驗證之文件化要求"
+      },
+      {
+        "id": "opt_b",
+        "text": "建立對違規人員懲處之管理依據"
+      },
+      {
+        "id": "opt_c",
+        "text": "提升人員資安意識以降低人為安全風險"
+      },
+      {
+        "id": "opt_d",
+        "text": "符合法令或法規對資訊安全的要求"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "宣達政策目的是讓人員知悉並遵循、提升意識與符合法規/標準要求；懲處依據是政策內容與人事規範，非宣達本身目的，故最不相符。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_3",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某科技公司正在導入 ISO/IEC 27001:2022 資訊安全管理系統（ISMS）。在規劃系統範圍時，資訊安全負責人召開會議，討論除了公司內部需求外，是否也需要考量客戶、主管機關及合作廠商等關注方之要求，例如資料保護法規及客戶契約中的資安條款。依據 ISO/IEC 27001:2022 第 4.2 條「瞭解關注方之需要及期望」的規定，組織在建立資訊安全管理系統時，下列敘述何者最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "決定與資訊安全管理系統相關之關注方及其要求事項，並判斷哪些要求事項需由資訊安全管理系統加以因應"
+      },
+      {
+        "id": "opt_b",
+        "text": "盤點組織內部各部門的資訊安全需求，並依此規劃資訊安全技術與管理措施"
+      },
+      {
+        "id": "opt_c",
+        "text": "建立資訊資產清冊與系統設備清單，作為資訊安全管理系統運作的主要依據"
+      },
+      {
+        "id": "opt_d",
+        "text": "依照組織既有資訊安全政策與技術防護措施，規劃資訊安全管理制度與控制措施"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "27001:2022 第 4.2 條要求決定與 ISMS 相關的關注方及其要求事項，並判斷哪些須由 ISMS 因應。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_4",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "近期多起重大資安事件顯示，攻擊者常透過軟體供應鏈的弱點（例如：網管軟體更新遭植入後門）進行入侵。若企業欲從資訊安全管理面降低此類風險，下列何項措施最符合預防性控制（Preventive Control）的作法？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "購買高額的資訊安全保險，以轉嫁供應鏈攻擊帶來的營業中斷損失，並降低後續復原期間的財務衝擊"
+      },
+      {
+        "id": "opt_b",
+        "text": "供應商合約納入資安要求，並依產品風險要求提供軟體組成或安全檢測相關資料"
+      },
+      {
+        "id": "opt_c",
+        "text": "建置端點偵測與回應（EDR）系統，當後門程式執行時能立刻發出告警，並記錄相關異常活動"
+      },
+      {
+        "id": "opt_d",
+        "text": "備妥完善的營運持續計畫（BCP），確保在軟體遭駭客癱瘓時能透過離線備份復原"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "合約納入資安要求並要求供應商提供 SBOM/檢測資料，是事前降低風險的預防性控制；保險屬轉移，EDR 屬偵測，BCP 屬復原。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_5",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某企業已部署 SIEM，每日產生約 10,000 筆資安告警。但重大異常有時數日後才被發現。調查發現，公司雖收集大量 Log，但告警處理缺乏一致的管理機制，且重大事件未能及時辨識與處置。下列哪一項改善「最」能直接解決此問題？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "延長所有 Log 的保存期限，並定期檢查歷史紀錄的保存完整性"
+      },
+      {
+        "id": "opt_b",
+        "text": "增加更多設備將 Log 傳送至 SIEM，並擴大集中蒐集、分析與監控的資料來源"
+      },
+      {
+        "id": "opt_c",
+        "text": "安排專責人員定期抽查 SIEM 告警，並針對異常紀錄進行後續追蹤與處理"
+      },
+      {
+        "id": "opt_d",
+        "text": "建立告警分級、處理責任及回應流程，依告警嚴重程度安排處理順序，重大告警優先通知並處理"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "問題在告警處理無一致機制，應建立分級、責任與回應流程並優先處理重大告警；延長保存或擴大蒐集無法解決處置問題。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_6",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "有關個人資料之「間接蒐集」敘述，下列何者正確？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "向政府機關申請取得公開資料"
+      },
+      {
+        "id": "opt_b",
+        "text": "從其他第三人取得個人資料"
+      },
+      {
+        "id": "opt_c",
+        "text": "自行從事問卷調查取得資料"
+      },
+      {
+        "id": "opt_d",
+        "text": "蒐集來自國外的公開統計資料"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "間接蒐集指非向當事人本人、而是從其他第三人取得個人資料（個資法第 9 條告知義務適用情境）。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_7",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "關於公務機關及特定非公務機關在辦理資通安全防護措施時，應至少涵蓋的四個面向，下列哪一項正確？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "流程、人員、設備、系統"
+      },
+      {
+        "id": "opt_b",
+        "text": "機密、完整、可用、追蹤"
+      },
+      {
+        "id": "opt_c",
+        "text": "規劃、執行、查核、改善"
+      },
+      {
+        "id": "opt_d",
+        "text": "管理、技術、認知、訓練"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "資通安全防護措施應至少涵蓋管理、技術、認知、訓練四個面向（資通安全管理法施行細則）。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_8",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某企業依據 NIST Cybersecurity Framework（CSF）2.0 建立整體資安管理機制。CSF 2.0 將「Govern（治理）」納入核心功能之一，強調組織應透過治理機制建立資安策略、政策、角色與責任，並將資安風險納入組織整體風險管理與決策流程。下列何項作法最能具體展現 Govern（治理）功能的實踐？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "將伺服器日誌導入安全性資訊與事件管理（SIEM）系統，由 SOC 團隊進行 24/7 的威脅監控"
+      },
+      {
+        "id": "opt_b",
+        "text": "制定全公司的資安風險管理策略，並由董事會定期監督資安資源的分配與合規執行狀況"
+      },
+      {
+        "id": "opt_c",
+        "text": "採購次世代防毒軟體，並要求全公司員工筆記型電腦完成安裝與更新"
+      },
+      {
+        "id": "opt_d",
+        "text": "定期辦理社交工程郵件演練，並依演練結果調整員工教育訓練內容"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "Govern（治理）強調組織層級的策略、角色責任與監督，董事會定期監督資安資源與合規正是治理實踐；其餘屬 Detect/Protect 等功能。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_9",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某電子商務平台為拓展歐洲市場，向歐盟境內消費者提供線上服務並處理其個人資料。某位歐盟使用者依據《一般資料保護規則》（GDPR）第 17 條行使「刪除權（Right to Erasure）」，要求平台刪除與其相關的個人資料。依據 GDPR 第 17 條規定，下列何種情況下，平台得以合法拒絕刪除該等個人資料？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "平台認為相關資料仍具有行銷分析價值，並規劃持續用於既有顧客模型與服務優化"
+      },
+      {
+        "id": "opt_b",
+        "text": "平台考量使用者曾有交易爭議，決定保留相關聯絡與交易資料供後續客服查詢使用"
+      },
+      {
+        "id": "opt_c",
+        "text": "依適用於該平台的歐盟會員國法律規定，該交易紀錄仍須於法定保存期間內留存"
+      },
+      {
+        "id": "opt_d",
+        "text": "平台因既有系統無法立即刪除單筆資料，決定延後至下一次資料庫更新時統一處理"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "GDPR 第 17 條刪除權有例外：為遵守法定義務（如法定保存期間）得拒絕刪除；行銷價值、客服方便或系統限制都不是合法理由。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_10",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某屬於我國「關鍵基礎設施提供者（CI）」的能源公司遭受大規模分散式阻斷服務（DDoS）攻擊，導致對外重要民生服務中斷。依據我國《資通安全事件通報應變及演練辦法》相關規定，該公司在事件通報與應變上，應優先遵循的核心要求為何？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "資安事件發生後，依內部評估結果決定是否向主管機關進行通報"
+      },
+      {
+        "id": "opt_b",
+        "text": "知悉資安事件後，於 1 小時內依指定方式向中央目的事業主管機關進行通報"
+      },
+      {
+        "id": "opt_c",
+        "text": "先啟動事件應變與服務復原程序，待系統運作穩定後再彙整事件內容完成通報"
+      },
+      {
+        "id": "opt_d",
+        "text": "先由資安服務廠商完成事件確認與技術分析，再依分析結果決定後續通報時點"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "資通安全事件知悉後應於 1 小時內依指定方式向中央目的事業主管機關通報（關鍵基礎設施提供者亦同），不得自行決定不報或延後。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_11",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "根據中華民國「個人資料保護法」，在下列何種情況下，資料蒐集者必需取得當事人同意，方能蒐集個人資料？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "大眾傳播業者基於新聞報導之公益目的而蒐集個人資料"
+      },
+      {
+        "id": "opt_b",
+        "text": "基於公共利益為統計或學術研究之目的而有必要，且該資料須經提供者處理後或蒐集者依其揭露方式，無從識別特定當事人者為限"
+      },
+      {
+        "id": "opt_c",
+        "text": "當事人自行公開或其他已合法公開之個人資料"
+      },
+      {
+        "id": "opt_d",
+        "text": "為分享給第三方合作夥伴"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "分享給第三方合作夥伴屬目的外利用，須取得當事人同意；新聞公益、去識別化學術研究、已合法公開資料為法定例外。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_12",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某軟體公司在開發新產品時，發現部分程式碼可能被競爭對手未經授權使用。公司為了保護智慧財產權，確保未來不再發生此事件，下列行動何者「最」為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "在程式碼中加入版權註記，並建立內部程式碼管理與存取控制機制"
+      },
+      {
+        "id": "opt_b",
+        "text": "將程式碼分享給所有合作夥伴，依賴對方遵守道德規範"
+      },
+      {
+        "id": "opt_c",
+        "text": "只保留開發人員知情，不對外說明或登記任何權利"
+      },
+      {
+        "id": "opt_d",
+        "text": "在未經內部鑑識與證據保全前，逕行暫停所有新產品開發專案，以徹底消除資料外流的風險"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "加入版權註記並建立程式碼管理與存取控制，兼顧權利主張與預防再發生；分享給夥伴或不登記權利都無法保護智慧財產。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_13",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某保險公司擬導入以被保險人健康資料為基礎的自動化核保模型。依據 ISO/IEC 27701 隱私資訊管理要求，於系統「規劃階段」應優先採取下列何種控制措施？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "待系統架構設計完成且準備上線時，再行檢視個人資料處理之潛在風險"
+      },
+      {
+        "id": "opt_b",
+        "text": "聚焦於模型預測準確率與系統可用性，將其作為決定是否導入之核心評估依據"
+      },
+      {
+        "id": "opt_c",
+        "text": "針對此特定處理情境執行隱私衝擊評鑑（PIA），評估新處理活動對當事人之影響"
+      },
+      {
+        "id": "opt_d",
+        "text": "以既有系統之資安風險評估紀錄，作為此新資料處理活動之合規基準"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "健康資料屬特種個資，新處理活動規劃階段應先做隱私衝擊評鑑（PIA），評估對當事人影響。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_14",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公車時刻查詢服務所使用的資料原本對外公開。若資料內容錯誤或服務中斷，可能影響民眾行程與轉乘安排。依機密性、完整性、可用性（Confidentiality、Integrity、Availability）分別評估，下列何項最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "因資料已公開，機密性需求較低，完整性與可用性可維持一般程度"
+      },
+      {
+        "id": "opt_b",
+        "text": "因內容錯誤會影響行程，完整性需求較高，可用性則依資料公開程度評估"
+      },
+      {
+        "id": "opt_c",
+        "text": "機密性需求較低，完整性與可用性則應依錯誤及中斷造成的影響評估"
+      },
+      {
+        "id": "opt_d",
+        "text": "因服務中斷會影響轉乘，可用性需求較高，機密性則依服務重要程度評估"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "公開資料機密性需求低，但錯誤或中斷會影響民眾行程，完整性與可用性應依影響程度評估，不能因公開就一律降級。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_15",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "公司的伺服器主機、個人電腦設備的外殼上皆貼有紅色、黃色或橘色的實體標籤紙，並註記該設備的編號。依據其特性並對照 ISO/CNS 27002:2022，此作法比較屬於下列何者的資訊資產管控措施？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "5.11 資產之歸還"
+      },
+      {
+        "id": "opt_b",
+        "text": "5.37 書面記錄之運作程序"
+      },
+      {
+        "id": "opt_c",
+        "text": "5.13 資訊之標示"
+      },
+      {
+        "id": "opt_d",
+        "text": "5.32 智慧財產權"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "在設備外殼貼標籤註記編號，屬 ISO/CNS 27002:2022 控制 5.13「資訊之標示」。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_16",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某組織為建立資訊分類分級方案，正評估客戶資料、研發文件及對外公開公告資料的保護需求，下列何種依據最適合作為分類分級的判斷基礎？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "依機密性、完整性、可用性及相關關注方要求事項分類分級"
+      },
+      {
+        "id": "opt_b",
+        "text": "依檔案大小、建立日期、儲存位置及系統處理量分類分級"
+      },
+      {
+        "id": "opt_c",
+        "text": "依建立人職稱、部門人數、專案期間及文件格式分類分級"
+      },
+      {
+        "id": "opt_d",
+        "text": "依設備採購金額、折舊年限、保固狀態及維護費用分類分級"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "分類分級應依 CIA 保護需求與關注方要求判斷，而非檔案大小、職稱或採購金額等無關屬性。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_17",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公司準備將含有儲存媒體的舊電腦重新配置給其他部門使用，為保護資產中的敏感資訊，下列何種處置最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "保留原使用者帳號，讓新使用者於首次登入後更新個人密碼"
+      },
+      {
+        "id": "opt_b",
+        "text": "移除桌面捷徑與本機快捷方式，將資料交由新使用者整理"
+      },
+      {
+        "id": "opt_c",
+        "text": "在重新使用前查證敏感資料及具使用授權的軟體已移除或安全覆寫"
+      },
+      {
+        "id": "opt_d",
+        "text": "重新配置後由新部門確認內容，必要時再安排媒體清除"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "舊電腦重新配置前應查證敏感資料與授權軟體已移除或安全覆寫（媒體清除），避免資料殘留外洩。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_18",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "公司將客服系統交由供應商代管，內部清冊目前僅記載正式資料庫與負責人。查核發現，供應商在正式環境之外另有保存客戶資料副本。若要補足資料資產盤點，下列何項新增資訊最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "記錄各資料副本的位置、版本、保存期限及管理責任"
+      },
+      {
+        "id": "opt_b",
+        "text": "記錄各資料副本的格式、備份週期、更新頻率及加密方式"
+      },
+      {
+        "id": "opt_c",
+        "text": "記錄各資料副本的同步方式、更新時間及傳輸處理程序"
+      },
+      {
+        "id": "opt_d",
+        "text": "記錄處理資料的系統版本、運作狀態及維護管理資訊"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "盤點應記錄各副本位置、版本、保存期限與管理責任，才能完整掌握資料分布與責任歸屬。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_19",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "公司目前主要依採購成本進行資訊資產排序。盤點時發現，一項共用 DNS 服務的採購成本不高，但被多個內部系統共同使用。若要更完整評估此資產的重要性（Criticality），下列何項資訊「最」具參考價值？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "記錄支援業務與系統相依關係，評估服務中斷造成的連帶影響"
+      },
+      {
+        "id": "opt_b",
+        "text": "依服務使用的處理器與記憶體規格，估算設備重新建置所需成本"
+      },
+      {
+        "id": "opt_c",
+        "text": "依服務軟體的授權數量與使用年限，重新調整資產帳面價值"
+      },
+      {
+        "id": "opt_d",
+        "text": "記錄服務日常維護工時與管理需求，評估持續維運的人力投入"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "資產重要性應看支援的業務與系統相依關係及中斷連帶影響，而非採購成本或規格。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_20",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "研究部門準備對外發布員工調查資料，已移除姓名與員工編號，仍保留部分工作背景與年資相關欄位。針對資料去識別化（De-identification）後是否調整資訊分級，下列何項作法最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "確認直接識別欄位已移除後，再依原有資料用途決定是否降級"
+      },
+      {
+        "id": "opt_b",
+        "text": "評估剩餘欄位及外部資料可能造成的重新識別風險，再決定分級"
+      },
+      {
+        "id": "opt_c",
+        "text": "確認檔案已採加密方式保存後，再依儲存保護程度決定是否降級"
+      },
+      {
+        "id": "opt_d",
+        "text": "依資料筆數及欄位數量評估揭露程度，再決定是否調整資料等級"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "去識別化後仍可能因剩餘欄位與外部資料連結而重新識別，應評估再識別風險後再決定是否降級。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_21",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "請問 ISO 27005:2022 資通安全風險管理應包括的準則（Criteria），下列何者「不」包含？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "風險接受準則（Risk Acceptance Criteria）"
+      },
+      {
+        "id": "opt_b",
+        "text": "後果準則（Consequence Criteria）"
+      },
+      {
+        "id": "opt_c",
+        "text": "可能性準則（Likelihood Criteria）"
+      },
+      {
+        "id": "opt_d",
+        "text": "風險處理準則（Risk Treatment Criteria）"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "ISO 27005:2022 準則包括風險接受、後果、可能性準則；無「風險處理準則」此一準則類型。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_22",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "關於「風險避免（Risk Avoidance）」的處理方式，下列何項敘述最為正確？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "將發電機從地下室移置樓上以避免淹水造成故障"
+      },
+      {
+        "id": "opt_b",
+        "text": "購買保險來彌補資產損失"
+      },
+      {
+        "id": "opt_c",
+        "text": "透過強化認知訓練與宣導來降低社交工程攻擊的風險"
+      },
+      {
+        "id": "opt_d",
+        "text": "資源不足的情況下，暫時接受某些影響層面較小的風險"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "將發電機移至樓上避開淹水，是消除風險來源的風險避免；保險屬轉移，訓練屬降低，暫時接受屬接受。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_23",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公司正在進行資訊安全風險評鑑。資訊安全小組發現公司客戶資料庫若遭未授權存取，可能導致大量個人資料外洩。小組進一步評估該風險發生的可能性與可能造成的影響程度，並據此判定該風險屬於「高風險」。上述說明最符合下列哪一項資訊安全風險評鑑活動？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "依據風險準則建立資訊安全政策"
+      },
+      {
+        "id": "opt_b",
+        "text": "直接導入技術控制措施以降低風險"
+      },
+      {
+        "id": "opt_c",
+        "text": "分析風險發生的可能性與潛在影響，並判定風險等級"
+      },
+      {
+        "id": "opt_d",
+        "text": "將所有風險交由管理階層統一處理"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "評估可能性與影響並判定風險等級，屬風險分析/評估活動；尚未進入導入控制的處理階段。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_24",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公司擔心勒索軟體造成鉅額財務損失，因此購買網路資安保險（Cyber Insurance）。若從整體資訊安全風險處理角度評估，下列何者對保險作用的描述「最」為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "購買保險後，可降低部分財務損失，雖無法接受此一風險，但可視為已完成主要風險處理"
+      },
+      {
+        "id": "opt_b",
+        "text": "保險可移轉部分財務後果，但無法取代預防、偵測及應變控制"
+      },
+      {
+        "id": "opt_c",
+        "text": "保險可將勒索軟體的發生可能性轉移給保險公司，以降低企業本身的風險程度"
+      },
+      {
+        "id": "opt_d",
+        "text": "購買保險後，可免除後續風險評鑑與控制措施調整的必要性"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "保險僅移轉部分財務後果，不能降低發生可能性，也不能取代預防、偵測、應變控制與後續評鑑。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_25",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "資安長在向董事會報告年度風險評鑑結果時提到：「即便我們今年投入了上千萬預算，為核心系統導入了最先進的端點防護與零信任架構，該系統的『剩餘風險（Residual Risk）』仍然無法降至零。」下列關於剩餘風險的描述，何者最為正確？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "指尚未實施控制措施前，組織原本面臨的整體風險程度"
+      },
+      {
+        "id": "opt_b",
+        "text": "採用風險規避（Avoidance）後，可將相關活動所產生的剩餘風險轉由其他控制措施處理"
+      },
+      {
+        "id": "opt_c",
+        "text": "指實施安全控制後仍存在，且需評估是否可接受的風險"
+      },
+      {
+        "id": "opt_d",
+        "text": "指透過保險等風險移轉措施後，由第三方承擔的風險"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "剩餘風險是實施控制後仍存在、需評估是否可接受的風險；控制前的是固有風險。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_26",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某醫療機構要求僅在「上班時間」且「位於院內網段」的醫師，才能存取敏感病歷資料。在需要結合環境屬性與動態條件進行判斷的情境中，下列何項存取控制模型最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "強制存取控制（Mandatory Access Control, MAC）"
+      },
+      {
+        "id": "opt_b",
+        "text": "角色存取控制（Role-Based Access Control, RBAC）"
+      },
+      {
+        "id": "opt_c",
+        "text": "屬性存取控制（Attribute-Based Access Control, ABAC）"
+      },
+      {
+        "id": "opt_d",
+        "text": "自主存取控制（Discretionary Access Control, DAC）"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "結合時間、網段等環境屬性動態判斷，屬屬性存取控制（ABAC）。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_27",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "在 IC 卡身分驗證架構中，下列哪一項資訊最適合儲存在 IC 卡內，以在遺失或遭竊時，仍能有效降低被冒用的風險？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "經雜湊處理後的使用者登入密碼"
+      },
+      {
+        "id": "opt_b",
+        "text": "可用於驗證身分的私鑰或認證憑證（Credential）"
+      },
+      {
+        "id": "opt_c",
+        "text": "具系統管理權限的帳號識別資訊"
+      },
+      {
+        "id": "opt_d",
+        "text": "最近一次成功登入的存取紀錄"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "IC 卡應儲存私鑰或認證憑證（配合 PIN 使用），遺失時攻擊者無 PIN 難以冒用；密碼雜湊、特權帳號資訊存卡內風險較高。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_28",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某組織規定系統帳號密碼每 90 天需更換一次，但允許重複使用前三次密碼。此政策在身分驗證管理上，最主要削弱的是下列哪一項安全效果？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "有效密碼空間縮小，提高攻擊成功機率"
+      },
+      {
+        "id": "opt_b",
+        "text": "使用者記憶負擔"
+      },
+      {
+        "id": "opt_c",
+        "text": "系統處理效能"
+      },
+      {
+        "id": "opt_d",
+        "text": "密碼更換政策的實際防護效果"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "允許重複使用前三次密碼，使更換形同虛設，削弱密碼更換政策的實際防護效果。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_29",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "身分認證機制通常分為三種因素，其中「你所擁有的事物」（Something You Have）下列何項描述最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "虹膜（Iris）與指靜脈（Palmar Digital Veins）"
+      },
+      {
+        "id": "opt_b",
+        "text": "提款密碼（ATM PIN）"
+      },
+      {
+        "id": "opt_c",
+        "text": "恢復金鑰（Recovery Key）"
+      },
+      {
+        "id": "opt_d",
+        "text": "安全問題答案（Security Answer）"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "恢復金鑰是使用者持有的事物（Something You Have）；虹膜指靜脈屬生物特徵，PIN 與安全問題答案屬知識因素。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_30",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某醫院導入生物特徵刷臉登入病歷系統，關於此生物特徵認證「安全防護實作」之要求，下列何項描述最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "系統可允許使用者上傳靜態數位照片，作為系統建立活體偵測與特徵比對之基準"
+      },
+      {
+        "id": "opt_b",
+        "text": "活體偵測（Liveness Detection）防護範圍已涵蓋完整的偽冒攻擊偵測（Presentation Attack Detection）"
+      },
+      {
+        "id": "opt_c",
+        "text": "生物特徵認證具備不可否認性，故實作上無須防範注入攻擊（Injection Attack）"
+      },
+      {
+        "id": "opt_d",
+        "text": "系統應同時具備偽冒攻擊偵測（Presentation Attack Detection）與注入攻擊偵測（Injection Attack Detection）能力"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "刷臉認證須同時防偽冒攻擊（PAD）與注入攻擊（Injection），活體檢測不等於完整 PAD，也不能用靜態照片建基準。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_31",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某機關採購人員的業務功能為「查詢供應商資料」及「建立請購單」，並不負責帳號管理或財務主檔維護。依據資通安全法規之存取控制要求，下列系統授權方式何者最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "預設開放所有業務模組權限，再以人工方式逐一剔除財務與帳號管理模組之存取權"
+      },
+      {
+        "id": "opt_b",
+        "text": "配置該員執行業務所需之供應商主檔讀取權限及請購單建立／編輯權限"
+      },
+      {
+        "id": "opt_c",
+        "text": "授權該員與財務部門共用同一組業務帳號，以提高跨部門表單簽核與查驗效率"
+      },
+      {
+        "id": "opt_d",
+        "text": "賦予該員系統管理員權限，以避免因權限不足導致緊急採購業務中斷"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "最小權限：僅配置業務所需權限（供應商主檔讀取、請購單建立/編輯），不預設全開、不共用帳號、不給管理員權限。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_32",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "員工辦理離職後，公司已停用其主要登入帳號，但後續查核發現，該員工先前申請的 VPN 遠端連線權限仍可使用。此情況最能反映下列何項管理缺失？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "離職異動未完整連動各系統的帳號與存取權限撤銷作業"
+      },
+      {
+        "id": "opt_b",
+        "text": "遠端存取權限未設定有效期限，導致核准後持續維持可用狀態"
+      },
+      {
+        "id": "opt_c",
+        "text": "高風險存取權限未納入定期複核，無法及時發現不再需要的權限"
+      },
+      {
+        "id": "opt_d",
+        "text": "身分驗證機制未依存取風險調整，導致既有遠端帳號持續通過驗證"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "離職只停主要帳號、VPN 權限未撤銷，反映異動未完整連動各系統帳號與權限撤銷作業。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_33",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "甲公司某員工因手機遺失，線上申請重新綁定驗證裝置，資訊部門僅核對員工基本資料，即解除原裝置並綁定新手機。針對此一流程最主要的風險為何？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "以員工編號作為帳號識別資訊，可能增加帳號遭推測與冒用的風險"
+      },
+      {
+        "id": "opt_b",
+        "text": "多因素驗證若未搭配生物特徵，可能無法充分確認使用者真實身分"
+      },
+      {
+        "id": "opt_c",
+        "text": "手機的重新綁定程序驗證不足，可能使原有認證機制遭到繞過"
+      },
+      {
+        "id": "opt_d",
+        "text": "手機驗證程式若缺乏裝置綁定管理，可能降低整體身分驗證的可靠性"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "重新綁定驗證裝置僅核對基本資料，驗證強度不足，攻擊者可冒名綁定新裝置繞過原認證機制。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_34",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公司允許外部維運人員在設備故障時登入伺服器處理問題。為避免維運帳號長期保有高權限，公司希望即使使用者已通過多因子鑑別，仍能限制其管理權限僅於核准期間內有效。下列何項作法最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "建立維運專用帳號，並要求每次登入均使用多因素驗證"
+      },
+      {
+        "id": "opt_b",
+        "text": "限制維運帳號的登入來源，並僅允許由指定管理網段連線"
+      },
+      {
+        "id": "opt_c",
+        "text": "依核准需求臨時授予管理權限，作業期限結束後自動撤銷"
+      },
+      {
+        "id": "opt_d",
+        "text": "定期檢查維運帳號的使用紀錄，並依查核結果調整帳號權限"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "臨時授予管理權限、期限到自動撤銷（JIT），即使通過 MFA 也只在核准期間有效，符合最小權限。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_35",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "企業導入零信任架構（ZTA），希望使用者通過初次登入後，系統仍能依後續存取情境的變化調整是否允許繼續使用資源。下列何項機制最符合此設計原則？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "登入時依帳號風險要求多因子鑑別，通過後維持該次工作階段的存取權限"
+      },
+      {
+        "id": "opt_b",
+        "text": "定期彙整特權帳號存取紀錄，由管理人員依異常結果調整後續使用權限"
+      },
+      {
+        "id": "opt_c",
+        "text": "動態評估裝置、位置與行為風險，條件改變時重新判斷存取或要求驗證"
+      },
+      {
+        "id": "opt_d",
+        "text": "持續監控內外網路流量，依偵測到的威脅調整邊界設備的封包過濾規則"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "零信任持續驗證：動態評估裝置、位置與行為風險，情境改變時重新判斷或要求再驗證。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_36",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "非對稱式加解密演算法相對於對稱式演算法，下列哪一項敘述是其主要的缺點？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "每個使用者都需要管理多把秘密金鑰"
+      },
+      {
+        "id": "opt_b",
+        "text": "加解密運算速度較慢，不適合加密大量資料"
+      },
+      {
+        "id": "opt_c",
+        "text": "無法提供數位簽章功能"
+      },
+      {
+        "id": "opt_d",
+        "text": "金鑰管理與分配機制複雜，且雙方金鑰交換困難"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "非對稱加密運算慢、不適合大量資料；其優點正是金鑰分配較容易且可做數位簽章。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_37",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "關於加解密機制中訊息鑑別碼（Message Authentication Code）的主要的功能，下列何項最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "數位憑證（Digital Certificate）"
+      },
+      {
+        "id": "opt_b",
+        "text": "隨機金鑰（Random Key）"
+      },
+      {
+        "id": "opt_c",
+        "text": "加密功能（Encryption Function）"
+      },
+      {
+        "id": "opt_d",
+        "text": "資料完整性（Data Integrity）"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "訊息鑑別碼（MAC）以金鑰產生鑑別標籤，主要確保資料完整性（與來源鑑別），不提供加密機密性。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_38",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "某公司以 DEK 加密電子合約，再由 KEK 封裝 DEK。KEK 每 2 年輪替，合約保存 7 年，部分資料另受 Legal Hold 延長保存。稽核發現，部分舊 KEK 輪替後即遭銷毀，導致歷史合約無法解密。下列何種改善方式「最」適當？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "延長所有 KEK 的有效期限至最長資料保存年限，並停止原有金鑰輪替機制"
+      },
+      {
+        "id": "opt_b",
+        "text": "保留歷史 KEK 供解封使用，並依資料保存與 Legal Hold 狀態管控存取及銷毀"
+      },
+      {
+        "id": "opt_c",
+        "text": "將歷史合約與其加密後的 DEK 一併封存，並依資料保存期限管理檔案"
+      },
+      {
+        "id": "opt_d",
+        "text": "將歷史 KEK 匯出至離線媒體保存，調閱資料時再由系統管理員人工載入使用"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "歷史 KEK 須保留供解封舊 DEK，並依保存期限與 Legal Hold 管控存取與銷毀；停止輪替或人工載入都不妥。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_39",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "主管對電子文件進行數位簽章後送交會計部，會計部以可信公鑰與有效憑證驗證。下列何者最能說明其意義？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "數位簽章可同時確保文件內容於傳送過程中維持機密"
+      },
+      {
+        "id": "opt_b",
+        "text": "數位簽章可協助驗證文件來源，並確認內容是否遭到變更"
+      },
+      {
+        "id": "opt_c",
+        "text": "數位簽章可證明文件內容已符合公司既定政策與審核要求"
+      },
+      {
+        "id": "opt_d",
+        "text": "數位簽章可防止已簽署文件於後續保存期間遭刪除或移除"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "數位簽章可驗證來源（不可否認）並確認內容未遭變更（完整性）；不提供機密性，也不證明內容符合政策。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_40",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "小林收到一封電子郵件，其中附有一把聲稱屬於財務主管的公鑰，便直接用它加密重要文件。此作法最主要風險為何？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "公鑰若經電子郵件傳送，可能因內容遭修改而影響後續加密作業"
+      },
+      {
+        "id": "opt_b",
+        "text": "無法確認收到的公鑰是否確實屬於所宣稱的財務主管"
+      },
+      {
+        "id": "opt_c",
+        "text": "公鑰雖可用於資料加密，但未確認其演算法與金鑰長度是否符合要求"
+      },
+      {
+        "id": "opt_d",
+        "text": "公鑰若未妥善保存，可能影響後續對應私鑰的正常使用與管理"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "未經憑證驗證的公鑰無法確認真實歸屬，攻擊者可冒充財務主管提供自己的公鑰攔截文件（中間人）。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_41",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "公務機關應配合主管機關辦理資通安全演練，其中有關「社交工程演練」之辦理頻率，下列敘述何者正確？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "每半年辦理 1 次"
+      },
+      {
+        "id": "opt_b",
+        "text": "每年辦理 1 次"
+      },
+      {
+        "id": "opt_c",
+        "text": "每 2 年辦理 1 次"
+      },
+      {
+        "id": "opt_d",
+        "text": "每季辦理 1 次"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "公務機關社交工程演練應每半年辦理 1 次（資通安全事件通報應變及演練辦法）。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_42",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "在資通安全事件處理程序中，下列哪一項是「經驗學習」階段最主要的產出？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "更新資安事件處理計畫與程序"
+      },
+      {
+        "id": "opt_b",
+        "text": "列印所有封包紀錄作為備查"
+      },
+      {
+        "id": "opt_c",
+        "text": "處分所有相關的軟硬體維護廠商"
+      },
+      {
+        "id": "opt_d",
+        "text": "永久關閉所有受影響的系統"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "經驗學習（Lessons Learned）主要產出是更新事件處理計畫與程序，避免重蹈覆轍。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_43",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "監控人員同時收到四項已初步查證的告警（Alert），需依事件目前呈現的影響程度與處置急迫性安排優先順序。依現有證據，下列何項最應優先升級處理？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "薪資帳號持續將含員工個資的薪資明細傳往陌生外部位置，尚未確認是否獲准"
+      },
+      {
+        "id": "opt_b",
+        "text": "測試主機持續遭外部掃描與連線嘗試，部分來源已由邊界設備阻擋並留下相關紀錄"
+      },
+      {
+        "id": "opt_c",
+        "text": "官網短時間出現大量登入失敗紀錄，部分帳號已觸發異常登入告警"
+      },
+      {
+        "id": "opt_d",
+        "text": "多名員工收到可疑郵件並遭系統隔離，部分郵件仍待完成安全分析與風險確認"
+      }
+    ],
+    "correctAnswers": [
+      "opt_a"
+    ],
+    "explanation": "薪資個資持續外傳至陌生外部位置，可能是進行中的資料外洩，影響與急迫性最高，應優先升級處理。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_44",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "辦公室一台端點正持續加密共用資料夾，已判定為勒索軟體（Ransomware）事故。應變人員需依事故目前狀態決定優先處置措施。下列何項作法最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "先完成端點磁碟證據複製，再限制其對共用資料夾的後續存取"
+      },
+      {
+        "id": "opt_b",
+        "text": "先重新啟動端點確認異常狀態，並依結果決定是否限制網路連線"
+      },
+      {
+        "id": "opt_c",
+        "text": "先隔離端點的業務網路連線，並同步保全既有告警與處置紀錄"
+      },
+      {
+        "id": "opt_d",
+        "text": "先限制共用資料夾的寫入權限，並從備份確認受影響資料的完整性"
+      }
+    ],
+    "correctAnswers": [
+      "opt_c"
+    ],
+    "explanation": "勒索軟體正加密共用資料夾，應先隔離端點業務網路連線阻止擴散，並同步保全告警與處置紀錄；先做證據複製會延誤封鎖。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_45",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "調查人員已取得日誌（Log）檔案，準備交由另一名分析人員進行後續檢視。若要維持數位證據交接過程的可信度，並支援後續查證需求，下列何項交接方式最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "以加密壓縮檔傳送，並記錄收件人、解密方式及實際接收時間"
+      },
+      {
+        "id": "opt_b",
+        "text": "核對交接前後雜湊值，記錄交接人員、時間與目的並保留原檔"
+      },
+      {
+        "id": "opt_c",
+        "text": "以螢幕截圖保存重要內容，並記錄截圖來源、日期及分析人員資訊"
+      },
+      {
+        "id": "opt_d",
+        "text": "轉為試算表統一時間格式，並記錄轉換程序、檔名與檔案大小"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "證據交接應核對交接前後雜湊值、記錄人員時間目的並保留原檔，維持證據鏈（Chain of Custody）可信度。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_46",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "請問下列關於營運持續性計畫（Business Continuity Plan，BCP）之敘述，何者較「不」適當？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "營運持續性計畫應定期測試"
+      },
+      {
+        "id": "opt_b",
+        "text": "如需啟動營運持續計畫時，應同時具備災難復原計畫並完全依照內容執行"
+      },
+      {
+        "id": "opt_c",
+        "text": "營運持續性計畫應定期檢視更新"
+      },
+      {
+        "id": "opt_d",
+        "text": "營運持續性計畫之內容應考量各個作業流程之重要性"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "BCP 啟動時應依情境彈性執行、必要時調整，而非「完全依照」災難復原計畫內容執行，故 B 較不適當。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_47",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "下列何項最符合工控資安領域的「備援」概念？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "將伺服器資料定期上傳至公司官網"
+      },
+      {
+        "id": "opt_b",
+        "text": "在生產線控制系統中，設置雙 PLC 主備架構"
+      },
+      {
+        "id": "opt_c",
+        "text": "每月更換公司入口門禁卡"
+      },
+      {
+        "id": "opt_d",
+        "text": "購買額外的辦公室電腦"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "工控備援如雙 PLC 主備架構，確保控制系統故障時可接替維持生產；其餘選項與備援概念無關。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_48",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "關於備份週期的設定，為了確保資料損失在可容忍範圍內，下列邏輯關係何者必須成立？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "備份週期必須大於 RPO（Recovery Point Objective）"
+      },
+      {
+        "id": "opt_b",
+        "text": "備份週期必須等於或小於 RPO（Recovery Point Objective）"
+      },
+      {
+        "id": "opt_c",
+        "text": "RTO（Recovery Time Objective）必須大於 RPO（Recovery Point Objective）"
+      },
+      {
+        "id": "opt_d",
+        "text": "備份週期必須與 RTO（Recovery Time Objective）相同"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "備份週期必須等於或小於 RPO，資料損失才不超過可容忍範圍。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_49",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "當資通系統發生中斷，備援設備必須在規定的時間內接替並恢復服務。此一時間要求最符合下列哪一項營運持續指標？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "RPO（Recovery Point Objective），主要描述系統可容忍之資料損失時間"
+      },
+      {
+        "id": "opt_b",
+        "text": "RTO（Recovery Time Objective），主要描述資通系統從中斷後至重新恢復服務之可容忍時間要求"
+      },
+      {
+        "id": "opt_c",
+        "text": "WRT（Work Recovery Time），主要描述人員完成資料補登與業務復原工作之時間"
+      },
+      {
+        "id": "opt_d",
+        "text": "MTTR（Mean Time to Recovery），主要描述修復底層故障設備所需之平均耗時"
+      }
+    ],
+    "correctAnswers": [
+      "opt_b"
+    ],
+    "explanation": "備援設備須在規定時間內接替恢復服務，屬 RTO（復原時間目標）；RPO 描述可容忍資料損失，WRT 為業務補登復原時間。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  },
+  {
+    "id": "q_primary_115-2_m_50",
+    "questionBank": "primary",
+    "type": "single",
+    "question": "機關應定期測試備份資料，以驗證備份媒體之可靠性及資訊之完整性。進行備份資料還原測試時，為避免影響正式系統或造成原始資料毀損，下列作法何者最為適切？",
+    "options": [
+      {
+        "id": "opt_a",
+        "text": "於離峰時段將備份資料直接還原至正式營運系統，完成後比對服務結果"
+      },
+      {
+        "id": "opt_b",
+        "text": "定期核對備份系統之檔案容量與作業日誌，確認備份檔案已順利寫入儲存媒體"
+      },
+      {
+        "id": "opt_c",
+        "text": "由維運廠商定期提供備份排程設定與系統日誌，供機關進行書面審查"
+      },
+      {
+        "id": "opt_d",
+        "text": "將備份資料還原至與營運系統隔離之獨立測試環境，並驗證資料內容"
+      }
+    ],
+    "correctAnswers": [
+      "opt_d"
+    ],
+    "explanation": "還原測試應在與營運系統隔離的獨立測試環境進行並驗證內容，避免影響正式系統或毀損原始資料；僅看日誌或書面審查無法驗證可還原性。",
+    "year": "115-2",
+    "category": "資訊安全管理概論"
+  }
+]
