@@ -32,7 +32,7 @@ export const BANK_META: Record<QuestionBank, BankMeta> = {
       { category: '資訊安全管理概論', shortLabel: '管理概論' },
       { category: '資訊安全技術概論', shortLabel: '技術概論' },
     ],
-    sourceNote: 'iPAS 官方公告試題，108-2～115-2',
+    sourceNote: 'iPAS 官方公告試題，108-2～114-2',
   },
   intermediate: {
     id: 'intermediate',
@@ -59,9 +59,9 @@ export const BANK_META: Record<QuestionBank, BankMeta> = {
   },
   ai_primary2: {
     id: 'ai_primary2',
-    name: 'AI 應用規劃師初級科目 2 生成式AI應用與規劃',
+    name: 'AI 應用規劃師初級科目 2 生成式／代理式AI應用與規劃',
     shortName: 'AI 初級科目 2',
-    description: '生成式AI應用與規劃',
+    description: '生成式／代理式AI應用與規劃',
     examQuestions: 50,
     examMinutes: 75,
     subjects: null,
@@ -77,6 +77,16 @@ export const BANK_META: Record<QuestionBank, BankMeta> = {
     subjects: null,
     sourceNote: 'iPAS 官方公告試題，114-2～115-2',
   },
+  ai2: {
+    id: 'ai2',
+    name: 'AI 應用規劃師中級科目 2 大數據處理分析與應用',
+    shortName: 'AI 科目 2',
+    description: '大數據處理分析與應用',
+    examQuestions: 50,
+    examMinutes: 90,
+    subjects: null,
+    sourceNote: 'iPAS 官方公告試題，114-2～115-2',
+  },
   ai3: {
     id: 'ai3',
     name: 'AI 應用規劃師中級科目 3 機器學習技術與應用',
@@ -87,16 +97,105 @@ export const BANK_META: Record<QuestionBank, BankMeta> = {
     subjects: null,
     sourceNote: 'iPAS 官方公告試題，114-2～115-2',
   },
+  nz_primary1: {
+    id: 'nz_primary1',
+    name: '淨零碳規劃管理師初級科目 1 淨零碳規劃管理基礎概論',
+    shortName: '淨零碳初級科目 1',
+    description: '淨零碳規劃管理基礎概論',
+    examQuestions: 50,
+    examMinutes: 75,
+    subjects: null,
+    sourceNote: 'iPAS 官方公告試題，115-1～115-3',
+  },
+  nz_primary2: {
+    id: 'nz_primary2',
+    name: '淨零碳規劃管理師初級科目 2 淨零碳盤查規範與程序概要',
+    shortName: '淨零碳初級科目 2',
+    description: '淨零碳盤查規範與程序概要',
+    examQuestions: 50,
+    examMinutes: 75,
+    subjects: null,
+    sourceNote: 'iPAS 官方公告試題，115-1～115-3',
+  },
+  nz1: {
+    id: 'nz1',
+    name: '淨零碳規劃管理師中級科目 1 節能減碳技術實務',
+    shortName: '淨零碳科目 1',
+    description: '節能減碳技術實務',
+    examQuestions: 50,
+    examMinutes: 90,
+    subjects: null,
+    sourceNote: 'iPAS 官方公告試題，115-1～115-2',
+  },
+  nz2: {
+    id: 'nz2',
+    name: '淨零碳規劃管理師中級科目 2 碳管理制度實務',
+    shortName: '淨零碳科目 2',
+    description: '碳管理制度實務',
+    examQuestions: 50,
+    examMinutes: 90,
+    subjects: null,
+    sourceNote: 'iPAS 官方公告試題，115-1～115-2',
+  },
+  bi_primary1: {
+    id: 'bi_primary1',
+    name: '營運智慧分析師初級科目 1 營運智慧概論',
+    shortName: '營運智慧初級科目 1',
+    description: '營運智慧概論',
+    examQuestions: 50,
+    examMinutes: 75,
+    subjects: null,
+    sourceNote: 'iPAS 官方公告試題 115-2（題目待入庫，見 README）',
+  },
+  bi_primary2: {
+    id: 'bi_primary2',
+    name: '營運智慧分析師初級科目 2 經營管理數位化概論',
+    shortName: '營運智慧初級科目 2',
+    description: '經營管理數位化概論',
+    examQuestions: 50,
+    examMinutes: 75,
+    subjects: null,
+    sourceNote: 'iPAS 官方公告試題 115-2（題目待入庫，見 README）',
+  },
+  aiot_primary1: {
+    id: 'aiot_primary1',
+    name: 'AIoT 應用工程師初級學科科目 1 AIoT基礎概論（僅學科）',
+    shortName: 'AIoT 初級學科科目 1',
+    description: 'AIoT基礎概論（學科共同科目；術科實作不在題庫範圍）',
+    examQuestions: 50,
+    examMinutes: 75,
+    subjects: null,
+    sourceNote: 'iPAS 官方公告試題 115-2（僅學科，題目待入庫，見 README）',
+  },
+  aiot_primary2: {
+    id: 'aiot_primary2',
+    name: 'AIoT 應用工程師初級學科科目 2 物聯網系統與應用（僅學科）',
+    shortName: 'AIoT 初級學科科目 2',
+    description: '物聯網系統與應用（學科；術科實作不在題庫範圍）',
+    examQuestions: 50,
+    examMinutes: 75,
+    subjects: null,
+    sourceNote: 'iPAS 官方公告試題 115-2（僅學科，題目待入庫，見 README）',
+  },
 };
 
-/** 六個內建題庫，顯示順序固定 */
+/** 十五個內建題庫，顯示順序固定 */
 export const QUESTION_BANKS: QuestionBank[] = [
   'primary',
   'intermediate',
   'ai_primary1',
   'ai_primary2',
   'ai1',
+  'ai2',
   'ai3',
+  'nz_primary1',
+  'nz_primary2',
+  'nz1',
+  'nz2',
+  'bi_primary1',
+  'bi_primary2',
+  'aiot_primary1',
+  'aiot_primary2',
 ];
 
 export function isQuestionBank(value: unknown): value is QuestionBank {
@@ -106,7 +205,16 @@ export function isQuestionBank(value: unknown): value is QuestionBank {
     value === 'ai_primary1' ||
     value === 'ai_primary2' ||
     value === 'ai1' ||
-    value === 'ai3'
+    value === 'ai2' ||
+    value === 'ai3' ||
+    value === 'nz_primary1' ||
+    value === 'nz_primary2' ||
+    value === 'nz1' ||
+    value === 'nz2' ||
+    value === 'bi_primary1' ||
+    value === 'bi_primary2' ||
+    value === 'aiot_primary1' ||
+    value === 'aiot_primary2'
   );
 }
 

@@ -1,9 +1,12 @@
 /**
- * 題庫載入：從 src/data/banks/*.json 分檔載入六個內建題庫
+ * 題庫載入：從 src/data/banks/*.json 分檔載入十五個內建題庫
  * （primary 資安初級、intermediate 資安中級、ai_primary1 AI 初級科目 1、
- * ai_primary2 AI 初級科目 2、ai1 AI 中級科目 1、ai3 AI 中級科目 3）。
+ * ai_primary2 AI 初級科目 2、ai1 AI 中級科目 1、ai2 AI 中級科目 2、ai3 AI 中級科目 3、
+ * nz_primary1 淨零碳初級科目 1、nz_primary2 淨零碳初級科目 2、nz1 淨零碳中級科目 1、nz2 淨零碳中級科目 2、
+ * bi_primary1 營運智慧初級科目 1、bi_primary2 營運智慧初級科目 2、
+ * aiot_primary1 AIoT 初級學科科目 1、aiot_primary2 AIoT 初級學科科目 2）。
  * 支援格式：陣列 Question[] 或 { description?, questions: Question[], questionGroups?: QuestionGroupContent[] }
- * 題目依 questionBank 欄位分庫；不屬於六庫的題目不載入（自訂題庫走匯入流程）。
+ * 題目依 questionBank 欄位分庫；不屬於十五庫的題目不載入（自訂題庫走匯入流程）。
  */
 
 import { loadQuestionBank } from '@/utils/questionLoader';
@@ -30,7 +33,16 @@ function loadAllQuestionBanks(): Record<QuestionBank, number> {
     ai_primary1: [],
     ai_primary2: [],
     ai1: [],
+    ai2: [],
     ai3: [],
+    nz_primary1: [],
+    nz_primary2: [],
+    nz1: [],
+    nz2: [],
+    bi_primary1: [],
+    bi_primary2: [],
+    aiot_primary1: [],
+    aiot_primary2: [],
   };
   const { loadQuestionGroups } = useQuestionStore.getState();
 
@@ -48,7 +60,7 @@ function loadAllQuestionBanks(): Record<QuestionBank, number> {
       if (isQuestionBank(question.questionBank)) {
         byBank[question.questionBank].push(question);
       } else {
-        console.warn(`題目 ${question.id} 的 questionBank「${question.questionBank}」不在六庫內，已略過`);
+        console.warn(`題目 ${question.id} 的 questionBank「${question.questionBank}」不在十五庫內，已略過`);
       }
     }
   }

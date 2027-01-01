@@ -670,7 +670,7 @@ export const ImportExportPanel: React.FC<ImportExportPanelProps> = ({
               <p><strong>必填欄位：</strong></p>
               <ul>
                 <li><code>id</code>：題目唯一識別碼（建議含題庫、年份等，例：q_primary_108-2_1）</li>
-                <li><code>questionBank</code>：題庫類型，六個內建題庫為 <code>primary</code>（資安初級）/ <code>intermediate</code>（資安中級）/ <code>ai_primary1</code>（AI 初級科目 1）/ <code>ai_primary2</code>（AI 初級科目 2）/ <code>ai1</code>（AI 中級科目 1）/ <code>ai3</code>（AI 中級科目 3），或自訂題庫代碼；匯入時須與目前選取的目標題庫一致，不一致會被擋下並提示切換</li>
+                <li><code>questionBank</code>：題庫類型，十五個內建題庫為 <code>primary</code>（資安初級）/ <code>intermediate</code>（資安中級）/ <code>ai_primary1</code>（AI 初級科目 1）/ <code>ai_primary2</code>（AI 初級科目 2）/ <code>ai1</code>（AI 中級科目 1）/ <code>ai2</code>（AI 中級科目 2）/ <code>ai3</code>（AI 中級科目 3）/ <code>nz_primary1</code>（淨零碳初級科目 1）/ <code>nz_primary2</code>（淨零碳初級科目 2）/ <code>nz1</code>（淨零碳中級科目 1）/ <code>nz2</code>（淨零碳中級科目 2）/ <code>bi_primary1</code>（營運智慧初級科目 1）/ <code>bi_primary2</code>（營運智慧初級科目 2）/ <code>aiot_primary1</code>（AIoT 初級學科科目 1）/ <code>aiot_primary2</code>（AIoT 初級學科科目 2），或自訂題庫代碼；匯入時須與目前選取的目標題庫一致，不一致會被擋下並提示切換</li>
                 <li><code>type</code>：題型（single 單選 / multiple 複選）</li>
                 <li><code>question</code>、<code>options</code>、<code>correctAnswers</code></li>
               </ul>
@@ -692,7 +692,10 @@ export const ImportExportPanel: React.FC<ImportExportPanelProps> = ({
                 <li><strong>初階題目 ID 區分科目：</strong>為避免題目圖片錯用，初階題目若 <code>category</code> 為「資訊安全管理概論」請在 id 尾號前加 <code>_m_</code>（例：<code>q_primary_114-1_m_5</code>），若為「資訊安全技術概論」請加 <code>_s_</code>（例：<code>q_primary_113-2_s_1</code>）</li>
                 <li><strong>中級題目 ID 區分科目：</strong>中級題目若 <code>category</code> 為「資訊安全防護實務」請在 id 尾號前加 <code>_p_</code>（例：<code>q_intermediate_108-1_p_1</code>），若為「資訊安全規劃實務」請加 <code>_o_</code>（例：<code>q_intermediate_108-1_o_1</code>）</li>
                 <li><strong>AI 初級題目 ID：</strong>科目 1 用 <code>q_ai_primary1_梯次_題號</code>（例：<code>q_ai_primary1_115-1_1</code>），科目 2 用 <code>q_ai_primary2_梯次_題號</code>（例：<code>q_ai_primary2_115-1_1</code>）</li>
-                <li><strong>AI 中級題目 ID：</strong>科目 1 用 <code>q_ai1_梯次_題號</code>（例：<code>q_ai1_115-1_1</code>），科目 3 用 <code>q_ai3_梯次_題號</code>（例：<code>q_ai3_115-1_1</code>）</li>
+                <li><strong>AI 中級題目 ID：</strong>科目 1 用 <code>q_ai1_梯次_題號</code>（例：<code>q_ai1_115-1_1</code>），科目 2 用 <code>q_ai2_梯次_題號</code>（例：<code>q_ai2_115-1_1</code>），科目 3 用 <code>q_ai3_梯次_題號</code>（例：<code>q_ai3_115-1_1</code>）</li>
+                <li><strong>淨零碳題目 ID：</strong>初級科目 1 用 <code>q_nz_primary1_梯次_題號</code>、初級科目 2 用 <code>q_nz_primary2_梯次_題號</code>、中級科目 1 用 <code>q_nz1_梯次_題號</code>、中級科目 2 用 <code>q_nz2_梯次_題號</code>（例：<code>q_nz1_115-1_1</code>）</li>
+                <li><strong>營運智慧題目 ID：</strong>初級科目 1 用 <code>q_bi_primary1_梯次_題號</code>、初級科目 2 用 <code>q_bi_primary2_梯次_題號</code>（例：<code>q_bi_primary1_115-2_1</code>）</li>
+                <li><strong>AIoT 題目 ID：</strong>初級學科科目 1 用 <code>q_aiot_primary1_梯次_題號</code>、學科科目 2 用 <code>q_aiot_primary2_梯次_題號</code>（例：<code>q_aiot_primary1_115-2_1</code>；僅學科，術科實作不在題庫範圍）</li>
               </ul>
             </div>
           </div>

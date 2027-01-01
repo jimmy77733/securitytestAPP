@@ -1,0 +1,1506 @@
+{
+  "description": "115 年第1次淨零碳規劃管理師初級能力鑑定公告試題：淨零碳規劃管理基礎概論",
+  "questionGroups": [],
+  "questions": [
+    {
+      "id": "q_nz_primary1_115-1_1",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "某跨國企業集團主要從事資產管理與投資業務，近期規劃依循 SBTi 設定減碳目標。經盤查後發現，其直接營運排放（Scope1）與用電排放（Scope2）占比極低，大部分排放來自投資組合之被投資公司。依據 SBTi 相關指引，該企業在設定減碳策略時，應優先強化下列何者？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "提升辦公室能源效率以降低範疇一排放"
+        },
+        {
+          "id": "opt_b",
+          "text": "採購再生能源以降低範疇二排放"
+        },
+        {
+          "id": "opt_c",
+          "text": "管理投融資組合之排放以降低範疇三排放"
+        },
+        {
+          "id": "opt_d",
+          "text": "汰換運輸設備以降低直接排放"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "資產管理業的主要排放來自被投資公司，屬範疇三的投融資排放；減碳策略應先管理投資組合，而非只處理占比較低的辦公室與用電排放。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_2",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "為達成將全球升溫控制於 1.5°C 內之目標，於 COP28 之「全球盤點（Global Stocktake）」決議中，明確提出至 2030 年全球再生能源裝置容量之量化目標。下列何者為該目標？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "提升至現有的 2 倍"
+        },
+        {
+          "id": "opt_b",
+          "text": "提升至現有的 3 倍"
+        },
+        {
+          "id": "opt_c",
+          "text": "提升至現有的 5 倍"
+        },
+        {
+          "id": "opt_d",
+          "text": "提升至現有的 10 倍"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "COP28 全球盤點決議提出，2030 年前全球再生能源裝置容量提升至現有三倍，並同步提高能源效率改善速度。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_3",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "下列哪項制度是巴黎協定下的重要市場機制？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "清潔發展機制（Clean Development Mechanism, CDM）"
+        },
+        {
+          "id": "opt_b",
+          "text": "聯合履行（Joint Implementation, JI）"
+        },
+        {
+          "id": "opt_c",
+          "text": "國際排放交易（International Emissions Trading, IET）"
+        },
+        {
+          "id": "opt_d",
+          "text": "第六條碳市場機制（Article 6 Carbon Market Mechanisms）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "巴黎協定第六條建立國際合作與碳市場機制；CDM、JI 與 IET 屬京都議定書體系。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_4",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於 2023 年於杜拜舉行的 COP28，在最終決議中，締約方對化石燃料於能源系統中的未來發展達成何種共識？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "立即停止所有化石燃料的投資"
+        },
+        {
+          "id": "opt_b",
+          "text": "在 2030 年前全面淘汰石油與天然氣"
+        },
+        {
+          "id": "opt_c",
+          "text": "在能源系統中轉型脫離化石燃料"
+        },
+        {
+          "id": "opt_d",
+          "text": "僅針對燃煤進行限制，不涉及石油與天然氣"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "COP28 決議用語是能源系統「轉型脫離化石燃料」，並未要求立即停止所有投資或在 2030 年前全面淘汰油氣。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_5",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於 RE100，下列敘述何者不正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "RE100 促使企業使用再生能源，所接受的再生能源包含風力、太陽能、地熱、水力、生質能、核能等 6 種"
+        },
+        {
+          "id": "opt_b",
+          "text": "再生能源價格波動相較化石燃料小，並有逐漸下降的趨勢，加入 RE100 可分散未來能源短缺的風險，並控制生產成本"
+        },
+        {
+          "id": "opt_c",
+          "text": "目前全球許多企業響應並承諾於 2050 年前使用 100％再生能源電力"
+        },
+        {
+          "id": "opt_d",
+          "text": "RE100 認證可使企業接軌國際大廠，形成淨零碳排供應鏈，使企業合作關係更緊密"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "RE100 接受風力、太陽能、地熱、水力與生質能等再生能源，核能不列入其再生能源電力範圍，故 A 不正確。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_6",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "根據經濟部（2024）能源統計手冊，我國 2024 年發電結構中占比最高為哪一種發電方式？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "燃煤"
+        },
+        {
+          "id": "opt_b",
+          "text": "燃氣"
+        },
+        {
+          "id": "opt_c",
+          "text": "再生能源"
+        },
+        {
+          "id": "opt_d",
+          "text": "核能"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "依題目所引 2024 年能源統計，臺灣發電占比最高的是燃氣。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_7",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "根據經濟部（2024）能源統計手冊，臺灣能源供應高度依賴進口，其能源自給率約落在哪一區間？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "1～3%"
+        },
+        {
+          "id": "opt_b",
+          "text": "4～7%"
+        },
+        {
+          "id": "opt_c",
+          "text": "8～12%"
+        },
+        {
+          "id": "opt_d",
+          "text": "13%以上"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "臺灣能源高度依賴進口，2024 年能源自給率約在 4～7% 區間。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_8",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "丹娜絲風災暴露臺灣電網的韌性問題，關於分散式電源（如太陽光電）在電網中斷時未能發揮功能的原因，下列何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "颱風導致大型火力電廠受損，無法滿載發電"
+        },
+        {
+          "id": "opt_b",
+          "text": "光電場因設備位於戶外，普遍受強風直接損壞"
+        },
+        {
+          "id": "opt_c",
+          "text": "光電案場多與大電網系統相連，電網中斷時會啟動保護機制自動斷電"
+        },
+        {
+          "id": "opt_d",
+          "text": "臺灣儲能系統已足夠，但缺乏發電設備"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "併網型光電在電網停電時，基於孤島運轉保護會自動斷電；若無儲能與獨立供電設計，便無法在停電時持續供電。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_9",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "臺灣水資源面臨豐枯差異日趨明顯的挑戰。根據水資源調適政策中，由「需求面」檢討管理以促進水資源使用效益的策略，下列何者不屬於其規劃內容？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "參考聯合國推動之水足跡概念，推動標示產品耗水量，減少高耗水產品之消費"
+        },
+        {
+          "id": "opt_b",
+          "text": "建立合理公平之用水轉移機制，並考慮由不缺水國家輸入高耗水產品，以降低國內水資源消耗"
+        },
+        {
+          "id": "opt_c",
+          "text": "推廣精密灌溉技術，並獎勵利用雨水灌溉之農業，以減少灌溉用水之消耗"
+        },
+        {
+          "id": "opt_d",
+          "text": "藉由科技造水，如海水淡化與廢汙水回收工程等，以提升備援供水能力"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "水足跡、用水轉移與精密灌溉屬需求面管理；海水淡化與廢水回收是增加供給的科技造水，不屬需求面策略。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_10",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "根據經濟部二次能源轉型政策，臺灣規劃在 2030 年的電力結構目標中，燃氣發電、再生能源與燃煤發電的占比分別為何？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "燃氣 50%、再生能源 30%、燃煤 20%"
+        },
+        {
+          "id": "opt_b",
+          "text": "燃氣 42%、燃煤 39%、再生能源 12%"
+        },
+        {
+          "id": "opt_c",
+          "text": "燃氣 40%、再生能源 40%、燃煤 20%"
+        },
+        {
+          "id": "opt_d",
+          "text": "燃氣 60%、再生能源 20%、燃煤 20%"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "二次能源轉型的 2030 年電力結構目標為燃氣 50%、再生能源 30%、燃煤 20%。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_11",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "下列何者屬於可作為能源使用的燃料形式，而非僅為原料或衍生產品？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "生物質"
+        },
+        {
+          "id": "opt_b",
+          "text": "生質廢棄物"
+        },
+        {
+          "id": "opt_c",
+          "text": "生物燃料"
+        },
+        {
+          "id": "opt_d",
+          "text": "生物炭"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "生物燃料是已轉化為可直接作為燃料使用的能源形式；生物質與生質廢棄物偏原料，生物炭主要作材料或碳儲存用途。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_12",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "下列何者為關注氣候變遷可能導致資產錯誤定價及資本配置失衡，進而影響金融體系穩定性的國際揭露框架？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "TNFD"
+        },
+        {
+          "id": "opt_b",
+          "text": "TIFD"
+        },
+        {
+          "id": "opt_c",
+          "text": "TCFD"
+        },
+        {
+          "id": "opt_d",
+          "text": "TAFD"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "TCFD 以氣候相關財務揭露為核心，目的在避免氣候風險造成資產錯誤定價與資本配置失衡。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_13",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "依據氣候變遷相關財務揭露（TCFD）架構，氣候風險可區分為「實體風險」與「轉型風險」。下列何者屬於實體風險？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "碳定價政策導致企業營運成本上升"
+        },
+        {
+          "id": "opt_b",
+          "text": "市場需求與營運成本結構發生變化"
+        },
+        {
+          "id": "opt_c",
+          "text": "暴雨、颱風、乾旱等極端氣候事件"
+        },
+        {
+          "id": "opt_d",
+          "text": "新技術導入導致既有技術設備淘汰"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "暴雨、颱風與乾旱是氣候事件直接造成的實體風險；碳價、市場變化與技術淘汰屬轉型風險。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_14",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "依據碳揭露計畫（Carbon Disclosure Project, CDP）之官方揭露問卷，下列哪些領域屬於其主要環境影響揭露範疇？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "氣候變遷、水、森林、塑膠"
+        },
+        {
+          "id": "opt_b",
+          "text": "氣候變遷、能源、交通、工業"
+        },
+        {
+          "id": "opt_c",
+          "text": "氣候變遷、水、生物多樣性、廢棄物"
+        },
+        {
+          "id": "opt_d",
+          "text": "氣候變遷、生物多樣性、水、土壤"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "CDP 現行主要揭露領域包括氣候變遷、水、森林與塑膠。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_15",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "下列哪一項倡議為投資者聯合推動的氣候行動倡議，旨在向高排放公司施壓，以設定科學減排目標並符合巴黎協定 1.5°C 路徑？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "RE100"
+        },
+        {
+          "id": "opt_b",
+          "text": "EV100"
+        },
+        {
+          "id": "opt_c",
+          "text": "Climate Action 100+"
+        },
+        {
+          "id": "opt_d",
+          "text": "科學基礎目標倡議（SBTi）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "Climate Action 100+ 是投資者聯合倡議，透過議合要求高排放企業設定符合巴黎協定路徑的減排目標。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_16",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於 COP29 正式通過的巴黎碳市場運作規則中，下列何者是碳市場制度的核心基礎？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "強化國家報告機制"
+        },
+        {
+          "id": "opt_b",
+          "text": "增加碳權交易數量"
+        },
+        {
+          "id": "opt_c",
+          "text": "不重複計算與使用"
+        },
+        {
+          "id": "opt_d",
+          "text": "統一定價機制"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "巴黎碳市場要避免同一減量成果被多方重複計算或重複使用，這是制度可信度的核心。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_17",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於巴黎協定的法律約束力特性，下列何者最為正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "有罰則的法律約束"
+        },
+        {
+          "id": "opt_b",
+          "text": "自願性協議"
+        },
+        {
+          "id": "opt_c",
+          "text": "非正式的國際條約"
+        },
+        {
+          "id": "opt_d",
+          "text": "無罰則的法律約束"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "巴黎協定具法律拘束力，但各國貢獻由國家自定，且未設傳統制裁罰則。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_18",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "依據《巴黎協定》第六條機制，國際轉讓減緩成果（ITMOs）在各締約方達成國家自定貢獻（NDCs）的過程中，扮演何種核心角色？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "支援技術移轉和能力建置，但不包含轉移額度"
+        },
+        {
+          "id": "opt_b",
+          "text": "允許締約方之間互相轉讓環境稅收收益"
+        },
+        {
+          "id": "opt_c",
+          "text": "作為國際間自願轉讓的減緩成果，以促進國家自定貢獻的達成"
+        },
+        {
+          "id": "opt_d",
+          "text": "僅用於監控減排進度，不涉及實質減排成果轉換"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "ITMOs 是締約方自願轉讓的減緩成果，可用於協助達成國家自定貢獻，並須配合相應調整避免重複計算。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_19",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "依據《巴黎協定》，在已宣示淨零排放目標之各國政策實務中，下列何者為最主要之兩大減碳政策工具？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "強化跨國間的氣候技術轉移合作，並積極推動大規模核能發電建設"
+        },
+        {
+          "id": "opt_b",
+          "text": "推動淨零目標之內國法化（Legislation）程序，並採用多元碳定價機制引導減排"
+        },
+        {
+          "id": "opt_c",
+          "text": "建立企業強制性氣候資訊揭露，並導入科學基礎減量目標（SBTi）之設定"
+        },
+        {
+          "id": "opt_d",
+          "text": "實踐聯合國全球永續發展目標（SDGs），並致力於解決極端貧窮與消除貧困"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "各國實務上主要靠把淨零目標法制化，以及碳稅、碳費或排放交易等碳定價工具推動減排。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_20",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於氣候變遷因應法中「碳費制度」之相關子法，下列何者非屬直接規範碳費徵收或費率機制之內容？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "碳費收費對象與費率"
+        },
+        {
+          "id": "opt_b",
+          "text": "指定減量目標"
+        },
+        {
+          "id": "opt_c",
+          "text": "溫室氣體盤查登錄管理"
+        },
+        {
+          "id": "opt_d",
+          "text": "自主減量計畫審核"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "溫室氣體盤查登錄管理是盤查制度，不是直接規範碳費徵收對象、費率、指定目標或自主減量計畫的子法內容。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_21",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於企業參與科學基礎減量目標倡議（Science Based Targets initiative, SBTi）與全球再生能源倡議（RE100），下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "企業可以同時參與 SBTi 和 RE100，因為兩者的目標並不衝突，且可以互補"
+        },
+        {
+          "id": "opt_b",
+          "text": "企業參與 SBTi 或 RE100 均屬於強制性法律規定，特別是針對高碳排之大型企業"
+        },
+        {
+          "id": "opt_c",
+          "text": "企業只需參與其中一個倡議，因為 SBTi 和 RE100 的目標完全重疊"
+        },
+        {
+          "id": "opt_d",
+          "text": "企業必須先達到 SBTi 設定的科學減碳目標，才能申請加入 RE100"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "SBTi 管整體減碳目標，RE100 管再生能源電力使用，兩者可同時參與且互補，均非一般企業的強制法律義務。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_22",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於科學基礎減量目標倡議（Science Based Targets initiative, SBTi）對中小型企業的定義條件，下列何者不正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "員工人數少於 500 人"
+        },
+        {
+          "id": "opt_b",
+          "text": "非子公司"
+        },
+        {
+          "id": "opt_c",
+          "text": "排除金融機構（FI）"
+        },
+        {
+          "id": "opt_d",
+          "text": "企業必須是獨立的私人企業"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "SBTi 中小企業路徑的條件包括員工人數少於 500 人、非子公司且排除金融機構；不要求必須是私人企業。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_23",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "依據科學基礎減量目標倡議（Science Based Targets initiative, SBTi）的要求，若某企業的範疇三（Scope3）排放量高於排放總量的 40%，則其設定之近期減量目標至少需涵蓋多少比例之範疇三排放量？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "40%"
+        },
+        {
+          "id": "opt_b",
+          "text": "50%"
+        },
+        {
+          "id": "opt_c",
+          "text": "67%"
+        },
+        {
+          "id": "opt_d",
+          "text": "90%"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "範疇三占總排放超過 40% 時，SBTi 近期目標至少須涵蓋範疇三排放的 67%。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_24",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "依據金融監督管理委員會現行規定，永續報告書須取得會計師依相關確信準則出具確信報告之適用產業，下列何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "僅實收資本額達新臺幣 50 億元以上之公司"
+        },
+        {
+          "id": "opt_b",
+          "text": "食品工業、餐飲營收占比達 50%以上、化學工業及金融保險業"
+        },
+        {
+          "id": "opt_c",
+          "text": "全體已編製永續報告書之上市櫃公司"
+        },
+        {
+          "id": "opt_d",
+          "text": "僅適用於水泥工業、塑膠工業、鋼鐵工業"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "永續報告書確信要求適用於食品工業、餐飲營收占比達 50% 以上、化學工業及金融保險業等指定產業。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_25",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "某中型紡織製造商員工人數為 400 人，決定透過 SBTi 快速路徑（SME Route）設定目標。該公司總排放量中，範疇三（Scope 3）占 50%。關於該公司目標設定的敘述，下列何者不正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "中型公司可跳過標準企業所需的「承諾（Commit）」步驟"
+        },
+        {
+          "id": "opt_b",
+          "text": "該公司範疇一和範疇二的減排目標，應對標 1.5°C 路徑（例如，以 2020 年為基準年，2030 年減少 42%）"
+        },
+        {
+          "id": "opt_c",
+          "text": "該公司必須設定範疇三的減排目標，且長期目標必須覆蓋至少 90%的範疇三排放量"
+        },
+        {
+          "id": "opt_d",
+          "text": "由於該公司為獨立公司且員工人數少於 500 人，因此可視為 SBTi 定義的中小型企業（SME）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "SME Route 仍須完成承諾步驟，不能跳過；其餘關於 1.5°C 路徑與範疇三涵蓋率的敘述符合題意。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_26",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "依據《臺灣 2050 淨零排放路徑及策略總說明》，在推動工業部門減碳過程中，下列何者被視為關鍵減量技術？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "推動核能發電以降低整體電力排放"
+        },
+        {
+          "id": "opt_b",
+          "text": "擴大太陽光電應用以提升再生能源占比"
+        },
+        {
+          "id": "opt_c",
+          "text": "強化風力發電建置以增加綠電供應"
+        },
+        {
+          "id": "opt_d",
+          "text": "發展碳捕捉與封存技術以達成碳減量"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "工業部門有高溫製程與難減排排放，碳捕捉與封存被列為關鍵減量技術之一。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_27",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於針對具碳洩漏（Carbon Leakage）風險之進口產品進行排放量調查，並要求其平衡支付相關碳價成本之機制，下列何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "保護稅率"
+        },
+        {
+          "id": "opt_b",
+          "text": "碳邊境調整"
+        },
+        {
+          "id": "opt_c",
+          "text": "貿易配額"
+        },
+        {
+          "id": "opt_d",
+          "text": "反傾銷稅"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "對進口產品調查嵌入排放並要求負擔相當碳價，以防碳洩漏的機制稱為碳邊境調整。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_28",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於國際財務報導準則（IFRS）之主要目的，下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "僅用於企業內部管理決策，不對外揭露"
+        },
+        {
+          "id": "opt_b",
+          "text": "著重企業長期永續績效之揭露與評估"
+        },
+        {
+          "id": "opt_c",
+          "text": "主要用於揭露企業環境與社會績效"
+        },
+        {
+          "id": "opt_d",
+          "text": "提供一致性財務報導準則，以提升資訊可比較性"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "IFRS 的主要目的在提供一致的財務報導準則，提升不同企業財務資訊的可比較性。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_29",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於歐盟於 2026 年 1 月 1 日正式實施的歐盟碳邊境調整機制（Carbon Border Adjustment Mechanism, CBAM），「納入豁免門檻」由原先按貨物價值改為按「年度進口重量」規定，下列何者符合豁免門檻？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "年度進口總值≤150 歐元"
+        },
+        {
+          "id": "opt_b",
+          "text": "年度進口總量≤50 噸"
+        },
+        {
+          "id": "opt_c",
+          "text": "批次進口重量≤50 噸"
+        },
+        {
+          "id": "opt_d",
+          "text": "年度進口總量≤100 噸"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "CBAM 修訂後豁免門檻改以年度進口總量計算，門檻為 50 噸。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_30",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於歐盟於 2026 年 1 月 1 日正式實施的歐盟碳邊境調整機制（Carbon Border Adjustment Mechanism, CBAM），申報截止日由原先的「每年 5 月 31 日前」延至哪一天？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "6 月 30 日"
+        },
+        {
+          "id": "opt_b",
+          "text": "7 月 31 日"
+        },
+        {
+          "id": "opt_c",
+          "text": "9 月 30 日"
+        },
+        {
+          "id": "opt_d",
+          "text": "12 月 31 日"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "CBAM 正式實施後申報截止日延至每年 9 月 30 日。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_31",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於歐盟於 2026 年 1 月 1 日正式實施的歐盟碳邊境調整機制（Carbon Border Adjustment Mechanism, CBAM），自 2027 年起，申報人每季必須至少持有多少比例的預估憑證量？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "20%"
+        },
+        {
+          "id": "opt_b",
+          "text": "30%"
+        },
+        {
+          "id": "opt_c",
+          "text": "50%"
+        },
+        {
+          "id": "opt_d",
+          "text": "80%"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "自 2027 年起，CBAM 申報人每季至少須持有預估憑證量的 50%。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_32",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於歐盟於 2026 年 1 月 1 日正式實施的歐盟碳邊境調整機制（Carbon Border Adjustment Mechanism, CBAM），下列哪一個項目被新增排除於 CBAM 適用範圍？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "所有化學品"
+        },
+        {
+          "id": "opt_b",
+          "text": "軍事使用貨品"
+        },
+        {
+          "id": "opt_c",
+          "text": "鋼鐵製品"
+        },
+        {
+          "id": "opt_d",
+          "text": "所有電力"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "軍事使用貨品被新增排除於 CBAM 適用範圍；鋼鐵等列管產品仍在範圍內。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_33",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "下列何者未納入臺灣十二項關鍵戰略中的「前瞻能源」內？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "海洋能"
+        },
+        {
+          "id": "opt_b",
+          "text": "地熱發電"
+        },
+        {
+          "id": "opt_c",
+          "text": "氫能"
+        },
+        {
+          "id": "opt_d",
+          "text": "生質能"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "臺灣十二項關鍵戰略的前瞻能源包含海洋能、地熱、生質能等，氫能另列於氫能戰略，不在前瞻能源項目內。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_34",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於臺灣十二項關鍵戰略，下列何者為「綠色金融」的主要目的？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "規範銀行業的碳排放量"
+        },
+        {
+          "id": "opt_b",
+          "text": "強制要求企業揭露氣候風險資訊"
+        },
+        {
+          "id": "opt_c",
+          "text": "引導資金流向支持淨零轉型及綠色產業"
+        },
+        {
+          "id": "opt_d",
+          "text": "制定碳費的收費標準"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "綠色金融戰略的目的是引導資金投入淨零轉型與綠色產業。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_35",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "企業依循國際財務報導準則（IFRS）S1 進行揭露時，下列何者為其核心原則？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "著重與投資人決策相關之資訊揭露"
+        },
+        {
+          "id": "opt_b",
+          "text": "以歷史資訊為主要揭露基礎，輔以未來趨勢說明"
+        },
+        {
+          "id": "opt_c",
+          "text": "優先揭露環境議題相關資訊，以回應永續發展需求"
+        },
+        {
+          "id": "opt_d",
+          "text": "永續資訊揭露可獨立於財務報表之外呈現"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "IFRS S1 聚焦可能影響投資人決策的永續相關財務資訊，並應與財務報表連結呈現。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_36",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "臺灣預計至 2030 年自然碳匯仍無法大量增加，下列何者為其受限的主因？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "森林覆蓋率不斷下降"
+        },
+        {
+          "id": "opt_b",
+          "text": "地理環境限制可擴張碳匯的幅度"
+        },
+        {
+          "id": "opt_c",
+          "text": "氣候變遷使樹木加速生長"
+        },
+        {
+          "id": "opt_d",
+          "text": "土地大量淪為農業"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "臺灣土地與地理條件限制自然碳匯擴張幅度，因此 2030 年前難以靠自然碳匯大量增加減碳量。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_37",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "下列何者為臺灣推動碳捕捉、利用與封存（Carbon Capture, Utilization and Storage, CCUS）的主要目的？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "增加燃煤產能"
+        },
+        {
+          "id": "opt_b",
+          "text": "提升能源密度"
+        },
+        {
+          "id": "opt_c",
+          "text": "協助難減量產業減碳"
+        },
+        {
+          "id": "opt_d",
+          "text": "提高汽車燃油效率"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "CCUS 主要協助鋼鐵、水泥、石化等難減量產業處理製程或高濃度排放。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_38",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "依據臺灣官方能源轉型規劃，下列何者最能描述氫能在 2050 年能源系統中的角色？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "短期即取代所有電力"
+        },
+        {
+          "id": "opt_b",
+          "text": "屬於長期關鍵能源之一"
+        },
+        {
+          "id": "opt_c",
+          "text": "僅用於家用電器"
+        },
+        {
+          "id": "opt_d",
+          "text": "政府無氫能相關規劃"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "臺灣能源轉型規劃把氫能定位為長期關鍵能源之一，而非短期全面取代電力。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_39",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於歐盟碳邊境調整機制（Carbon Border Adjustment Mechanism, CBAM）的主要目的，除解決碳洩漏問題外，另一個主要目的為何？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "確保所有進口貨品均符合歐洲安全標準"
+        },
+        {
+          "id": "opt_b",
+          "text": "鼓勵其他國家推動碳定價措施"
+        },
+        {
+          "id": "opt_c",
+          "text": "提升歐盟內部的工業技術標準"
+        },
+        {
+          "id": "opt_d",
+          "text": "促使出口國轉換經濟發展模式"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "CBAM 除防碳洩漏，也希望促使貿易夥伴建立碳定價，讓進口產品承擔相當碳成本。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_40",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "在設定內部碳定價時，下列何種方式用來評估某企業單位面對減碳情境，或是因應法遵碳成本支出等價格？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "市場價格調查"
+        },
+        {
+          "id": "opt_b",
+          "text": "影子碳價或隱含碳價"
+        },
+        {
+          "id": "opt_c",
+          "text": "能源稽核報告"
+        },
+        {
+          "id": "opt_d",
+          "text": "企業減排潛力分析"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "影子碳價或隱含碳價用於在投資與情境評估中納入假設碳成本，反映法遵或減碳情境的價格影響。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_41",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "關於核發減量額度（Carbon Credits，亦稱碳信用額度）之必要流程，下列何者不正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "基礎情境比較"
+        },
+        {
+          "id": "opt_b",
+          "text": "繳交碳費"
+        },
+        {
+          "id": "opt_c",
+          "text": "計畫確證"
+        },
+        {
+          "id": "opt_d",
+          "text": "監測查證"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "減量額度核發需經基準情境、計畫確證、監測與查證等程序；繳交碳費不是核發額度的必要流程。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_42",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "在碳減量或移除計畫（Carbon Reduction／Removal Project）品質要求中，判定「外加性（Additionality）」時，下列哪一項最能反映其核心評估原則？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "可量測、可報告、可驗證"
+        },
+        {
+          "id": "opt_b",
+          "text": "法規、投資、障礙性及普遍性要求"
+        },
+        {
+          "id": "opt_c",
+          "text": "法規要求、碳關稅要求、誠信原則"
+        },
+        {
+          "id": "opt_d",
+          "text": "不對社會環境造成影響"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "外加性評估通常檢視法規、投資財務、障礙與普遍性等面向，確認減量不是原本就會發生。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_43",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "下列何者為碳交易所（Carbon Exchange）在碳權市場流程中的主要作用？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "管理內部帳戶的碳權轉移"
+        },
+        {
+          "id": "opt_b",
+          "text": "提供拍賣、定價及協議交易的平台"
+        },
+        {
+          "id": "opt_c",
+          "text": "直接核發碳權給計畫開發商(賣方)"
+        },
+        {
+          "id": "opt_d",
+          "text": "協助計畫註冊及資本投資"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "碳交易所提供碳權拍賣、定價與協議交易平台；核發額度與計畫註冊屬主管機關或標準機構職責。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_44",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "不同於排放額度交易制度，碳稅（Carbon Tax）之徵收方式主要依據下列何者？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "規定某個排放交易額度基準以上者"
+        },
+        {
+          "id": "opt_b",
+          "text": "規定自願減排計畫基準以上者"
+        },
+        {
+          "id": "opt_c",
+          "text": "規定某個排放量基準以上者"
+        },
+        {
+          "id": "opt_d",
+          "text": "按能源使用量估算課徵"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "碳稅依排放量或與排放連動的稅基課徵，價格由法定稅率決定，不同於總量管制下的額度交易。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_45",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "企業推動供應鏈減碳措施，主要對應下列哪一種排放範疇？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "範疇一"
+        },
+        {
+          "id": "opt_b",
+          "text": "範疇二"
+        },
+        {
+          "id": "opt_c",
+          "text": "範疇三"
+        },
+        {
+          "id": "opt_d",
+          "text": "非屬溫室氣體盤查範圍"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "供應鏈上下游排放屬範疇三，因此供應鏈減碳主要對應範疇三。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_46",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "依據 ISO14068-1：2023，碳中和聲明必須具備下列何項要素？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "直接購買碳權即可"
+        },
+        {
+          "id": "opt_b",
+          "text": "需進行完整量化並查驗"
+        },
+        {
+          "id": "opt_c",
+          "text": "需組成專責團隊"
+        },
+        {
+          "id": "opt_d",
+          "text": "需列出抵換量計算公式"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "ISO 14068-1 的碳中和聲明須先完整量化排放與移除並經查驗，不能只靠購買碳權宣稱。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_47",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "依據 ISO14068-1：2023，為提升碳中和公信力，碳中和宣告通常需包含排放量、抵銷量、期程與範疇等資訊。下列哪一項資訊不屬於宣告中必須揭露的內容？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "購買碳權之形式與註銷量"
+        },
+        {
+          "id": "opt_b",
+          "text": "供應鏈碳中和進度報告"
+        },
+        {
+          "id": "opt_c",
+          "text": "碳中和期程與範疇界定"
+        },
+        {
+          "id": "opt_d",
+          "text": "GHG 排放量與 GHG 移除量的敘述"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "碳中和宣告須揭露排放、移除、抵換、期程與範疇；供應鏈碳中和進度報告不是宣告的必要內容。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_48",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "根據 ISO14068-1：2023 碳中和管理計畫碳足跡抵換要求，下列何者為執行溫室氣體減量的優先順序？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "溫室氣體減量→溫室氣體移除→碳抵換"
+        },
+        {
+          "id": "opt_b",
+          "text": "碳抵換→溫室氣體移除→溫室氣體減量"
+        },
+        {
+          "id": "opt_c",
+          "text": "溫室氣體移除→溫室氣體減量→碳抵換"
+        },
+        {
+          "id": "opt_d",
+          "text": "碳抵換→溫室氣體減量→溫室氣體移除"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "ISO 14068-1 的優先順序是先減量、再移除，最後才以碳抵換處理殘餘排放。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_49",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "根據 ISO14068-1：2023 標準，在碳中和計畫中衡量溫室氣體排放減量，可採用下列哪兩種方法？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "基線及替代"
+        },
+        {
+          "id": "opt_b",
+          "text": "絕對值和強度值"
+        },
+        {
+          "id": "opt_c",
+          "text": "百分比變化和總值減少"
+        },
+        {
+          "id": "opt_d",
+          "text": "年增率與累計總量"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "ISO 14068-1 衡量減量可採絕對值與強度值兩種方法。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    },
+    {
+      "id": "q_nz_primary1_115-1_50",
+      "questionBank": "nz_primary1",
+      "type": "single",
+      "question": "在 ISO14068-1：2023 的碳中和執行步驟中，下列哪一個步驟需要最先執行，以確定減量與移除目標？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "完成碳中和報告"
+        },
+        {
+          "id": "opt_b",
+          "text": "制定溫室氣體減量計畫專案"
+        },
+        {
+          "id": "opt_c",
+          "text": "界定範疇以及選定欲碳中和標的物"
+        },
+        {
+          "id": "opt_d",
+          "text": "直接進行碳抵換"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "碳中和執行先界定範疇與標的物，才能量化排放並設定減量、移除與抵換目標。",
+      "year": "115-1",
+      "category": "淨零碳規劃管理基礎概論"
+    }
+  ]
+}

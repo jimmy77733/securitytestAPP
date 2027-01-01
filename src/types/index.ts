@@ -7,14 +7,23 @@ export type TestMode = 'exam' | 'training';
 // 出題方式：full 整卷（選定梯次＋科目，照題號順序）、random 隨機練習（指定題數抽題）
 export type OrderMode = 'full' | 'random';
 
-// 題庫類型（六個內建題庫；自訂題庫以字串代碼另行支援）
+// 題庫類型（十五個內建題庫；自訂題庫以字串代碼另行支援）
 export type QuestionBank =
   | 'primary'
   | 'intermediate'
   | 'ai_primary1'
   | 'ai_primary2'
   | 'ai1'
-  | 'ai3';
+  | 'ai2'
+  | 'ai3'
+  | 'nz_primary1'
+  | 'nz_primary2'
+  | 'nz1'
+  | 'nz2'
+  | 'bi_primary1'
+  | 'bi_primary2'
+  | 'aiot_primary1'
+  | 'aiot_primary2';
 
 // 使用者資料
 export interface User {
