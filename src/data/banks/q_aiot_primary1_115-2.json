@@ -1,0 +1,1506 @@
+{
+  "description": "115 年第2次 AIoT 應用工程師初級能力鑑定公告試題（學科）：AIoT基礎概論（僅學科，術科不在範圍）",
+  "questionGroups": [],
+  "questions": [
+    {
+      "id": "q_aiot_primary1_115-2_1",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "某 AIoT 異常偵測模型在訓練資料上準確率極高，但部署到不同批次機台後召回率（Recall）與精確率（Precision）明顯下降。下列何者處理方式能找出原因並改善模型泛化能力？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "只回報訓練資料準確率，避免揭露部署後表現"
+        },
+        {
+          "id": "opt_b",
+          "text": "持續增加模型超參數，使模型更記住原訓練資料"
+        },
+        {
+          "id": "opt_c",
+          "text": "移除驗證集與測試集，將所有資料都用於訓練"
+        },
+        {
+          "id": "opt_d",
+          "text": "使用另外一組資料獨立驗證，並檢查訓練資料分布差異"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "訓練表現佳、部署後下降多半是資料分布偏移或過擬合；以獨立資料驗證並比對分布，才能找出原因並改善泛化。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_2",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "某公司以單一廠區、單一機型資料訓練預測保養模型，後續套用到不同廠區與不同機型時，特定機型的誤判率偏高。下列何者最能降低演算法偏差風險？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "補充具代表性的跨廠區資料，並分群檢驗模型表現"
+        },
+        {
+          "id": "opt_b",
+          "text": "刪除所有模型紀錄，使外部無法檢視誤判來源"
+        },
+        {
+          "id": "opt_c",
+          "text": "只調高整體準確率門檻，不檢查各機型差異"
+        },
+        {
+          "id": "opt_d",
+          "text": "將特定機型排除於評估之外，避免影響平均績效"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "單一廠區資料缺乏代表性會造成偏差；補充跨廠區資料並分群檢驗，才能發現並降低特定機型的誤判。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_3",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "關於機器學習（Machine Learning）在 AIoT 資料分析中的應用範式，下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "監督式學習（Supervised Learning）不需依賴標籤資料，適合用於未知故障型態的探索"
+        },
+        {
+          "id": "opt_b",
+          "text": "非監督式學習（Unsupervised Learning）常利用資料分群（Clustering）技術，將相似的設備運作資料自動歸類"
+        },
+        {
+          "id": "opt_c",
+          "text": "強化學習（Reinforcement Learning）的主要目標是進行靜態影像的瑕疵檢測（Automated Optical Inspection, AOI）"
+        },
+        {
+          "id": "opt_d",
+          "text": "迴歸（Regression）屬於非監督式學習的一種，主要用於將資料進行離散類別的區分"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "非監督式學習不需標籤，常用分群把相似的設備運作資料自動歸類；監督式需標籤，迴歸屬監督式。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_4",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "在處理 AIoT 感測器產生的時間序列資料（Time-series Data），如馬達連續震動波形或電流趨勢時，下列何種神經網路模型架構最為合適？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "卷積神經網路（CNN）"
+        },
+        {
+          "id": "opt_b",
+          "text": "循環神經網路（RNN / LSTM）"
+        },
+        {
+          "id": "opt_c",
+          "text": "生成對抗網路（GAN）"
+        },
+        {
+          "id": "opt_d",
+          "text": "隨機森林（Random Forest）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "時間序列具前後相依性，RNN／LSTM 能保留序列記憶，最適合震動波形、電流趨勢等連續資料。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_5",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "某城市欲整合交通、環境與能源等多元場域的物聯網數據，建立跨場域的智慧城市決策系統。若以「感知、通訊、智慧處理、安全」四項因素作為系統規劃的檢視架構，下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "通訊（Transport）應依據場域特性（如距離、功耗、即時性需求）選擇合適的傳輸技術，而非單一技術適用於所有場域"
+        },
+        {
+          "id": "opt_b",
+          "text": "感知（Sensing）應具備即時判斷與趨勢預測能力"
+        },
+        {
+          "id": "opt_c",
+          "text": "智慧處理（AI/Process）僅負責將類比訊號轉換為數位訊號，不涉及判斷或預測"
+        },
+        {
+          "id": "opt_d",
+          "text": "安全（Security）可完全由通訊端取代，只要資料有加密傳輸即可，無需額外評估場域資安風險"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "感知、通訊、智慧處理、安全四者分工不同：通訊須依距離、功耗、即時性選技術，沒有一種適用所有場域。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_6",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "在智慧工廠中，為了讓 AI 系統能讀取來自不同廠牌可程式邏輯控制器（Programmable Logic Controller, PLC）的異質數據，通常會透過閘道器（Gateway）將資料轉換為下列何種工業標準通訊架構？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "HTTP"
+        },
+        {
+          "id": "opt_b",
+          "text": "OPC UA（Open Platform Communications Unified Architecture）"
+        },
+        {
+          "id": "opt_c",
+          "text": "BLE（Bluetooth Low Energy）"
+        },
+        {
+          "id": "opt_d",
+          "text": "USB 3.0"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "OPC UA 是工業自動化的標準通訊架構，閘道器將各廠牌 PLC 的異質資料轉為 OPC UA 供 AI 系統讀取。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_7",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "某智慧農業場域需在大面積溫室佈署溫濕度監測系統，考量感測器需電池供電且傳輸距離遠（數公里），最適合採用下列何種通訊技術與 AI 架構？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "使用 Wi-Fi 傳輸高解析度影像，並在感測器端進行模型訓練"
+        },
+        {
+          "id": "opt_b",
+          "text": "使用低功耗廣域網路（Low-Power Wide-Area Network, LPWAN）（如 LoRa）傳輸環境數值，並採「端雲協作（Edge-cloud collaboration）」在雲端進行趨勢分析"
+        },
+        {
+          "id": "opt_c",
+          "text": "使用 NFC 進行近場資料讀取，並由人工抄寫數據"
+        },
+        {
+          "id": "opt_d",
+          "text": "使用 5G 毫米波進行超低延遲控制，不需考量功耗"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "大面積、電池供電、遠距離傳輸適合 LPWAN（如 LoRa）傳數值，再以端雲協作在雲端做趨勢分析。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_8",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "下列哪一種感測器可用於監控居家中的瓦斯漏氣？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "壓力感測器"
+        },
+        {
+          "id": "opt_b",
+          "text": "光學感測器"
+        },
+        {
+          "id": "opt_c",
+          "text": "溫度和濕度感測器"
+        },
+        {
+          "id": "opt_d",
+          "text": "氣體感測器"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "瓦斯漏氣屬氣體濃度偵測，須用氣體感測器；壓力、光學、溫濕度感測器無法直接偵測瓦斯。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_9",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "下列哪一項物聯網應用，「不」會使用到電子羅盤和加速度感測器？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "智慧國防之無人機海巡搜索"
+        },
+        {
+          "id": "opt_b",
+          "text": "智慧休憩之登山客戶外個人導航"
+        },
+        {
+          "id": "opt_c",
+          "text": "智慧交通之無人車慣性導航"
+        },
+        {
+          "id": "opt_d",
+          "text": "智慧家庭之室內燈光控制"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "室內燈光控制只需光線或人體感應，不需電子羅盤判方向、也不需加速度計判姿態與移動。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_10",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "對於感測器的使用，下列哪一項錯誤？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "可以使用超音波感測器量測噪音分貝數"
+        },
+        {
+          "id": "opt_b",
+          "text": "可以使用電子羅盤偵測無人機的飛行方向"
+        },
+        {
+          "id": "opt_c",
+          "text": "可以使用三軸加速度計偵測居家老人是否跌倒"
+        },
+        {
+          "id": "opt_d",
+          "text": "可以利用陀螺儀偵測無人機是否傾斜"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "超音波感測器量測距離而非聲音大小，噪音分貝須用聲音感測器（麥克風），故 A 錯誤。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_11",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "下列哪一種感測器可用於監控智慧城市道路旁垃圾桶的填滿程度以進行垃圾車行進路線的規劃？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "壓力感測器"
+        },
+        {
+          "id": "opt_b",
+          "text": "超音波感測器"
+        },
+        {
+          "id": "opt_c",
+          "text": "GPS 定位系統"
+        },
+        {
+          "id": "opt_d",
+          "text": "加速度計"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "超音波感測器以回波測距，可量測垃圾桶內垃圾高度判斷填滿程度，供垃圾車路線規劃。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_12",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "某智慧電表定期讀取用電量，並將資料傳送到電力公司的系統，由系統產生用電分析報表。上述「產生用電分析報表」主要屬於哪一層的功能？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "感知層"
+        },
+        {
+          "id": "opt_b",
+          "text": "網路層"
+        },
+        {
+          "id": "opt_c",
+          "text": "應用層"
+        },
+        {
+          "id": "opt_d",
+          "text": "管理層"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "產生用電分析報表是資料彙整與呈現的服務，屬應用層；感知層量測、網路層傳輸。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_13",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "某銀行於資訊機房建置物聯網環境監控系統（SCADA），包含機房溫度感測器、通訊閘道器與雲端管理平台，以確保主機設備穩定運作。下列何項最符合物聯網三層架構中網路層的主要責任？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "感測器將機房溫度轉換為電壓訊號或數位數值"
+        },
+        {
+          "id": "opt_b",
+          "text": "管理平台依金融監理規範與營運目標，決定是否派遣維修人員檢修空調設備"
+        },
+        {
+          "id": "opt_c",
+          "text": "管理平台彙整歷史溫度資料，產生供機房主管閱讀的月報表"
+        },
+        {
+          "id": "opt_d",
+          "text": "提供溫度感測器、閘道器與雲端管理平台之間的資料傳輸"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "網路層負責感測器、閘道器與雲端平台之間的資料傳輸；量測屬感知層，報表與決策屬應用層。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_14",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "某城市想要導入智慧路燈系統，降低夜間犯罪率。工程團隊規劃該系統的物聯網三層架構皆於同一本地端系統中實現，以降低上傳雲端可能因網路中斷造成的疑慮。關於此系統的架構，下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "該系統不具備完整三層架構，因為應用層必須部署於雲端平台，本地端系統無法實現應用層功能"
+        },
+        {
+          "id": "opt_b",
+          "text": "該系統未連接雲端，因此不具備網路層，但本地部署的路燈管理與分析平台仍可實現所需功能"
+        },
+        {
+          "id": "opt_c",
+          "text": "該系統全在本地端，無法實現物聯網三層架構，因此，無法實現網路層和應用層功能"
+        },
+        {
+          "id": "opt_d",
+          "text": "該系統仍具備完整三層架構：光感測器與攝影機屬感知層、本地區域網路屬網路層、本地伺服器上的路燈管理與分析平台屬應用層"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "三層架構是功能分層而非部署位置：本地端同樣可有感知、網路與應用層，不必上雲才完整。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_15",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "在機房能耗管理中，因僅有主機原廠提供的功耗理論值，故於供電迴路加裝電力感測器，而量測資料經機房乙太網路上傳至電力管理平台。關於此系統的三層架構設計，下列敘述何者錯誤？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "電力感測器將供電迴路的電壓與電流轉換為數位量測值，屬感知層功能"
+        },
+        {
+          "id": "opt_b",
+          "text": "機房乙太網路將各迴路量測資料上傳至平台，屬網路層功能"
+        },
+        {
+          "id": "opt_c",
+          "text": "平台比對實測功耗與原廠理論值，研判變壓器容量裕度是否足夠，屬應用層功能"
+        },
+        {
+          "id": "opt_d",
+          "text": "因已有原廠功耗理論值，感知層可免除佈建電力感測器，由平台直接以理論值視同實測值進行管理"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "已有理論值仍須實測才能管理能耗；以理論值視同實測會失去監控意義，故 D 錯誤。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_16",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "某易肇事路段導入「區間測速」取代傳統的定點測速照相。關於此措施運作原理的敘述，下列何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "區間測速的判斷依據為聲學感測器蒐集之引擎噪音分貝數，與車輛實際行駛速度無關"
+        },
+        {
+          "id": "opt_b",
+          "text": "區間測速僅能於白天執行，夜間因光線不足將無法計算車輛通過路段的時間差"
+        },
+        {
+          "id": "opt_c",
+          "text": "區間測速系統偵測到超速車輛後，須由執勤員警於現場攔停開立罰單，無法自動化舉發"
+        },
+        {
+          "id": "opt_d",
+          "text": "系統利用物聯網技術計算車輛通過路段起點與終點之間的平均車速，能有效遏止駕駛人僅在測速照相機前才減速的投機行為"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "區間測速以起訖點通過時間差計算平均車速，可遏止僅在測速照相機前減速的投機行為。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_17",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "MQTT 通訊協定定義了多種傳輸品質保證層級（QoS Level），下列哪一項層級「不」保證資料會送達目的端？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "Level 0"
+        },
+        {
+          "id": "opt_b",
+          "text": "Level 1"
+        },
+        {
+          "id": "opt_c",
+          "text": "Level 2"
+        },
+        {
+          "id": "opt_d",
+          "text": "Level 3"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "MQTT QoS 0 為至多一次（at most once），不保證送達；QoS 1 至少一次、QoS 2 恰好一次。（註：MQTT 並無 Level 3）",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_18",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "某環境監測系統有大量感測器定期回報溫度資料，雲端平台與多個監控程式都需要接收這些資料。若採用 MQTT，下列何者最符合其通訊方式？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "感測器直接把資料廣播（Broadcast）給所有監控程式，不需要伺服器"
+        },
+        {
+          "id": "opt_b",
+          "text": "感測器將資料發布到主題，由代理者（Broker）轉送給該主題的訂閱者（Subscriber）"
+        },
+        {
+          "id": "opt_c",
+          "text": "每個監控程式必須定期輪詢（Polling）每一個感測器，才能取得最新資料"
+        },
+        {
+          "id": "opt_d",
+          "text": "感測器只能透過網頁表單上傳資料，訂閱者（Subscriber）再從資料庫查詢"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "MQTT 採發布／訂閱模式：感測器發布到主題，Broker 轉送給所有訂閱該主題的監控程式。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_19",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "關於第五代行動通訊（5G）的技術或特性，下列敘述哪一項錯誤？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "5G 的速度比 4G 快"
+        },
+        {
+          "id": "opt_b",
+          "text": "適合需要高頻寬和低延遲連接的應用程序"
+        },
+        {
+          "id": "opt_c",
+          "text": "可以在同一時間提供更多的用戶使用基地台"
+        },
+        {
+          "id": "opt_d",
+          "text": "是一種低功耗、長距離無線通訊技術"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "5G 特性是高速、低延遲、大容量，並非低功耗長距離技術；低功耗廣域屬 LPWAN（如 LoRa、NB-IoT）。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_20",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "某市政府要在偏遠地區部署水位感測器，感測器只需每天回傳少量資料，但希望電池可使用多年，且通訊距離要比一般 Wi-Fi 更遠。下列哪一種技術較適合此情境？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "HDMI"
+        },
+        {
+          "id": "opt_b",
+          "text": "NFC"
+        },
+        {
+          "id": "opt_c",
+          "text": "USB"
+        },
+        {
+          "id": "opt_d",
+          "text": "LoRaWAN"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "每天少量資料、電池用多年、距離遠，正是 LoRaWAN 等 LPWAN 的典型情境。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_21",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "Matter 是應用於智慧家庭之一種物聯網連接標準，此標準「不」支援下列何者技術的連結層協定？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "Wi-Fi"
+        },
+        {
+          "id": "opt_b",
+          "text": "Ethernet"
+        },
+        {
+          "id": "opt_c",
+          "text": "Thread"
+        },
+        {
+          "id": "opt_d",
+          "text": "LoRa"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "Matter 支援 Wi-Fi、Ethernet 與 Thread 作為連結層，不支援 LoRa。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_22",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "某城市計畫在偏遠山區發展智慧農業應用。感測器每天只需回傳少量資料，且希望電池可使用多年。下列何者最符合 NB-IoT 適合此類應用的原因？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "因 NB-IoT 屬於 LPWAN 技術，適合低資料量、低功耗與廣域覆蓋的物聯網裝置"
+        },
+        {
+          "id": "opt_b",
+          "text": "使用短距離無線連線，適合裝置與手機之間進行低延遲互動"
+        },
+        {
+          "id": "opt_c",
+          "text": "以網狀網路方式讓各感測器互相轉送資料，適合場域內大量節點彼此中繼"
+        },
+        {
+          "id": "opt_d",
+          "text": "主要透過區域網路存取點連線，適合需要較高資料量且電源穩定的設備"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "NB-IoT 屬 LPWAN，具低資料量、低功耗、廣域覆蓋特性，適合偏遠山區少量回傳的感測器。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_23",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "關於 Wi-Fi SSID 的敘述，下列何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "Wi-Fi 加密類型"
+        },
+        {
+          "id": "opt_b",
+          "text": "無線通訊標準，如 802.11ax"
+        },
+        {
+          "id": "opt_c",
+          "text": "表示該基地台的製造商名稱"
+        },
+        {
+          "id": "opt_d",
+          "text": "Wi-Fi 基地台識別碼"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "SSID 是 Wi-Fi 基地台（存取點）的識別名稱，供裝置辨識與選擇要連接的網路。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_24",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "在 OPC UA 資料存取方式中，下列哪一種方法可以訂閱特定事件，被動的接收特定事件發生的通知？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "Read / Write Variable"
+        },
+        {
+          "id": "opt_b",
+          "text": "Invoke Method"
+        },
+        {
+          "id": "opt_c",
+          "text": "Event Notification"
+        },
+        {
+          "id": "opt_d",
+          "text": "Data Change Notification"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "訂閱特定事件、被動接收事件發生通知，屬 OPC UA 的 Event Notification（事件通知）。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_25",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "關於 MTConnect 資料表示格式與傳輸協定的設計基礎，下列敘述哪一項最為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "採用二進位專屬編碼，並運行於專屬實體網路"
+        },
+        {
+          "id": "opt_b",
+          "text": "採用 XML 為資料表示格式，並以 HTTP 為傳輸協定"
+        },
+        {
+          "id": "opt_c",
+          "text": "採用 JPEG 影像格式，並以 FTP 為傳輸協定"
+        },
+        {
+          "id": "opt_d",
+          "text": "採用音訊串流格式，並以 RTP 為傳輸協定"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "MTConnect 以 XML 表示資料、以 HTTP 傳輸，採開放標準便於工具機資料交換。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_26",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "OPC UA 通訊協定的特點敘述，下列何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "僅限於 Windows 作業系統"
+        },
+        {
+          "id": "opt_b",
+          "text": "具備跨平台特性"
+        },
+        {
+          "id": "opt_c",
+          "text": "專用於數位家庭自動化"
+        },
+        {
+          "id": "opt_d",
+          "text": "僅支援有線連接"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "OPC UA 具跨平台特性，不限 Windows，也支援有線與無線等多種連接方式。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_27",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "MTConnect 主要應用於下列何種場景？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "智慧家庭中冷氣與冰箱的雲端遠端控制"
+        },
+        {
+          "id": "opt_b",
+          "text": "製造業工具機（如 CNC）設備運轉資料的擷取與標準化交換"
+        },
+        {
+          "id": "opt_c",
+          "text": "銀行金融交易系統的即時對帳"
+        },
+        {
+          "id": "opt_d",
+          "text": "行動裝置間的近距離點對點資料傳輸"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "MTConnect 主要用於製造業工具機（如 CNC）運轉資料的擷取與標準化交換。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_28",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "在工業物聯網（IIoT）中，下列何者為 MQTT 通訊協定的主要用途？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "生產線機器手臂路徑規劃程式設計"
+        },
+        {
+          "id": "opt_b",
+          "text": "作為設備維護日誌記錄格式"
+        },
+        {
+          "id": "opt_c",
+          "text": "即時設備監控和故障預警的訊息交換"
+        },
+        {
+          "id": "opt_d",
+          "text": "產品外觀設計與機構設計"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "MQTT 輕量、即時，適合 IIoT 的即時設備監控與故障預警訊息交換。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_29",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "在 OPC UA 中，「資訊模型（Information Model）」所扮演的主要角色，下列敘述哪一項最為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "規範實體層的接線方式與電壓準位"
+        },
+        {
+          "id": "opt_b",
+          "text": "規範使用者帳號與密碼的長度限制"
+        },
+        {
+          "id": "opt_c",
+          "text": "以物件導向方式描述設備資料結構、屬性與語意關係，便於跨廠牌互通整合"
+        },
+        {
+          "id": "opt_d",
+          "text": "規定 IP 位址在區域網路的分配方式"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "OPC UA 資訊模型以物件導向方式描述設備資料結構、屬性與語意，利於跨廠牌互通整合。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_30",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "在使用 MQTT 通訊協定時，如果擔心以下哪些情況發生，需要啟用 QoS（Quality of Service，服務品質）功能？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "消息發送速度過慢"
+        },
+        {
+          "id": "opt_b",
+          "text": "需要加密消息內容"
+        },
+        {
+          "id": "opt_c",
+          "text": "消息可能丟失、重複或需要保證按特定順序到達"
+        },
+        {
+          "id": "opt_d",
+          "text": "消息的顏色和格式需要特定設置"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "QoS 用於保證訊息傳遞品質，避免訊息丟失、重複，並確保到達順序符合需求。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_31",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "在 OPC UA Server 中，所有可被存取的節點（Node）皆透過「位址空間（Address Space）」進行組織與管理，每個節點以唯一識別符標示。此唯一識別符下列何者最為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "IP 位址（IP Address）"
+        },
+        {
+          "id": "opt_b",
+          "text": "MAC 位址（MAC Address）"
+        },
+        {
+          "id": "opt_c",
+          "text": "節點識別符（NodeId）"
+        },
+        {
+          "id": "opt_d",
+          "text": "通訊埠號（Port Number）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "OPC UA 位址空間中每個節點以唯一的節點識別符 NodeId 標示。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_32",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "在 MTConnect 標準架構中，負責與特定品牌工具機以原生通訊協定溝通，並將擷取資料轉換為 MTConnect 標準格式後送至 Agent 的元件，下列何者最為合適？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "轉接器（Adapter）"
+        },
+        {
+          "id": "opt_b",
+          "text": "代理器（Agent）"
+        },
+        {
+          "id": "opt_c",
+          "text": "應用程式（Application）"
+        },
+        {
+          "id": "opt_d",
+          "text": "資產（Asset）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "Adapter（轉接器）以原生協定與特定品牌工具機溝通，將資料轉為 MTConnect 標準格式送交 Agent。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_33",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "提供開發平台，包含作業系統、程式語言的執行環境、資料庫及網頁伺服器，是下列何者雲端服務？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "軟體即服務（SaaS）"
+        },
+        {
+          "id": "opt_b",
+          "text": "平台即服務（PaaS）"
+        },
+        {
+          "id": "opt_c",
+          "text": "基礎建設即服務（IaaS）"
+        },
+        {
+          "id": "opt_d",
+          "text": "資料即服務（DaaS）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "提供作業系統、執行環境、資料庫與網頁伺服器等開發平台，屬平台即服務（PaaS）。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_34",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "若企業想要讓雲端系統即時接收現場機台的生產資訊，下列哪一種軟體技術最適合？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "資料視覺化工具"
+        },
+        {
+          "id": "opt_b",
+          "text": "工業中介軟體與 MQTT Broker"
+        },
+        {
+          "id": "opt_c",
+          "text": "電子表單系統"
+        },
+        {
+          "id": "opt_d",
+          "text": "手動資料上傳程式"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "工業中介軟體與 MQTT Broker 能即時接收並轉送現場機台生產資訊，最適合即時上雲需求。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_35",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "下列何者「不是」雲端平台在資訊安全方面的主要考量？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "身份驗證與存取管理"
+        },
+        {
+          "id": "opt_b",
+          "text": "資料傳輸過程使用加密協定（如 TLS / SSL）"
+        },
+        {
+          "id": "opt_c",
+          "text": "平台提供災害復原計畫"
+        },
+        {
+          "id": "opt_d",
+          "text": "軟體工程安全，提供用戶及應用程式最大權限"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "最小權限是資安原則；給予用戶及應用程式最大權限違反最小權限，故 D 不是主要考量。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_36",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "若企業導入智慧聯網平台以集中管理感測器資料，下列何者功能屬於該平台應用層的特性？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "自動調整馬達轉矩"
+        },
+        {
+          "id": "opt_b",
+          "text": "提供資料視覺化與設備狀態儀表板"
+        },
+        {
+          "id": "opt_c",
+          "text": "控制機台冷卻液流量"
+        },
+        {
+          "id": "opt_d",
+          "text": "改變感測器取樣頻率"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "資料視覺化與設備狀態儀表板是平台呈現與服務功能，屬應用層特性。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_37",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "關於雲端運算如何協助物聯網優化系統建置的敘述，下列何者錯誤？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "提供大量的運算資源"
+        },
+        {
+          "id": "opt_b",
+          "text": "雲端運算讓物聯網設備也能支援虛擬化和容器化技術"
+        },
+        {
+          "id": "opt_c",
+          "text": "提供安全的資料儲存"
+        },
+        {
+          "id": "opt_d",
+          "text": "讓物聯網感測元件不需要擁有較強的運算能力"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "雲端提供運算與儲存、降低終端運算需求，但不會讓物聯網設備本身支援虛擬化與容器化，故 B 錯誤。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_38",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "基於安全的考量，將物聯網裝置和一般網路裝置區隔開來是一項可行的方案，下列何項技術無法實現此方案？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "虛擬區域網路（VLAN）"
+        },
+        {
+          "id": "opt_b",
+          "text": "防火牆（Firewall）"
+        },
+        {
+          "id": "opt_c",
+          "text": "中繼器（Repeater）"
+        },
+        {
+          "id": "opt_d",
+          "text": "使用不同網段與不同網路識別碼（SSID）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "VLAN、防火牆與不同網段／SSID 都能區隔網路；中繼器只放大訊號，無法做網路區隔。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_39",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "在零信任（Zero Trust）架構中，系統在授權使用者或設備存取資源前，應採取哪一項原則？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "預設信任內部網路中的所有使用者"
+        },
+        {
+          "id": "opt_b",
+          "text": "僅在初次登入時驗證身分"
+        },
+        {
+          "id": "opt_c",
+          "text": "驗證每一次存取行為並最小化授權權限"
+        },
+        {
+          "id": "opt_d",
+          "text": "僅在防火牆外部實施驗證"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "零信任原則是永不信任、持續驗證：每次存取都驗證身分並最小化授權權限。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_40",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "關於熱電偶（Thermocouple），下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "是一種量測電流大小的感測器，量測單位為安培"
+        },
+        {
+          "id": "opt_b",
+          "text": "通常由一種金屬導線組成"
+        },
+        {
+          "id": "opt_c",
+          "text": "通常由兩條金屬導線組成，一條黏貼於待測物表面，另一條接地"
+        },
+        {
+          "id": "opt_d",
+          "text": "通常由兩條不同種類的金屬導線組成，且其中一端需焊接在一起"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "熱電偶由兩條不同種類金屬導線組成，一端焊接形成量測接點，依熱電效應量測溫度。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_41",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "關於感測器相關名詞，下列敘述何者「不」正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "靈敏度（Sensitivity）：感測器測得之電壓訊號與待測物理量之間的比值"
+        },
+        {
+          "id": "opt_b",
+          "text": "遲滯現象（Hysteresis）：感測器進行量測時所產生之時間延遲"
+        },
+        {
+          "id": "opt_c",
+          "text": "精度（Precision）：感測器對於同一待測物理量重複進行多次量測的誤差"
+        },
+        {
+          "id": "opt_d",
+          "text": "準度（Accuracy）：感測器對於待測物理量進行量測，所獲得量測結果與正確值之間的誤差"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "遲滯現象指量測值隨輸入增減方向不同而出現的差異（回線），不是時間延遲，故 B 不正確。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_42",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "關於感測器的性能與應用，下列敘述何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "若欲量測微小振動，建議選擇靈敏度較低的加速規"
+        },
+        {
+          "id": "opt_b",
+          "text": "熱電偶的線徑會影響其溫度量測範圍"
+        },
+        {
+          "id": "opt_c",
+          "text": "渦電流位移計為接觸式位移計的一種"
+        },
+        {
+          "id": "opt_d",
+          "text": "加速規本體的重量只要比待測物輕，即可避免質量效應影響量測結果"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "熱電偶線徑影響其耐溫與量測範圍：線徑越粗通常可量測溫度範圍越大、越耐用。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_43",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "利用電壓感測器與電流感測器得知某電動機輸入 1kW 功率，其中有 200W 的損失，則該電機的效率下列何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "90%"
+        },
+        {
+          "id": "opt_b",
+          "text": "87%"
+        },
+        {
+          "id": "opt_c",
+          "text": "85%"
+        },
+        {
+          "id": "opt_d",
+          "text": "80%"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "效率＝輸出／輸入＝(1000−200)／1000＝80%。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_44",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "下列哪一個感測器硬體單元為負責偵測環境，將蒐集到的資料（例如溫度、溼度、光度、壓力、二氧化碳濃度等）以類比訊號輸出？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "感測單元"
+        },
+        {
+          "id": "opt_b",
+          "text": "數據處理單元"
+        },
+        {
+          "id": "opt_c",
+          "text": "數據收發單元"
+        },
+        {
+          "id": "opt_d",
+          "text": "電源管理單元"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "感測單元負責偵測環境物理量並以類比訊號輸出；處理、收發與電源管理屬其他單元。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_45",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "關於壓力感測之相關敘述，下列何者錯誤？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "壓力的定義為單位面積承受之力"
+        },
+        {
+          "id": "opt_b",
+          "text": "荷重元（Load Cell）只可量測拉伸力"
+        },
+        {
+          "id": "opt_c",
+          "text": "應變規為力感測器中常見的主要元件"
+        },
+        {
+          "id": "opt_d",
+          "text": "帕（Pa），是一種壓力單位"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "荷重元可量測拉伸與壓縮力，並非只能量測拉伸力，故 B 錯誤。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_46",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "目前最常見的網路堆疊架構 OSI（Open System Interconnection）模型，是將網際網路區分成幾個層級？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "3 層"
+        },
+        {
+          "id": "opt_b",
+          "text": "4 層"
+        },
+        {
+          "id": "opt_c",
+          "text": "5 層"
+        },
+        {
+          "id": "opt_d",
+          "text": "7 層"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "OSI 模型將網路通訊分為 7 層（實體、資料鏈結、網路、傳輸、會議、表現、應用）。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_47",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "通訊的種類若依收發兩端間時序（Timing）同步的方式則可區分為何種通訊？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "串列及並列"
+        },
+        {
+          "id": "opt_b",
+          "text": "同步及非同步"
+        },
+        {
+          "id": "opt_c",
+          "text": "單工、半雙工以及全雙工"
+        },
+        {
+          "id": "opt_d",
+          "text": "有線通訊及無線通訊"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "依收發兩端時序同步方式區分，通訊分為同步與非同步兩種。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_48",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "請問下列何者不是 I2C 的特性？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "相對於 SPI，I2C 接腳數較少"
+        },
+        {
+          "id": "opt_b",
+          "text": "易受線長影響，導致訊號品質不佳"
+        },
+        {
+          "id": "opt_c",
+          "text": "可以有效減少重量及電源的消耗"
+        },
+        {
+          "id": "opt_d",
+          "text": "是一種非同步（Asynchronous）的傳輸協定"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "I2C 使用時脈線（SCL）同步傳輸，屬同步協定，並非非同步，故 D 不是其特性。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_49",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "關於類比（Analog）訊號與數位（Digital）訊號之敘述，下列何者正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "心跳聲是一種類比訊號"
+        },
+        {
+          "id": "opt_b",
+          "text": "類比訊號為不連續訊號"
+        },
+        {
+          "id": "opt_c",
+          "text": "數位訊號為連續訊號"
+        },
+        {
+          "id": "opt_d",
+          "text": "數位訊號無法轉換成類比訊號"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "心跳聲是連續變化的類比訊號；類比訊號連續、數位訊號離散，兩者可互相轉換。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    },
+    {
+      "id": "q_aiot_primary1_115-2_50",
+      "questionBank": "aiot_primary1",
+      "type": "single",
+      "question": "電源雜訊濾波器的裝設，下列敘述何者錯誤？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "需要雜訊濾波器與不需要雜訊濾波器的導線應分開"
+        },
+        {
+          "id": "opt_b",
+          "text": "雜訊濾波器應裝設在電力線進入儀器外殼處"
+        },
+        {
+          "id": "opt_c",
+          "text": "接地線與雜訊濾波器距離應越遠越好"
+        },
+        {
+          "id": "opt_d",
+          "text": "雜訊濾波器應裝在金屬表面上，以使金屬表面連接至儀器的地線上"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "接地線應與雜訊濾波器保持短距離並良好接地以利雜訊洩放，距離越遠效果越差，故 C 錯誤。",
+      "year": "115-2",
+      "category": "AIoT基礎概論"
+    }
+  ]
+}

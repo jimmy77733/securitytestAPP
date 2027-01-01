@@ -1,0 +1,1515 @@
+{
+  "description": "115 年第2次營運智慧分析師初級能力鑑定公告試題：經營管理數位化概論",
+  "questionGroups": [
+    {
+      "groupKey": "bi_primary2_經營管理數位化概論_115-2_1",
+      "contentText": "（附圖）",
+      "imageIds": [
+        "q_bi_primary2_115-2_45"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_bi_primary2_115-2_1",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某大型綜合商業集團旗下擁有「量販店」、「電子商務」與「建設房地產」三個獨立的事業體。集團總裁目前正在召集高層會議，重新評估「集團是否應該全面處分賣掉房地產事業，並將資金全數轉投入海外電商市場」。請問這項決策屬於下列哪一個策略管理層級的權責？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "職能級策略（Functional-level Strategy）"
+        },
+        {
+          "id": "opt_b",
+          "text": "業務級策略（Business-level Strategy）"
+        },
+        {
+          "id": "opt_c",
+          "text": "公司級策略（Corporate-level Strategy）"
+        },
+        {
+          "id": "opt_d",
+          "text": "作業級策略（Operational-level Strategy）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "處分事業體並重新配置集團資金屬公司級策略。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_2",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "企業外部環境可分為特定環境與一般環境。某連鎖手搖飲品牌於年度經營檢討時，整理出下列四項影響營運的外部因素：(1) 主要茶葉供應商家數少，近期同步調漲批價；(2) 國內少子化與高齡化，使主力消費年齡層人口逐年減少；(3) 鄰近商圈新進兩家同業品牌，以低價策略搶攻學生客群；(4) 極端氣候頻繁，導致水果原料產量不穩定。依企業外部環境之分類，下列何項組合「全部」屬於特定環境（任務環境）因素？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "(2) (4)"
+        },
+        {
+          "id": "opt_b",
+          "text": "(1) (2) (3)"
+        },
+        {
+          "id": "opt_c",
+          "text": "(1) (3) (4)"
+        },
+        {
+          "id": "opt_d",
+          "text": "(1) (3)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "供應商與同業競爭屬特定（任務）環境；少子化、極端氣候屬一般環境，故 (1)(3)。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_3",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某國內電子零組件廠原本僅有單一產品線，採功能別組織（研發、生產、業務、財務）運作。近年為因應全球客戶需求，公司決定採取跨國多角化經營策略，於美洲、歐洲及東南亞設立據點並新增三條產品線；隨後將組織調整為依地區與產品劃分、各自負責盈虧的事業部制。此一變革邏輯，最符合下列哪一項管理理論的觀點？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "波特（Porter）五力分析"
+        },
+        {
+          "id": "opt_b",
+          "text": "安索夫（Ansoff）產品／市場成長矩陣"
+        },
+        {
+          "id": "opt_c",
+          "text": "明茲伯格（Mintzberg）管理者角色理論"
+        },
+        {
+          "id": "opt_d",
+          "text": "錢德勒（Chandler）提出「環境→策略→結構」的聯結理論"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "環境改變帶動策略再調整組織結構，符合錢德勒「環境→策略→結構」理論。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_4",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某車用衛星導航機製造商近三年營收持續下滑，經營團隊歸納出兩項主要原因：(1) 智慧型手機內建免費導航 App 普及，消費者不再另外購買導航機；(2) 關鍵定位晶片全球僅兩家廠商供應，近期同步調漲價格並縮短付款期限。依波特（Michael Porter）五力分析，上述兩項原因分別對應下列何種競爭作用力？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "(1) 潛在進入者的威脅；(2) 購買者的議價能力"
+        },
+        {
+          "id": "opt_b",
+          "text": "(1) 替代品的威脅；(2) 購買者的議價能力"
+        },
+        {
+          "id": "opt_c",
+          "text": "(1) 現有廠商間的競爭；(2) 供應商的議價能力"
+        },
+        {
+          "id": "opt_d",
+          "text": "(1) 替代品的威脅；(2) 供應商的議價能力"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "免費導航 App 是替代品威脅；晶片供應商漲價是供應商議價能力。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_5",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "企業藉由併購同業來獲取業績的增長，屬於成長策略當中的哪一項？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "更新策略"
+        },
+        {
+          "id": "opt_b",
+          "text": "集中化"
+        },
+        {
+          "id": "opt_c",
+          "text": "水平整合"
+        },
+        {
+          "id": "opt_d",
+          "text": "垂直整合"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "併購同業擴大規模屬水平整合。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_6",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某家製造業者在進行年度戰略審查時，發現「政府預計於下個季度修正勞動法規並全面調高基本工資，此舉將導致全行業的人力成本面臨普遍性上升壓力」。請問在 SWOT 分析模型中，此一來自外在法律環境且對組織獲利產生負面衝擊的變數，應歸類於下列哪一個維度？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "內部優勢（Strengths）"
+        },
+        {
+          "id": "opt_b",
+          "text": "外部威脅（Threats）"
+        },
+        {
+          "id": "opt_c",
+          "text": "內部劣勢（Weaknesses）"
+        },
+        {
+          "id": "opt_d",
+          "text": "外部機會（Opportunities）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "外部法規造成成本上升的負面衝擊，屬 SWOT 的外部威脅（Threats）。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_7",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "根據波士頓諮詢集團（Boston Consulting Group, BCG）矩陣的模型架構，若某一企業旗下的策略業務單元（Strategic Business Unit, SBU）表現出以下特徵：「其所處之產業大環境已進入成熟期，市場成長率極低；但該單元憑藉過往累積之優勢，相較於既存競爭對手擁有極高之相對市場佔有率。」請問依據該模型，該 SBU 屬於哪一個象限？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "明星（Star）象限"
+        },
+        {
+          "id": "opt_b",
+          "text": "金牛（Cash Cow）象限"
+        },
+        {
+          "id": "opt_c",
+          "text": "問號（Question Mark）象限"
+        },
+        {
+          "id": "opt_d",
+          "text": "落水狗（Dog）象限"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "低成長、高相對市占率是 BCG 金牛象限。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_8",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "根據麥可・波特（Michael Porter）的產業結構分析模型，當一個產業呈現「既存企業皆具備極大的品牌忠誠度與規模經濟（導致新品牌建造成本高昂）」、「專利技術壁壘極高」，且「政府對該行業實施嚴格的行政執照與特許權管制」時，這在理論上通常會對該產業的「潛在進入者威脅（Threat of New Entrants）」產生下列哪一種結構性影響？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "潛在進入者威脅將顯著降低"
+        },
+        {
+          "id": "opt_b",
+          "text": "潛在進入者威脅將大幅提升"
+        },
+        {
+          "id": "opt_c",
+          "text": "替代品的威脅將隨之顯著提升"
+        },
+        {
+          "id": "opt_d",
+          "text": "現有廠商之間的競爭強度必然大幅加劇"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "品牌忠誠、規模經濟、專利與執照管制形成進入障礙，潛在進入者威脅降低。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_9",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某文具品牌鎖定「左撇子使用者」此一特殊客群，專門開發適合左手書寫與操作的鋼筆、剪刀及筆記本，並透過專屬網站與社群經營建立品牌忠誠度，刻意不與大型文具品牌在大眾市場正面競爭。依波特（Michael Porter）的一般性競爭策略，此品牌採取的策略最符合下列何者？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "低成本領導策略"
+        },
+        {
+          "id": "opt_b",
+          "text": "全面差異化策略"
+        },
+        {
+          "id": "opt_c",
+          "text": "聚焦利基策略"
+        },
+        {
+          "id": "opt_d",
+          "text": "垂直整合策略"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "鎖定左撇子小眾市場專精經營，屬聚焦利基策略。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_10",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某生鮮食品業者進行 SWOT 分析，得到以下結果：(1) 自建全台冷鏈物流網絡，配送品質穩定；(2) 會員資料分散於各門市系統，缺乏整合；(3) 消費者線上購買生鮮食品的習慣快速成長；(4) 大型電商平台積極跨足生鮮宅配，價格競爭激烈。若公司決定「運用自有冷鏈物流優勢，推出線上訂購、次日到府的生鮮訂閱服務，以搶占線上生鮮市場的成長商機」，此策略在 SWOT 交叉策略矩陣（TOWS）中屬於下列何種類型？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "SO 策略（優勢－機會）"
+        },
+        {
+          "id": "opt_b",
+          "text": "WO 策略（劣勢－機會）"
+        },
+        {
+          "id": "opt_c",
+          "text": "ST 策略（優勢－威脅）"
+        },
+        {
+          "id": "opt_d",
+          "text": "WT 策略（劣勢－威脅）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "以冷鏈優勢（S）搶占線上成長機會（O），屬 SO 策略。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_11",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某集團以 BCG 矩陣檢視旗下四個策略事業單位（SBU）：甲事業處於高成長市場、相對市場占有率低；乙事業處於低成長市場、相對市場占有率高；丙事業處於高成長市場、相對市場占有率高；丁事業處於低成長市場、相對市場占有率低。在集團資金有限的情況下，下列哪一項資源配置方式最符合 BCG 矩陣的管理邏輯？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "將乙事業產生的穩定現金流，選擇性投入具發展潛力的甲事業以提升其市占率，並評估縮減或撤出丁事業"
+        },
+        {
+          "id": "opt_b",
+          "text": "優先將資金投入丁事業，因其市場成長率低、所需投資金額較少"
+        },
+        {
+          "id": "opt_c",
+          "text": "大幅加碼投資乙事業，以帶動其所處市場的成長率回升"
+        },
+        {
+          "id": "opt_d",
+          "text": "停止對丙事業的投資，將資金全數轉入乙事業以鞏固既有市占率"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "金牛（乙）現金流支援問號（甲）提升市占、評估撤出落水狗（丁），符合 BCG 邏輯；明星（丙）應持續投資。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_12",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某國內知名鳳梨酥品牌的台灣市場已趨飽和，經營團隊評估後決定「不改變現有產品配方與包裝，將既有鳳梨酥透過跨境電商平台銷售至日本與東南亞市場」。依安索夫（Ansoff）產品／市場成長矩陣，此成長策略屬於下列何者？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "市場滲透（Market Penetration）"
+        },
+        {
+          "id": "opt_b",
+          "text": "市場開發（Market Development）"
+        },
+        {
+          "id": "opt_c",
+          "text": "產品開發（Merchandise Development）"
+        },
+        {
+          "id": "opt_d",
+          "text": "多角化（Diversification）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "既有產品賣到新市場（日本、東南亞）屬市場開發。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_13",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某家電公司的新款除濕機已完成產品設計與工程圖面，進入量產前，研發部門先以小批量方式實際生產數百台，藉此測試模具、物料採購、製程良率及成品配送等環節，待問題逐一排除後，再將生產工作移轉給量產製造部門。依研究發展活動的階段劃分，此一活動屬於下列何者？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "基礎研究（Basic Research）"
+        },
+        {
+          "id": "opt_b",
+          "text": "應用研究（Applied Research）"
+        },
+        {
+          "id": "opt_c",
+          "text": "工程設計與發展（Engineering Design and Development）"
+        },
+        {
+          "id": "opt_d",
+          "text": "試驗性生產（Pilot Production）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "量產前小批量實際生產測試製程，屬試驗性生產（Pilot Production）。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_14",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "關於銷售漏斗分析之目的，下列哪一個組合正確？(1) 針對於企業內的銷售組織與人員，持續地追蹤各種銷售機會被實現成訂單的狀況；(2) 確保銷售目標能夠成功地被達成；(3) 業務主管隨時掌握接單狀況，強化每月/每季銷售預估的準確性；(4) 業務人員可以運用此分析，來診斷自己業務活動的合理性；(5) 進入銷售漏斗的顧客最終都會購買。",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "(1) (2) (3) (5)"
+        },
+        {
+          "id": "opt_b",
+          "text": "(1) (3) (4) (5)"
+        },
+        {
+          "id": "opt_c",
+          "text": "(2) (3) (4) (5)"
+        },
+        {
+          "id": "opt_d",
+          "text": "(1) (2) (3) (4)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "銷售漏斗用於追蹤機會、確保目標、掌握預估與診斷業務活動；進入漏斗不保證成交，故 (1)(2)(3)(4)。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_15",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "管理具備四大功能，各功能各司其職並前後相關。請從以下敘述選擇正確的功能與依序步驟？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "控制—規劃—領導—組織"
+        },
+        {
+          "id": "opt_b",
+          "text": "規劃—組織—領導—控制"
+        },
+        {
+          "id": "opt_c",
+          "text": "組織—控制—領導—規劃"
+        },
+        {
+          "id": "opt_d",
+          "text": "領導—控制—規劃—組織"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "管理四大功能順序為規劃—組織—領導—控制。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_16",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "關於企業行銷之敘述，下列何者錯誤？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "改善與顧客的相互關係"
+        },
+        {
+          "id": "opt_b",
+          "text": "創造差異化與增強獲利能力的關鍵"
+        },
+        {
+          "id": "opt_c",
+          "text": "瞭解顧客及市場"
+        },
+        {
+          "id": "opt_d",
+          "text": "提升員工留任意願"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "提升員工留任意願屬人力資源管理，非企業行銷功能，故錯誤。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_17",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某公司人力資源部門為新設的「營運資料分析專員」職缺準備兩份書面文件：甲文件載明職稱、所屬部門、主要工作職責與工作內容、使用工具及工作環境條件；乙文件則載明擔任此職務者必須具備的學歷、經驗，以及有效執行該工作所需的知識、技術與能力（Knowledge, Skills, and Abilities）。上述甲、乙兩份文件依序分別如何稱呼？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "工作評價（Job Evaluation）；工作說明書（Job Description）"
+        },
+        {
+          "id": "opt_b",
+          "text": "工作規範（Job Specification）；工作說明書（Job Description）"
+        },
+        {
+          "id": "opt_c",
+          "text": "工作說明書（Job Description）；工作規範（Job Specification）"
+        },
+        {
+          "id": "opt_d",
+          "text": "工作說明書（Job Description）；工作評價（Job Evaluation）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "甲描述工作本身是工作說明書；乙描述任職者資格能力是工作規範。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_18",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "下列何者能衡量企業的清償能力？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "流動比率"
+        },
+        {
+          "id": "opt_b",
+          "text": "存貨週轉率"
+        },
+        {
+          "id": "opt_c",
+          "text": "獲利率"
+        },
+        {
+          "id": "opt_d",
+          "text": "股價變動率"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "流動比率衡量短期清償能力；存貨週轉率屬效率、獲利率屬獲利能力。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_19",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某連鎖健身房為規劃差異化的行銷方案，以下列兩種方式劃分會員：(1) 依會員的年齡層與職業別分群；(2) 依會員每週到館次數、常用課程類型及續約紀錄分群。依市場區隔變數的分類，(1) 與 (2) 分別屬於下列何種區隔變數？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "(1) 人口統計變數；(2) 地理變數"
+        },
+        {
+          "id": "opt_b",
+          "text": "(1) 心理變數；(2) 行為變數"
+        },
+        {
+          "id": "opt_c",
+          "text": "(1) 人口統計變數；(2) 行為變數"
+        },
+        {
+          "id": "opt_d",
+          "text": "(1) 地理變數；(2) 心理變數"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "年齡職業屬人口統計變數；到館次數、課程與續約屬行為變數。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_20",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某航空公司每個班次未售出的座位，在班機起飛後就無法再銷售。因此公司採用動態定價（依剩餘座位數與距離起飛時間調整票價）及超額訂位等作法，以降低空位損失。上述管理措施主要是為了因應服務業的哪一項特性？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "無形性（Intangibility）"
+        },
+        {
+          "id": "opt_b",
+          "text": "不可分割性（Inseparability）"
+        },
+        {
+          "id": "opt_c",
+          "text": "易變性（Variability）"
+        },
+        {
+          "id": "opt_d",
+          "text": "易消逝性（Perishability）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "座位未售出即消失，動態定價與超額訂位因應服務易消逝性。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_21",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "下列何者指的是供應鏈的訂單量因為消費者的需求改變而向上游擴散的擾動變化，零售端的小小波動觸發了庫存水平的大幅擺動？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "需求預測準確性"
+        },
+        {
+          "id": "opt_b",
+          "text": "能見度"
+        },
+        {
+          "id": "opt_c",
+          "text": "長鞭效應"
+        },
+        {
+          "id": "opt_d",
+          "text": "供應鏈成本"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "需求波動沿供應鏈向上游放大，稱長鞭效應。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_22",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "針對不同情境調整領導風格，會產生有效的領導效果。費德勒的權變模式「不」包括哪一個構成要素？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "領導者與成員關係"
+        },
+        {
+          "id": "opt_b",
+          "text": "工作結構"
+        },
+        {
+          "id": "opt_c",
+          "text": "職位權力"
+        },
+        {
+          "id": "opt_d",
+          "text": "路徑與目的"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "費德勒權變模式要素為領導者與成員關係、工作結構、職位權力；路徑與目的屬路徑目標理論。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_23",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "日本品管大師狩野紀昭（Noriaki Kano）提出「二維品質模式」，也稱為「狩野模型」（Kano model），以滿意度（顧客的主觀感受）和功能（產品的客觀機能）為兩條軸線，畫出了二維平面，列舉出四種品質要素。當品質愈好，顧客滿意度愈高。與顧客滿意度呈現線性關係的品質要素是屬於哪一種品質？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "無差異品質（indifference）"
+        },
+        {
+          "id": "opt_b",
+          "text": "一維品質（one-dimensional）"
+        },
+        {
+          "id": "opt_c",
+          "text": "魅力品質（attractive）"
+        },
+        {
+          "id": "opt_d",
+          "text": "必要條件品質（must-be）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "品質與滿意度呈線性關係的是一維品質。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_24",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "小明原本是某公司人力資源部門的員工，專責新進員工職前教育訓練的執行工作，工作半年後，部門主管將員工在職訓練的執行工作也交給小明負責。然後又經過半年，除了原先員工教育訓練的執行工作之外，部門主管開始讓小明負責員工教育訓練的規劃工作與執行後的考評工作。工作 2 年後，部門主管將小明調離員工教育訓練的職位，請小明負責擬定員工招募計畫與執行招募活動等工作。請問部門主管對小明工作的調整，依事件發生的順序分別屬於哪一類型的工作擴張？(1)工作擴大化； (2)工作輪調；(3)工作豐富化。",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "(1) (2) (3)"
+        },
+        {
+          "id": "opt_b",
+          "text": "(1) (3) (2)"
+        },
+        {
+          "id": "opt_c",
+          "text": "(3) (2) (1)"
+        },
+        {
+          "id": "opt_d",
+          "text": "(3) (1) (2)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "先增加同類工作（擴大化）、再增加規劃考評責任（豐富化）、最後調換職務（輪調），順序 (1)(3)(2)。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_25",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "針對明年度的行銷資源，最好應該分配多少比例在某些特定市場、產品或是顧客身上。上述屬於企業銷售與配銷活動分析的哪個層面？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "規劃"
+        },
+        {
+          "id": "opt_b",
+          "text": "衡量與瞭解"
+        },
+        {
+          "id": "opt_c",
+          "text": "預測"
+        },
+        {
+          "id": "opt_d",
+          "text": "最佳化"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "決定行銷資源分配比例屬銷售與配銷分析的規劃層面。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_26",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某連鎖藥妝業者擁有數百萬筆會員交易紀錄，但事先並沒有任何「客群類別」的標註資料。營運智慧團隊希望運用人工智慧（AI）技術，依會員的購買頻率、客單價及偏好品類，自動找出具有相似消費特徵的客群，作為後續精準行銷的依據。此需求最適合採用下列哪一類機器學習方法？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "監督式學習（Supervised Learning），例如以決策樹預測會員是否流失"
+        },
+        {
+          "id": "opt_b",
+          "text": "遷移學習（Transfer Learning），例如將既有影像辨識模型直接用於會員分群"
+        },
+        {
+          "id": "opt_c",
+          "text": "增強式學習（Reinforcement Learning），例如依環境回饋逐步調整推薦策略"
+        },
+        {
+          "id": "opt_d",
+          "text": "非監督式學習（Unsupervised Learning），例如以集群分析將會員自動分群"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "無標註資料自動找出相似客群，屬非監督式學習的集群分析。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_27",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某零售企業在全球設有多個物流中心，管理者希望透過 RFID（Radio-Frequency Identification）技術改善營運效率。下列哪一項應用情境最能發揮 RFID 的優勢？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "追蹤顧客的購物偏好，進行個人化行銷"
+        },
+        {
+          "id": "opt_b",
+          "text": "即時監控倉庫中貨物進出，降低盤點錯誤率"
+        },
+        {
+          "id": "opt_c",
+          "text": "記錄員工上下班時間，減少人事成本"
+        },
+        {
+          "id": "opt_d",
+          "text": "建立雲端行銷平台，提升品牌能見度"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "RFID 擅長即時監控貨物進出與盤點，降低盤點錯誤率。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_28",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某企業原本以資料倉儲（Data Warehouse）為基礎，針對 ERP 系統中的訂單、財務等結構化資料產製營運報表。近期公司希望進一步分析社群貼文、客服通話文字紀錄及物聯網感測資料。下列有關「傳統資料倉儲式報表分析」與「大數據分析」差異的敘述，何者最為正確？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "傳統資料倉儲不需要建立資料模型，可直接儲存任何格式的原始資料供即時分析"
+        },
+        {
+          "id": "opt_b",
+          "text": "大數據分析僅適用於結構化資料，社群貼文與通話紀錄必須先人工轉成表格才能納入分析"
+        },
+        {
+          "id": "opt_c",
+          "text": "傳統報表分析需事先定義資料綱要（Schema），以關聯式結構化資料為主；大數據分析屬資料驅動，可處理結構化、半結構化與非結構化資料"
+        },
+        {
+          "id": "opt_d",
+          "text": "導入大數據分析後，原有的資料倉儲與營運報表即失去價值，應全面停用"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "傳統倉儲先定義綱要、以結構化資料為主；大數據可處理結構化、半結構化與非結構化資料。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_29",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "一家連鎖零售業者希望透過雲端運算（Cloud Computing）技術，讓全台各分店的銷售數據能即時同步並進行分析。下列何種雲端服務模式最適合其「直接取用現成分析軟體而無需自行建置或管理伺服器」的需求？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "基礎設施即服務（Infrastructure as a Service, IaaS）"
+        },
+        {
+          "id": "opt_b",
+          "text": "平台即服務（Platform as a Service, PaaS）"
+        },
+        {
+          "id": "opt_c",
+          "text": "軟體即服務（Software as a Service, SaaS）"
+        },
+        {
+          "id": "opt_d",
+          "text": "函數即服務（Function as a Service, FaaS）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "直接取用現成分析軟體、不自建伺服器，屬 SaaS。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_30",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某電商平台每天產生數 TB（Terabyte）的訂單（結構化表格）、客戶瀏覽紀錄（半結構化 JSON）與商品評論文字（非結構化文字），傳統關聯式資料庫已無法有效處理。下列哪一項大數據（Big Data）的「4V」特性最能說明「同時存在多種格式數據」所帶來的挑戰？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "巨量性（Volume）"
+        },
+        {
+          "id": "opt_b",
+          "text": "多樣性（Variety）"
+        },
+        {
+          "id": "opt_c",
+          "text": "速度性（Velocity）"
+        },
+        {
+          "id": "opt_d",
+          "text": "真實性（Veracity）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "多種格式並存是 4V 的多樣性（Variety）。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_31",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某餐飲連鎖集團導入人工智慧（AI）技術，根據各門市歷史銷售數據、天氣狀況及節假日等因素自動預測每日備料需求，有效降低食材浪費。就營運智慧（Operations Intelligence）的分析層次而言，下列何項最能描述此 AI 應用的類型？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "描述性分析（Descriptive Analytics），用以呈現各門市過去銷售數字的彙整報表"
+        },
+        {
+          "id": "opt_b",
+          "text": "診斷性分析（Diagnostic Analytics），用以找出食材浪費過高的根本原因"
+        },
+        {
+          "id": "opt_c",
+          "text": "預測性分析（Predictive Analytics），根據歷史數據與環境因素預測未來備料需求"
+        },
+        {
+          "id": "opt_d",
+          "text": "指示性分析（Prescriptive Analytics），直接指定各門市應執行的行銷促銷活動"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "依歷史與環境因素預測未來備料需求，屬預測性分析。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_32",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某服務業企業採用混合雲（Hybrid Cloud）架構，將客戶個人資料存放於私有雲（Private Cloud），而將對外的行銷活動網站部署於公有雲（Public Cloud）。下列何項最能說明企業選擇此混合雲架構的主要考量？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "混合雲可完全消除資料洩露的風險，因為敏感資料存放於企業自有的私有雲中"
+        },
+        {
+          "id": "opt_b",
+          "text": "企業採用混合雲後，公有雲與私有雲中儲存的資料內容必須保持完全一致"
+        },
+        {
+          "id": "opt_c",
+          "text": "混合雲能讓企業依資料敏感程度與業務彈性需求，靈活配置不同環境的資源"
+        },
+        {
+          "id": "opt_d",
+          "text": "混合雲的總體建置與維運成本必定低於純公有雲，因此適合所有中小企業採用"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "混合雲依資料敏感度與彈性需求配置私有雲與公有雲資源。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_33",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某製造業在生產線上部署了大量感測器，透過物聯網（IoT）技術蒐集機台溫度、震動與電流等數據，並即時傳送至後端系統進行分析。下列何項最能說明物聯網在此應用情境中的主要價值？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "物聯網取代人工抄錄，降低人力成本，但數據仍需人工彙整後才能分析"
+        },
+        {
+          "id": "opt_b",
+          "text": "物聯網將實體設備的運作狀態數位化，實現即時監控與預測性維護（Predictive Maintenance）"
+        },
+        {
+          "id": "opt_c",
+          "text": "物聯網設備常用於製造業的設備管理，較少應用於服務業"
+        },
+        {
+          "id": "opt_d",
+          "text": "物聯網設備通常單向傳送數據至雲端，較少接收遠端指令進行控制"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "IoT 將設備狀態數位化，實現即時監控與預測性維護。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_34",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "在電子商務時代，客服中心（Call Center）的建置，通常已與企業的下列哪一種資訊系統運用作緊密結合，以有效支援企業與客戶互動的相關活動？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "交易處理系統"
+        },
+        {
+          "id": "opt_b",
+          "text": "顧客關係管理系統"
+        },
+        {
+          "id": "opt_c",
+          "text": "供應鏈管理系統"
+        },
+        {
+          "id": "opt_d",
+          "text": "企業資源規劃系統"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "客服中心與顧客關係管理系統（CRM）緊密結合支援顧客互動。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_35",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "下列哪一項為知識管理系統（Knowledge Management Systems, KMS）的主要目的？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "提供生產線的即時排程功能"
+        },
+        {
+          "id": "opt_b",
+          "text": "保存、分享與應用企業內部知識資產"
+        },
+        {
+          "id": "opt_c",
+          "text": "自動計算供應鏈的最佳運輸路徑"
+        },
+        {
+          "id": "opt_d",
+          "text": "專門用於財務會計報表產生"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "KMS 主要目的是保存、分享與應用企業內部知識資產。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_36",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某中型製造商的業務、生產、倉儲與財會部門各自使用獨立的系統，同一筆客戶訂單需在不同系統重複輸入，經常發生業務承諾的交期與實際庫存、產能不一致的情形，月底結帳也必須以人工對帳。公司評估導入企業資源規劃（Enterprise Resource Planning, ERP）系統，下列何者最能說明 ERP 對此問題的核心效益？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "專門用於與上下游供應商進行協同預測與規劃，不涉及企業內部的生產與財會流程"
+        },
+        {
+          "id": "opt_b",
+          "text": "主要提供社群媒體行銷與顧客輿情分析功能，以提升品牌曝光度與訂單量"
+        },
+        {
+          "id": "opt_c",
+          "text": "各部門保留原有系統，由 ERP 定期彙整各系統報表，再以人工對帳確保資料正確"
+        },
+        {
+          "id": "opt_d",
+          "text": "透過整合的軟體模組與集中式資料庫，串聯接單、生產、出貨到財務結算的流程，使資料一次輸入、跨部門即時共享"
+        }
+      ],
+      "correctAnswers": [
+        "opt_d"
+      ],
+      "explanation": "ERP 以整合模組與集中式資料庫串聯接單到結算，資料一次輸入、跨部門共享。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_37",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "公司透過 CRM 系統收集大量網頁註冊名單，但其中許多人僅留下聯絡方式，尚未展現明確需求。依 CRM 銷售流程，此階段應歸類為下列哪一種？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "潛在商機（Leads）"
+        },
+        {
+          "id": "opt_b",
+          "text": "顧客獲取（Customer Acquisition）"
+        },
+        {
+          "id": "opt_c",
+          "text": "贏單（Deals）"
+        },
+        {
+          "id": "opt_d",
+          "text": "客戶維繫（Retention）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "僅留聯絡方式、未展現明確需求，屬潛在商機（Leads）階段。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_38",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "一家金融企業導入機器人流程自動化（Robotic Process Automation, RPA），平均節省 30% 工時。管理層強調「RPA 不是取代人力，而是釋放時間給更高價值工作」。但前線員工觀察到，近一年公司同時凍結招聘，並未出現「更多高價值專案」可投入，導致員工普遍認為管理層承諾與實際落差。若要同時維護「員工信任」與「自動化效益」，下列哪一項是最佳行動？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "加速推動更多裁員，讓員工明白自動化就是取代人力"
+        },
+        {
+          "id": "opt_b",
+          "text": "制定明確的人才轉型計畫，公開「哪些工作會消失、哪些新角色會誕生」，並將員工納入新專案或技能培訓"
+        },
+        {
+          "id": "opt_c",
+          "text": "保持現狀，持續宣導「RPA 不取代人力」以安撫情緒"
+        },
+        {
+          "id": "opt_d",
+          "text": "將 RPA 的應用限制在後台流程，避免前線員工感受威脅"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "公開人才轉型計畫並納入培訓/新專案，才能兼顧員工信任與自動化效益。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_39",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某筆記型電腦品牌先依市場需求預測，預先採購並生產主機板、面板等標準化模組零組件，存放於區域組裝中心；待接獲客戶線上訂單後，才依客戶指定的記憶體容量與硬碟規格進行最終組裝並出貨。依供應鏈的類型，此運作模式屬於下列何者？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "推式供應鏈（Push Supply Chain）"
+        },
+        {
+          "id": "opt_b",
+          "text": "拉式供應鏈（Pull Supply Chain）"
+        },
+        {
+          "id": "opt_c",
+          "text": "推拉式供應鏈（Push-Pull Supply Chain）"
+        },
+        {
+          "id": "opt_d",
+          "text": "逆向供應鏈（Reverse Supply Chain）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "標準模組先推式生產備料、接單後拉式組裝，屬推拉式供應鏈。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_40",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某中型製造商導入企業資源規劃（ERP）系統時，各部門要求依照現行作業習慣大量客製修改系統，導致專案延宕、成本大幅增加，且日後版本升級困難。依 ERP 系統的設計理念，下列何者為「最」適當的處理方式？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "依各部門現行作業方式全面客製系統，以降低員工的抗拒"
+        },
+        {
+          "id": "opt_b",
+          "text": "優先參考系統內建的產業最佳實務（Best Practice）流程，檢討並調整現行作業流程，僅保留必要的客製"
+        },
+        {
+          "id": "opt_c",
+          "text": "各部門自行採購適合的獨立系統"
+        },
+        {
+          "id": "opt_d",
+          "text": "待各部門作業方式自行統一後再執行評估"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "ERP 應優先採用內建最佳實務流程調整作業，僅保留必要客製。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_41",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某企業使用機器人流程自動化（Robotic Process Automation, RPA）自動執行每日訂單資料匯入與例外報表產出。近期上游系統欄位名稱與格式發生變更，但 RPA 流程未同步調整，導致部分訂單資料被錯誤分類，且錯誤結果持續進入後續分析報表，下列哪一項最能說明此案例的主要自動化風險？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "RPA 對流程規則與資料格式高度依賴，若缺乏變更監控與例外驗證，可能造成錯誤被自動化放大"
+        },
+        {
+          "id": "opt_b",
+          "text": "RPA 一旦導入會取代人工審核，因此企業應避免在分析流程中使用 RPA"
+        },
+        {
+          "id": "opt_c",
+          "text": "此問題主要來自資料庫儲存容量不足，因此應優先擴充硬體設備"
+        },
+        {
+          "id": "opt_d",
+          "text": "RPA 適合處理非結構化資料，若資料為結構化表格，反而容易造成流程錯誤"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "RPA 高度依賴規則與格式，缺乏變更監控會把錯誤自動化放大。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_42",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某傳統家電製造商原以一次性銷售設備為主要收入來源。公司規劃在產品中加入感測器，持續蒐集運轉資料，並提供按月付費的遠端監測、預防保養及耗材配送服務。若公司希望此方案成為數位化轉型的商業模式創新，下列何項作法最為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "將既有產品型錄改為線上瀏覽，並提供電子報訂閱服務"
+        },
+        {
+          "id": "opt_b",
+          "text": "以設備連網資料為基礎，重新設計價值主張、服務內容及持續性收入機制"
+        },
+        {
+          "id": "opt_c",
+          "text": "導入新的會計系統，以縮短每月結帳與財務報表產製時間"
+        },
+        {
+          "id": "opt_d",
+          "text": "增加社群媒體曝光及數位廣告預算，以提高新產品的市場能見度"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "以連網資料重新設計價值主張、服務與持續性收入，才是商業模式創新。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_43",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某食品製造公司經常因設備突發故障而停線，造成交期延誤與原料耗損。公司擬導入物聯網（IoT）感測器、雲端資料平台及預測分析模型。為使此投資真正提升企業價值鏈，下列何項執行方式最為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "先全面採購感測器，再由各廠自行決定蒐集哪些資料及如何使用"
+        },
+        {
+          "id": "opt_b",
+          "text": "將設備資料連結維修、排程與庫存流程，並以停機時間、準時交貨率及耗損率評估成效"
+        },
+        {
+          "id": "opt_c",
+          "text": "以感測器蒐集資料取代現場主管的管理責任，並以資料量作為主要績效指標"
+        },
+        {
+          "id": "opt_d",
+          "text": "將分析結果集中由資訊部門保管，待年度檢討時再提供製造部門參考"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "設備資料須連結維修、排程、庫存流程並以營運指標評估成效，才提升價值鏈。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_44",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某連鎖零售商的門市、網路商店及客服中心各自保存顧客資料，導致顧客在不同通路查詢訂單時，經常收到不一致的資訊。公司希望改善全通路顧客體驗。下列何項資訊科技與流程調整的組合最為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "建置顧客資料平台並建立一致的顧客識別規則，同時重新設計跨通路訂單查詢與服務流程"
+        },
+        {
+          "id": "opt_b",
+          "text": "分別升級各通路的報表工具，使各單位能更快產製自己的顧客分析報表"
+        },
+        {
+          "id": "opt_c",
+          "text": "增加客服中心人力，並要求客服人員於接聽電話時向各通路逐一確認資料"
+        },
+        {
+          "id": "opt_d",
+          "text": "建立新的社群媒體帳號，將促銷訊息同步發布至不同平台以增加顧客接觸"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "建置顧客資料平台、一致識別規則並重設跨通路流程，才能改善全通路體驗。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_45",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "如附圖所示，某連鎖零售商選取同一組 12 家門市，觀察導入顧客資料平台及個人化推薦功能前後各三個月的「會員 App 使用率」與「會員回購率」。管理者希望判斷下一階段的數位轉型作法。依附圖資訊，下列何項判斷與後續作法最為適切？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "導入後兩項指標均較高，因此可直接認定顧客資料平台是回購率提升的唯一原因"
+        },
+        {
+          "id": "opt_b",
+          "text": "導入後整體關係呈現改善，可擴大試行範圍，並持續控制促銷、季節與門市差異以驗證成效"
+        },
+        {
+          "id": "opt_c",
+          "text": "部分門市仍未達最高回購率，因此應停止個人化推薦並改以全面折扣取代"
+        },
+        {
+          "id": "opt_d",
+          "text": "兩張圖皆呈正向關係，表示只需提高 App 使用率，不必再改善推薦內容與服務流程"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "附圖顯示導入後整體改善且呈正向關係，但不能直接歸因唯一原因；應擴大試行並控制促銷、季節與門市差異驗證。",
+      "year": "115-2",
+      "category": "經營管理數位化概論",
+      "questionGroupId": "1"
+    },
+    {
+      "id": "q_bi_primary2_115-2_46",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某區域醫院門診病患的平均候診時間過長，院方決定依企業流程再造（Business Process Reengineering, BPR）五步驟模型推動改革。下列為院方規劃的五項工作：(1) 實地觀察並繪製現行掛號、報到、候診及批價流程，找出瓶頸；(2) 選定「門診報到與候診」為優先重新設計的流程；(3) 試行「線上預約＋自助報到機＋叫號推播」的新流程雛型；(4) 評估行動 App、自助報到機及即時叫號系統等資訊科技可發揮的功用；(5) 確立「病患平均候診時間縮短 50%」的流程再造願景與目標。依該模型，上述工作的正確實施順序為何？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "(5) (1) (2) (4) (3)"
+        },
+        {
+          "id": "opt_b",
+          "text": "(2) (1) (5) (4) (3)"
+        },
+        {
+          "id": "opt_c",
+          "text": "(5) (2) (1) (4) (3)"
+        },
+        {
+          "id": "opt_d",
+          "text": "(1) (2) (5) (3) (4)"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "BPR 五步驟順序：願景目標(5)→選定流程(2)→分析現行流程(1)→評估資訊科技(4)→試行新流程雛型(3)。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_47",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "透過價值鏈分析，管理者可以將一家公司的價值鏈區分成兩種活動，下列何者「不」屬於支援活動？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "售後服務"
+        },
+        {
+          "id": "opt_b",
+          "text": "公司的基礎建設"
+        },
+        {
+          "id": "opt_c",
+          "text": "技術發展"
+        },
+        {
+          "id": "opt_d",
+          "text": "採購"
+        }
+      ],
+      "correctAnswers": [
+        "opt_a"
+      ],
+      "explanation": "售後服務屬價值鏈主要活動；基礎建設、技術發展、採購屬支援活動。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_48",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "某影音串流平台初期以低價月租方式提供服務，畫質與片庫都不如實體光碟，主要吸引原本不常租片、對價格敏感的消費者；之後隨著網路頻寬提升與內容持續擴充，服務品質逐步達到主流市場的需求，最終使許多實體影片出租連鎖店退出市場。此種創新型態最符合下列何者？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "維持性創新（Sustaining Innovation）"
+        },
+        {
+          "id": "opt_b",
+          "text": "漸進式流程改善（Incremental Process Improvement）"
+        },
+        {
+          "id": "opt_c",
+          "text": "破壞式創新（Disruptive Innovation）"
+        },
+        {
+          "id": "opt_d",
+          "text": "開放式創新（Open Innovation）"
+        }
+      ],
+      "correctAnswers": [
+        "opt_c"
+      ],
+      "explanation": "由低階市場切入逐步攻佔主流、顛覆既有業者，屬破壞式創新。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_49",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "傳統零售欲以數位科技進行企業流程再造（BPR），下列哪一項最符合 BPR 的「端到端流程重設」？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "將紙本請購單掃描存雲端，其他流程維持不變"
+        },
+        {
+          "id": "opt_b",
+          "text": "重新設計「下單 -> 備料 -> 生產/理貨 -> 出貨」流程，取消逐級簽核、導入標準資料與條碼追蹤，縮短交期"
+        },
+        {
+          "id": "opt_c",
+          "text": "為門市導入打卡制度以提升出勤管理"
+        },
+        {
+          "id": "opt_d",
+          "text": "設定銷售 KPI 並每週開檢討會"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "端到端重設下單到出貨流程、取消逐級簽核並導入標準資料與條碼追蹤，才符合 BPR。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    },
+    {
+      "id": "q_bi_primary2_115-2_50",
+      "questionBank": "bi_primary2",
+      "type": "single",
+      "question": "製造商評估下列四種作法，下列哪一項最具「創造新價值」而非僅效率優化？",
+      "options": [
+        {
+          "id": "opt_a",
+          "text": "將 ERP 遷移上雲端以降低 IT 成本"
+        },
+        {
+          "id": "opt_b",
+          "text": "以 IoT 回傳使用數據，推出預防性維護訂閱服務"
+        },
+        {
+          "id": "opt_c",
+          "text": "擴大既有產品折扣方案以提高短期市占率"
+        },
+        {
+          "id": "opt_d",
+          "text": "委外倉儲配送以縮短到貨時間"
+        }
+      ],
+      "correctAnswers": [
+        "opt_b"
+      ],
+      "explanation": "以 IoT 數據推出預防性維護訂閱服務創造新價值，其餘多屬效率優化或短期促銷。",
+      "year": "115-2",
+      "category": "經營管理數位化概論"
+    }
+  ]
+}

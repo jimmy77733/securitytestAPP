@@ -32,7 +32,7 @@ export const BANK_META: Record<QuestionBank, BankMeta> = {
       { category: '資訊安全管理概論', shortLabel: '管理概論' },
       { category: '資訊安全技術概論', shortLabel: '技術概論' },
     ],
-    sourceNote: 'iPAS 官方公告試題，108-2～114-2',
+    sourceNote: 'iPAS 官方公告試題，108-2～115-2',
   },
   intermediate: {
     id: 'intermediate',
@@ -145,7 +145,7 @@ export const BANK_META: Record<QuestionBank, BankMeta> = {
     examQuestions: 50,
     examMinutes: 75,
     subjects: null,
-    sourceNote: 'iPAS 官方公告試題 115-2（題目待入庫，見 README）',
+    sourceNote: 'iPAS 官方公告試題，115-2',
   },
   bi_primary2: {
     id: 'bi_primary2',
@@ -155,7 +155,7 @@ export const BANK_META: Record<QuestionBank, BankMeta> = {
     examQuestions: 50,
     examMinutes: 75,
     subjects: null,
-    sourceNote: 'iPAS 官方公告試題 115-2（題目待入庫，見 README）',
+    sourceNote: 'iPAS 官方公告試題，115-2',
   },
   aiot_primary1: {
     id: 'aiot_primary1',
@@ -165,7 +165,7 @@ export const BANK_META: Record<QuestionBank, BankMeta> = {
     examQuestions: 50,
     examMinutes: 75,
     subjects: null,
-    sourceNote: 'iPAS 官方公告試題 115-2（僅學科，題目待入庫，見 README）',
+    sourceNote: 'iPAS 官方公告試題，115-2（僅學科）',
   },
   aiot_primary2: {
     id: 'aiot_primary2',
@@ -175,7 +175,7 @@ export const BANK_META: Record<QuestionBank, BankMeta> = {
     examQuestions: 50,
     examMinutes: 75,
     subjects: null,
-    sourceNote: 'iPAS 官方公告試題 115-2（僅學科，題目待入庫，見 README）',
+    sourceNote: 'iPAS 官方公告試題，115-2（僅學科）',
   },
 };
 
