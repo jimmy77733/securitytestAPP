@@ -1,284 +1,89 @@
-# iPAS 題庫練習平台
+# securitytestAPP · 塗卡練習室題庫
 
-專為高效學習設計的題庫練習平台，平衡「模擬考試的壓力感」與「練習模式的學習效率」。
+Open **4,110-question iPAS exam pack library** and bubble-sheet practice platform for certification learners — built to balance timed mock-exam pressure with focused offline review.
 
-> **非官方聲明**：本專案為非官方的練習工具，與經濟部產業發展署、財團法人工業技術研究院無合作或授權關係。試題來源為 iPAS 官方公告試題；考試規定、場次與簡章內容以 iPAS 官網公告為準。
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/images/cover-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./docs/images/cover-light.png">
+    <img src="./docs/images/cover-light.png" alt="securitytestAPP — 4,110 iPAS exam questions and open pack library" width="100%">
+  </picture>
+</p>
 
-## 題包下載（供 App／第三方工具取用）
+> **非官方聲明**：本專案為非官方練習工具，與經濟部產業發展署、財團法人工業技術研究院無合作或授權關係。試題來源為 iPAS 官方公告試題；考試規定、場次與簡章內容以 [iPAS 官網公告](https://ipd.nat.gov.tw/ipas/) 為準。
 
-題包以 GitHub Release `packs-v1.0.0` 發布，包含：
+## Companion iOS App — 塗卡練習室 (BubbleSheet)
 
-- `manifest.json`：題包清單與版本資訊（入口，固定網址如下）
-- `question-packs.zip`：各梯次題包 JSON
-- `images.zip`：題目／題組附圖
+<p align="center">
+  <img src="./docs/images/home-light.png" alt="BubbleSheet Home Light" width="24%">
+  <img src="./docs/images/exam-bubble.png" alt="BubbleSheet Exam Bubble Sheet" width="24%">
+  <img src="./docs/images/result-stamp.png" alt="BubbleSheet Grading & Stamp" width="24%">
+  <img src="./docs/images/pack-manager.png" alt="BubbleSheet Offline Pack Manager" width="24%">
+</p>
 
-題包入口（永遠指向最新版 manifest）：
+<details>
+<summary>Night reading mode (dark theme preview)</summary>
+<p align="center">
+  <img src="./docs/images/home-dark.png" alt="BubbleSheet Dark Night Reading Mode" width="32%">
+</p>
+</details>
 
-```
+*iOS App Status: `in review` on the App Store.*
+
+## Open Pack Distribution (for Apps & Third-Party Tools)
+
+Published via GitHub Releases (`packs-v1.0.0`), always accessible at the latest manifest endpoint:
+
+```text
 https://github.com/jimmy77733/securitytestAPP/releases/latest/download/manifest.json
 ```
 
-取用流程：先下載 `manifest.json` 確認版本與檔案清單，再依清單下載 `question-packs.zip` 與 `images.zip`。
+Files included:
+- `manifest.json` — pack index, versions, question counts, and SHA-256 checksums
+- `question-packs.zip` — per-session JSON question banks
+- `images.zip` — question and question-group reference figures
 
-## 題庫（共 4,110 題）
+## Question Bank Coverage (4,110 Questions)
 
-題目來自 **iPAS 官方公告試題**（官方學習資源：[AI 應用規劃師](https://ipd.nat.gov.tw/ipas/certification/AIAP/learning-resources)、[資訊安全工程師](https://ipd.nat.gov.tw/ipas/certification/ISE/learning-resources)、[淨零碳規劃管理師](https://ipd.nat.gov.tw/ipas/certification/NZ/learning-resources)、[營運智慧分析師](https://ipd.nat.gov.tw/ipas/certification/OIA/learning-resources)、[AIoT 應用工程師](https://ipd.nat.gov.tw/ipas/certification/AIOT/learning-resources)），及格門檻為 **70 分**。淨零碳初級若同時報考兩科，官方及格規則為兩科平均 70 分以上且每科 60 分以上；本平台為單科模考，仍以單科 70 分判定，未實作同時報考的平均規則。
+Sources follow iPAS official published resources across five certifications:
+- [AI 應用規劃師 (AIAP)](https://ipd.nat.gov.tw/ipas/certification/AIAP/learning-resources)
+- [資訊安全工程師 (ISE)](https://ipd.nat.gov.tw/ipas/certification/ISE/learning-resources)
+- [淨零碳規劃管理師 (NZ)](https://ipd.nat.gov.tw/ipas/certification/NZ/learning-resources)
+- [營運智慧分析師 (OIA)](https://ipd.nat.gov.tw/ipas/certification/OIA/learning-resources) *(registered, pending official PDF verification)*
+- [AIoT 應用工程師 (AIOT)](https://ipd.nat.gov.tw/ipas/certification/AIOT/learning-resources) *(written subjects registered, pending official PDF verification)*
 
-> 來源註記（2026-12-31 新增梯次）：官方試題 PDF 的二進位下載在本次擷取環境被官方站台阻擋（連線無回應），因此來源 PDF 原檔未入庫。其中 AI 科目 1／3 的 115-1 梯次已取得官方 PDF 全文並逐題核對答案；其餘新梯次（資安中級 115-1／115-2、AI 114-2／115-2）以公開考古題轉錄站與讀書會筆記交叉核對，資安 115-2 已與官方答案表逐題一致（78/80 原一致、2 題已更正），資安 115-1 答案為第三方推定、信心較低。資安 115-2 防護第 18 題的附圖二「八項應變動作清單」尚未取得，題幹已註明。解析皆為自寫，未抄第三方解析。
->
-> AI 初級來源註記（2026-12-31 新增）：114-4～115-4 五梯次兩科共 500 題，官方學習資源頁皆有公告試題 PDF，但官方站二進位下載在擷取環境被阻擋（連線無回應），未取得官方 PDF 原檔、未做官方逐題驗證。114-4～115-3 以 mepopedia 與 Enhydra Lab School 兩家第三方轉錄交叉核對（8 卷答案逐題一致），部分梯次另以 ipas.tw 抽查；115-4 以 AITerms.tw 完整轉錄為主、阿摩線上測驗搜尋片段抽樣核對，屬第三方轉錄未直接驗證。依轉錄內容未見圖表題與題組題，未新增圖片。解析皆為自寫。
+Passing threshold is **70** per single-subject mock exam. All explanations in this repo are originally authored (not copied from third-party sites). Full per-session provenance and cross-verification notes are documented inside `src/data/banks/` and the repo's history.
 
-> AI 中級科目 2 來源註記（2026-12-31 新增）：114-2／115-1／115-2 三梯次共 150 題，官方學習資源頁皆有公告試題 PDF，但官方站二進位下載在擷取環境被阻擋（連線無回應），未取得官方 PDF 原檔、未做官方逐題驗證。以第三方完整轉錄（唐門企鵝應考教科書第二冊）為主、AITerms.tw 逐題解析交叉核對答案：可比對的 144 題答案逐題一致，6 題（114-2 Q6／Q49／Q50、115-1 Q10、115-2 Q41／Q45）第二來源無明確正解標示、僅單一轉錄來源。附圖 8 張（114-2 Q3／Q40／Q41／Q42／Q48／Q49／Q50、115-1 Q23）已配圖入庫。解析皆為自寫，未抄第三方解析。
+## Highlights
 
-> 淨零碳來源註記（2026-12-31 新增）：官方學習資源頁目前公告初級 115-1～115-3、中級 115-1～115-2，共 10 卷 500 題；113／114 年未見官方公告試題，未收模擬題、參考樣題或學習指引範例題。初級 298 題取自明示擷取官方公告試題 PDF 的第三方結構化轉錄，題幹抽查與阿摩線上測驗一致，官方 PDF 原檔未直接取得，未做官方逐題驗證；115-2 初級科目 2 第 9 題附圖未取得、答案 C 由官方搜尋片段確認，第 15 題附表未取得、答案 A 依第三方作答統計推定，信心較低；115-3 初級科目 1 第 13 題為官方雙答案（B／D）。中級 115-1 科目 2 以官方試題 PDF 鏡像原檔解析，信心較高；其餘三卷以官方 PDF 文字爬取快取人工轉錄，答案照官方 PDF，原檔二進位下載被擋、未入庫。本批未取得可入庫的新附圖，未新增圖片。解析皆為自寫，未抄第三方解析。
+- **Exam & practice modes**: timed mock exams, bubble-sheet marking, bookmarking flags, and instant answer feedback.
+- **Import / Export**: load custom JSON packs (with figure attachment support) or export by certification and exam session.
+- **Local-first storage**: accounts, attempt snapshots, and favorites persist in browser `localStorage` without remote upload.
+- **Automated validation**: run `npm run validate-banks` to verify question counts, unique IDs, answer keys, groups, and image references.
 
-> 營運智慧來源註記（2026-12-31 新增，題目待入庫）：官方學習資源頁目前僅公告初級一梯兩卷（科目 1「營運智慧概論」、科目 2「經營管理數位化概論」，官方檔名標 115-2、115.11.27 公告；歷年成果頁稱 115 年第一次初級，梯次編號不一致待官方確認，入庫時 year 暫照官方檔名用 `115-2`），108～114 年未見官方公告試題，未收學習指引範例題。官方 PDF 二進位下載在擷取環境被阻擋（連線無回應），未取得原檔；第三方僅阿摩線上測驗有科目 1 整卷題幹（50 題，答案需登入不可見），科目 2 查無整卷轉錄或答案表，無法交叉核對答案，故本批**不以推定答案入庫**，兩庫先接通登記（各 0 題），待取得官方公告試題 PDF 後依 DATA-SCHEMA §7.2 轉錄入庫（預期各 50 題）。考試規格依 115 年度簡章：每科 50 題單選、75 分鐘；同時報考兩科官方及格規則為平均 70 分以上且每科 60 分以上，本平台為單科模考，仍以單科 70 分判定，未實作平均規則。
-
-> AIoT 來源註記（2026-12-31 新增，僅學科、題目待入庫）：AIoT 應用工程師初級共四考科，本題庫**僅收學科**考科一「AIoT基礎概論」（共同科目）與考科二「物聯網系統與應用」；術科考科三「機器聯網基礎應用實作」、考科四「感測器信號調節實務應用」為實作測驗，**不在題庫範圍**，官方亦未公告術科試題。官方學習資源頁目前僅公告學科一梯兩卷（官方檔名標 115-2、115.11.27 公告，115/10/31 考試；歷年成果與第三方稱 115 年第一次／115-1，梯次編號不一致待官方確認，入庫時 year 暫照官方檔名用 `115-2`），此前無 AIoT 公告試題（舊制物聯網應用工程師等三項鑑定已於 115/1/1 停辦整合，未收舊制試題冒充），未收科目一學習指引練習評量等範例題。官方 PDF 全文在擷取環境未取得（學習資源頁僅見檔名與大小、搜尋未索引 PDF 內文）；第三方阿摩線上測驗有兩卷整卷收錄紀錄（各 50 題）但試卷內文與答案在未登入擷取下不可見，查無第二來源可交叉核對答案，故本批**不以推定答案入庫**，兩庫先接通登記（各 0 題），待取得官方公告試題 PDF 後依 DATA-SCHEMA §7.2 轉錄入庫（預期各 50 題）。考試規格依 115 年度簡章：學科每科電腦化測驗單選、75 分鐘、每科 100 分（簡章未載題數，50 題依 115 年公告試題計算）；同時報考同一級等所有科目平均 70 分以上且每科不低於 60 分、非同時報考每科皆須 70 分，本平台為單科模考，仍以單科 70 分判定，未實作平均規則。
-
-> 資安初級 115 梯次來源註記（2026-12-31 維護線查證，題目待入庫）：官方學習資源頁已公告 115-2 兩科試題（115.11.27 公告，管理概論 454 KB、技術概論 473 KB），115-1 兩科亦已公告（115 年梯次 5/23、10/31 皆已考完）；但官方 PDF 二進位下載在擷取環境被阻擋，未取得官方原檔逐題核對答案。第三方方面：115-1 有 iPAS 讀書會筆記整卷轉錄含答案（兩科各 50 題），阿摩線上測驗有兩梯次整卷題幹（技術概論 115-1／115-2 各 50 題）但答案需登入才可見，無法作第二來源交叉核對答案；115-2 查無完整答案轉錄（僅零星題目解析提及個別正解），讀書會筆記尚未見 115-2 初級整卷。依「答案可雙來源核對才入庫」原則，本批**不以單一第三方答案入庫**，primary 維持 108-2～114-2 共 1,300 題，115-1／115-2 待取得官方公告試題 PDF 後依 DATA-SCHEMA §7.2 轉錄入庫（預期各梯次 100 題）。信心：官方公告存在性高；答案正確性未核對、不標推定。
->
-> 補齊註記（2027-01-01）：營運智慧初級兩科、AIoT 初級學科兩科、資安初級 115-1／115-2 共 8 卷官方公告試題 PDF 已取得並逐題以官方答案核對入庫（+400 題，總數 4,110）；附圖 3 張配齊。營運智慧／AIoT 梯次編號官方檔名與內文不一致，year 暫照官方檔名用 `115-2`。解析皆為自寫。
-
-| 題庫代碼 | 題庫 | 題數 | 來源梯次 | 模考規格 |
-|----------|------|------|----------|----------|
-| `primary` | 資訊安全工程師初級（管理概論／技術概論） | 1,500 | 108-2～115-2 | 50 題／75 分鐘 |
-| `intermediate` | 資訊安全工程師中級（規劃實務／防護實務） | 960 | 108-1～115-2 | 每科 40 題／90 分鐘 |
-| `ai_primary1` | AI 應用規劃師初級科目 1 人工智慧基礎概論 | 250 | 114-4～115-4 | 50 題／75 分鐘 |
-| `ai_primary2` | AI 應用規劃師初級科目 2 生成式／代理式AI應用與規劃 | 250 | 114-4～115-4 | 50 題／75 分鐘 |
-| `ai1` | AI 應用規劃師中級科目 1 人工智慧技術應用與規劃 | 150 | 114-2～115-2 | 50 題／90 分鐘 |
-| `ai2` | AI 應用規劃師中級科目 2 大數據處理分析與應用 | 150 | 114-2～115-2 | 50 題／90 分鐘 |
-| `ai3` | AI 應用規劃師中級科目 3 機器學習技術與應用 | 150 | 114-2～115-2 | 50 題／90 分鐘 |
-| `nz_primary1` | 淨零碳規劃管理師初級科目 1 淨零碳規劃管理基礎概論 | 150 | 115-1～115-3 | 50 題／75 分鐘 |
-| `nz_primary2` | 淨零碳規劃管理師初級科目 2 淨零碳盤查規範與程序概要 | 150 | 115-1～115-3 | 50 題／75 分鐘 |
-| `nz1` | 淨零碳規劃管理師中級科目 1 節能減碳技術實務 | 100 | 115-1～115-2 | 50 題／90 分鐘 |
-| `nz2` | 淨零碳規劃管理師中級科目 2 碳管理制度實務 | 100 | 115-1～115-2 | 50 題／90 分鐘 |
-| `bi_primary1` | 營運智慧分析師初級科目 1 營運智慧概論 | 50 | 115-2 | 50 題／75 分鐘 |
-| `bi_primary2` | 營運智慧分析師初級科目 2 經營管理數位化概論 | 50 | 115-2 | 50 題／75 分鐘 |
-| `aiot_primary1` | AIoT 應用工程師初級學科科目 1 AIoT基礎概論（僅學科） | 50 | 115-2 | 50 題／75 分鐘 |
-| `aiot_primary2` | AIoT 應用工程師初級學科科目 2 物聯網系統與應用（僅學科） | 50 | 115-2 | 50 題／75 分鐘 |
-
-首頁有目標考試倒數卡片（倒數至使用者自訂的目標考試日期，範例場次見 `src/data/bankMeta.ts` 的 `EXAM_SESSIONS`），並顯示各題庫題數與最近一次成績。
-
-## 功能特色
-
-### 1. 使用者管理
-- 多帳號切換：支援新增、刪除及名稱修改
-- 個人化紀錄：每個使用者獨立的測試紀錄、收藏題目及設定
-
-### 2. 測驗模式
-- **模擬考試**：倒數計時、時間到自動交卷；填答過程中不顯示對錯，可跳題與修改，交卷後統一結算。整卷用官方規格分鐘數（見上表），隨機練習依題數比例換算。
-- **即時檢誤**：不倒數，只顯示已用時間；選取答案後立即給予視覺反饋與解析，幫助立即導正觀念。
-
-### 3. 出題方式與篩選
-- **整卷作答**：選定梯次與科目（資安中級分規劃／防護、初級分管理／技術；AI 初級科目 1／2、中級科目 1／2／3 本身即單科），整份試卷照題號順序作答
-- **隨機練習**：在所選梯次／科目範圍（可不限制）內隨機抽題，可指定題數
-- 作答頁有固定進度列（第幾題／共幾題、已作答數、計時）與題號導航，可跳題並標記未答清單
-
-### 4. 題型支援
-- **單選題**：圓形按鈕，點擊新選項自動取消舊選項
-- **多選題**：方型按鈕，支援多選，檢查答案集合是否完全一致
-- **題組題**：可設題組情境與多張題組圖片，作答時顯示「顯示題組題目」按鈕，以彈出視窗查看題組內容與題組圖片
-- **程式碼題**：題目／選項／解析中的程式碼以三個反引號圍欄（```python … ```）標記，作答頁以等寬程式區塊呈現，保留縮排並可橫向捲動；表格文字行同樣以等寬區塊呈現
-
-### 5. 測試紀錄與成績
-- 大尺寸成績顯示、及格狀態、答題耗時及正確率
-- 篩選檢閱：全部 / 正確 / 錯誤切換
-- 歷史清單：記錄模式類型、得分、日期，可回溯查看詳情
-
-### 6. 閱讀模式
-- 列表式呈現所有題目與答案解析
-- 收藏機制：每題可收藏，獨立分頁查看
-- 可依十五個題庫（資安初級／資安中級／AI 初級科目 1／AI 初級科目 2／AI 科目 1／AI 科目 2／AI 科目 3／淨零碳初級科目 1／淨零碳初級科目 2／淨零碳科目 1／淨零碳科目 2／營運智慧初級科目 1／營運智慧初級科目 2／AIoT 初級學科科目 1／AIoT 初級學科科目 2）切換，另有收藏分頁
-
-### 7. 題庫管理（匯入 / 匯出）
-- **匯入**：從 JSON 檔案匯入題目至指定題庫
-- **匯出**：將目前題庫匯出為 JSON 備份或分享
-- 題目格式與驗證、載入步驟請見 [題庫匯入指南.md](./題庫匯入指南.md)
-
-### 8. 無題目提醒
-- 若尚未匯入題目即點擊「開始測驗」，會提示「尚未匯入題目，請先新增或匯入題目後再開始測驗。」
-
-### 9. 同步建置
-- 首頁右上角提供**同步建置**按鈕（重新整理圖示）。在**開發模式**（`npm run dev`）、**獨立伺服器**（`npm run start:standalone`）或**執行檔**（`題庫平台.exe`）環境下，點擊後會於伺服器端執行 `npm run build`，完成後提示重新整理頁面以載入最新版本。開發時也可用來快速產出 `dist/` 而不必手動下指令。
-
-### 10. 可攜式執行檔（Windows / macOS）
-- **Windows**：可建置為單一執行檔 `題庫平台.exe`，與 `dist/`、`public/` 同資料夾即可在未安裝 Node.js 的電腦上執行。
-- **macOS（Macbook）**：可建置為 Mac 執行檔（Intel 與 Apple Silicon 各一），同樣與 `dist/`、`public/` 同資料夾即可執行；詳見下方「打包成執行檔」一節。
-
-## 技術棧
-
-- **前端**：React 18 + TypeScript
-- **狀態管理**：Zustand
-- **路由**：React Router v6
-- **動畫**：Framer Motion
-- **圖標**：Lucide React
-- **建置**：Vite
-
-## 安裝與執行
-
-### 安裝依賴
+## Quick Start
 
 ```bash
 npm install
-```
-
-### 開發模式
-
-```bash
 npm run dev
 ```
 
-### 建置生產版本
+Build and run standalone server:
 
 ```bash
 npm run build
+npm run start:standalone   # Serves dist/ & public/ at http://localhost:4173
 ```
 
-### 預覽生產版本
-
-```bash
-npm run preview
-```
-
-### 打包成執行檔（可攜式發佈）
-
-專案可建置為 **Windows** 或 **macOS（Macbook）** 可攜式執行檔，只要把執行檔與必要檔案放在同一資料夾，即可在未安裝 Node.js 的電腦上執行。
-
-1. **安裝依賴**（[pkg](https://www.npmjs.com/package/pkg) 已列在 `devDependencies`）：
-
-   ```bash
-   npm install
-   ```
-
-2. **建置 Windows 版**（於 Windows 或任何平台皆可建置）：
-
-   ```bash
-   npm run pack:full
-   ```
-
-   - `pack`：建置前端並用 pkg 產生 `dist-portable/題庫平台.exe`，並套用隱藏主控台
-   - `pack:full`：建置 Windows 執行檔後，再將 `dist/` 與 `public/` 複製到 `dist-portable/`，形成完整可攜包
-
-3. **建置 macOS 版**（**請在 Mac 上執行**，pkg 無法在 Windows 上穩定產出 macOS 執行檔）：
-
-   ```bash
-   npm run pack:full:mac
-   ```
-
-   - `pack:mac`：建置前端並用 pkg 產生 Mac 執行檔（Intel：`題庫平台-macos-x64`、Apple Silicon：`題庫平台-macos-arm64`）
-   - `pack:full:mac`：建置 Mac 執行檔後，再將 `dist/` 與 `public/` 複製到 `dist-portable/`，形成完整可攜包  
-   - 若在 **Windows** 執行 `pack:full:mac` 會出現 `Error: spawn UNKNOWN`，屬 pkg 交叉編譯限制，請改在 Mac 上執行此指令。
-
-4. **發佈資料夾結構**（整個 `dist-portable` 資料夾即為可攜包）：
-
-   **Windows 可攜包**（執行 `pack:full` 後）：
-   ```
-   dist-portable/
-   ├── 題庫平台.exe    # 雙擊執行，會自動開啟瀏覽器（不顯示主控台）
-   ├── dist/
-   └── public/
-       └── question-images/
-   ```
-
-   **macOS 可攜包**（執行 `pack:full:mac` 後）：
-   ```
-   dist-portable/
-   ├── 題庫平台-macos-x64     # Intel Mac 使用
-   ├── 題庫平台-macos-arm64   # Apple Silicon（M1/M2/M3）使用
-   ├── dist/
-   └── public/
-       └── question-images/
-   ```
-
-5. **使用方式**：
-   - **Windows**：將 `dist-portable` 整個資料夾複製到任意位置，在該資料夾內雙擊 `題庫平台.exe`，程式會啟動本機伺服器並自動開啟瀏覽器至 `http://localhost:4173`。關閉程式請從工作管理員結束「題庫平台.exe」。
-   - **macOS**：將 `dist-portable` 整個資料夾複製到 Mac，在終端機進入該資料夾後執行：
-     - **Apple Silicon（M1/M2/M3）**：`./題庫平台-macos-arm64`
-     - **Intel**：`./題庫平台-macos-x64`  
-     首次執行前請先賦予執行權限：`chmod +x 題庫平台-macos-arm64`（或 `題庫平台-macos-x64`）。程式會啟動本機伺服器並自動開啟瀏覽器至 `http://localhost:4173`。於終端機按 `Ctrl+C` 可停止伺服器。
-
-6. **僅用 Node 執行（不打包）**：若已建置過 `dist`，可直接用獨立伺服器啟動，行為與執行檔相同：
-
-   ```bash
-   npm run build
-   npm run start:standalone
-   ```
-
-   環境變數：`PORT` 可指定埠號（預設 4173）；`OPEN_BROWSER=0` 可關閉自動開瀏覽器。
-
-**關於「單一程式檔案」**：目前做法是「一個執行檔 + 同資料夾的 `dist`、`public`」，整包以一個資料夾形式發佈。若需要真正單一檔案內嵌前端與圖片，可考慮使用 Electron 或 Tauri 將整個應用包成桌面程式。
-
-#### 執行檔用途與更新方式（Windows / macOS 共用）
-
-- **用途**：執行檔會啟動本機 HTTP 伺服器，並（可選）自動開啟預設瀏覽器連到 `http://localhost:4173`。實際操作介面在瀏覽器內，執行檔只負責提供網頁與 API，不內建視窗程式。
-- **更新內容**：執行檔**不會**把前端或題庫包進執行檔，每次執行都是從「與執行檔同一個資料夾」讀取 `dist/`、`public/`。因此只要在該資料夾內替換成新的 `dist`、`public`（例如重新建置後覆蓋），下次執行同一個執行檔就會使用新內容。
-- **資料儲存**：使用者帳號、測驗紀錄、收藏等皆儲存在**本機瀏覽器的 localStorage**，不會上傳到遠端。同一台電腦、同一瀏覽器會保留資料；換電腦或換瀏覽器則是另一份本機資料。
-
-## 題庫資料與驗證
-
-內建題庫 JSON 放在 `src/data/banks/`，依梯次分檔（例：`q_ai1_115-1.json`、`q_intermediate_115-2.json`），格式為題目陣列或 `{ description, questionGroups, questions }` 物件；啟動時由 `src/data/questionBanks.ts` 依 `questionBank` 欄位載入十五庫。題目圖片放在 `public/question-images/{題目id}.png`，並以同目錄 `manifest.json` 列清單；題組圖片用 `questionGroups[].imageIds` 對應。
-
-修改題庫後請跑驗證（檢查題數、id 唯一、選項與答案、解析／梯次／科目、題組對應與圖片檔存在）：
+Validate question banks after edits:
 
 ```bash
 npm run validate-banks
 ```
 
-應用內也可在首頁「題庫管理」透過 JSON 檔案匯入題目（`questionBank` 須為 `primary` / `intermediate` / `ai_primary1` / `ai_primary2` / `ai1` / `ai2` / `ai3` / `nz_primary1` / `nz_primary2` / `nz1` / `nz2` 或自訂代碼，且須與目標題庫一致），或依梯次／科目匯出目前題庫。
+See [題庫匯入指南.md](./題庫匯入指南.md) and [題庫匯入說明.md](./題庫匯入說明.md) for JSON schema details.
 
-題目格式範例與欄位說明請見 [題庫匯入指南.md](./題庫匯入指南.md)。初階題目可依科目在 id 尾號前加 `_m_`（資訊安全管理概論）或 `_s_`（資訊安全技術概論）以區分題目圖片；題組題格式見 [題庫匯入說明.md](./題庫匯入說明.md) 與 `src/data/questionGroupFormatSample.json`。  
-應用內也可在首頁「題庫管理」透過 JSON 檔案匯入題目，或匯出目前題庫。
+## License & Attribution
 
-## 專案結構
-
-```
-src/
-├── components/       # 共用組件
-│   ├── Button.tsx
-│   ├── Card.tsx
-│   ├── OptionButton.tsx
-│   ├── QuestionBankSelector.tsx
-│   └── ImportExportPanel.tsx
-├── pages/           # 頁面
-│   ├── UserSelection.tsx
-│   ├── Home.tsx
-│   ├── TestSetup.tsx
-│   ├── Test.tsx
-│   ├── Result.tsx
-│   ├── Reading.tsx
-│   └── Records.tsx
-├── store/           # 狀態（Zustand）
-│   ├── userStore.ts
-│   ├── bankStore.ts
-│   ├── questionStore.ts
-│   ├── testStore.ts
-│   └── favoriteStore.ts
-├── types/           # TypeScript 類型
-│   └── index.ts
-├── utils/           # 工具
-│   ├── importExport.ts   # 匯入 / 匯出題庫
-│   ├── questionLoader.ts  # 題庫載入
-│   ├── questionUtils.ts
-│   └── initApp.ts
-├── data/            # 題庫載入碼（由腳本生成）
-│   └── questionBanks.ts
-└── styles/
-    └── globals.css
-```
-
-## 設計特色
-
-- 明亮專注學習風：深青主色＋暖灰底，CSS 變數管理淺／深兩主題
-- 正確為綠、錯誤為紅，未作答以警示色標記；題幹大字體、手機版可用
-- 正確 / 錯誤即時視覺反饋，題目切換平滑動畫
-
-## 開發注意事項
-
-1. **資料持久化**：使用 Zustand 的 persist 中間件，資料儲存在 localStorage
-2. **題庫格式**：含複選題，需正確設定 `type` 與 `correctAnswers`；改完跑 `npm run validate-banks`
-3. **題目梯次**：題目帶 `year` 欄位（例：`115-1`），測驗時可依梯次篩選或整卷作答
-
-## 授權
-
-MIT License
+- **Code**: MIT License
+- **Exam questions**: sourced from iPAS official published exams (non-official study distribution).
